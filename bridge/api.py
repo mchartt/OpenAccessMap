@@ -27,7 +27,9 @@ bp = Blueprint("oam_bridge", __name__, url_prefix="/api/v1")
 
 CLIENT_HEADER = "X-OAM-Client"
 EXAMPLE_IDS = range(1, 7)
-OTP_PING_TIMEOUT_S = 3
+# Attesa massima della verifica di OTP. Sul piano gratuito di Render la CPU è ridotta e OTP può
+# metterci più di 3 s a rispondere mentre calcola: lì si imposta OAM_OTP_PING_TIMEOUT=20.
+OTP_PING_TIMEOUT_S = float(os.environ.get("OAM_OTP_PING_TIMEOUT", "3"))
 OTP_CACHE_S = 5
 
 # Origini pubbliche accettate oltre a quella della richiesta (rilievo 6 della revisione di metà
