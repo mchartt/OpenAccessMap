@@ -95,6 +95,7 @@
     },
     "oam-font-archivo": {
       "$value": [
+        "Archivo Variable",
         "Archivo",
         "Archivo Expanded",
         "system-ui",
@@ -104,6 +105,7 @@
     },
     "oam-font-atkinson": {
       "$value": [
+        "Atkinson Hyperlegible Next Variable",
         "Atkinson Hyperlegible Next",
         "Atkinson Hyperlegible",
         "system-ui",

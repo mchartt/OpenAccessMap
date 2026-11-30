@@ -36,8 +36,8 @@
   --oam-color-rosa-freno: oklch(94.76% 0.0223 38.33);      /* #FCE9E3 fondo avviso */
 
   /* --- Famiglie di carattere --- */
-  --oam-font-archivo: "Archivo", "Archivo Expanded", system-ui, sans-serif;
-  --oam-font-atkinson: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --oam-font-archivo: "Archivo Variable", "Archivo", "Archivo Expanded", system-ui, sans-serif;
+  --oam-font-atkinson: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
   --oam-font-stretch-wide: 125%;  /* asse larghezza di Archivo (118-125 approvato; 125 come nel logo) */
 
   /* --- Pesi --- */
