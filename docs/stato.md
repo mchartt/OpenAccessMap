@@ -9,8 +9,8 @@
 
 ## Mappa delle fasi
 - [x] 0. Setup strumenti e ambiente (fork, remote, branch, stack locale, tooling sync/compatibilità)
-- [~] 1. Idea chiarita (`intervista-idea`): brief del redesign
-- [ ] 2. Obiettivi (`obiettivi-sito`)
+- [x] 1. Idea chiarita (`intervista-idea`): brief del redesign
+- [~] 2. Obiettivi (`obiettivi-sito`)
 - [ ] 3. Tipologia e UX (`tipologia-sito`, `esperto-ux`): mappa pagine, onboarding, percorsi
 - [ ] 4. Architettura e tecnologia (`architettura-sito`): dove vive il frontend, adapter, 3D
 - [ ] 5. Design (`design-sito`)
@@ -21,11 +21,10 @@
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
 
 ## Fase corrente
-Fase 1: brief completo in `docs/brief.md`, in attesa di conferma della persona (4 assunzioni).
+Fase 2 (obiettivi, storie d'uso, requisiti non funzionali) in corso.
 
 ## Prossima azione
-Aprire la fase 1 (`intervista-idea` in modalità professionale): brief del redesign a partire da
-`docs/memoria/contesto-design.md`, chiedendo solo ciò che non è già nei file.
+Scrivere `docs/obiettivi.md` (obiettivo SMART, KPI, storie MoSCoW, requisiti non funzionali), revisione `esperto-ux`, approvazione della persona.
 
 ## Domande aperte
 - Il redesign deve sostituire l'interfaccia servita da Flask o affiancarla? (fase 4)
@@ -44,6 +43,7 @@ Aprire la fase 1 (`intervista-idea` in modalità professionale): brief del redes
 Speso finora: 0 €. Servizi usati: OpenRouteService (piano gratuito, chiave della persona).
 
 ## Registro sessioni
+- 2026-11-30: fase 1 chiusa, brief approvato (`docs/brief.md`). Nota: Higgsfield via connettore non genera media.
 - 2026-11-30: fork già esistente verificato e allineato; remote `origin`/`upstream`; branch
   `feature/frontend-redesign`; ambiente cloud `openaccessmap` (host e segreto ORS); stack locale
   OTP 2.7.0 + Flask avviato e percorso utente provato nel browser; tooling: contratto backend,

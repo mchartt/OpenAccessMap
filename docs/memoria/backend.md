@@ -61,6 +61,17 @@ Flash: categorie `error`, `success`. Sessione: `user_id`, `username`.
    modificare/cancellare da UI.
 9. `/debug-route` è parte del prodotto attuale (demo senza account): non va perso.
 
+## Comportamenti verificati rilevanti per la UX (2026-11-30, lettura di app/main.py)
+- I preferiti spuntati vengono salvati **prima** del calcolo: restano anche se il calcolo fallisce.
+- Ogni `RuntimeError` del routing (ORS chiave/nessun percorso, OTP senza itinerari) è mostrata con
+  il prefisso fisso "Percorso troppo fuori da Milano: " seguito dal messaggio vero: il frontend
+  deve classificare l'errore dal testo dopo il prefisso, non dal prefisso.
+- Altri prefissi: "Errore generico durante il routing:" (con traceback), "Errore nel rendering
+  della mappa:", "Errore imprevisto:", "Label FROM/TO già esistente tra i preferiti."
+- Se OTP non risponde per 3 minuti, `attendi_otp` chiama `sys.exit(1)` dentro la richiesta
+  (nessun flash): il frontend vede un errore generico o una connessione chiusa.
+- Sessione scaduta: `POST /dashboard` senza sessione → 302 a `/login`, dati del modulo persi.
+
 ## Difetti osservati nell'app attuale (non da correggere nel backend; da gestire nel frontend o segnalare)
 - Durata in tabella `(17:12 min)` = minuti:secondi etichettati "min".
 - Velocità debug mostrata `1.3888888 km/h` (m/s formattati come km/h).

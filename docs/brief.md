@@ -80,32 +80,34 @@ registrazione con percorso guidato, mappa con vista 3D del percorso. Prima la UX
   accoglierli, non li costruiamo ora).
 - Video o immagini generate a pagamento.
 
-## Assunzioni da confermare
-1. Nome **OpenAccessMap** confermato, logo nuovo disegnato da noi in SVG (oggi la barra dice
-   "Path Planner").
-2. Interfaccia in **italiano**, con testi separati dal codice per aggiungere l'inglese senza
-   rifare i componenti.
-3. La docente e il pubblico arrivano tramite link diretto (presentazione, QR, condivisione).
-4. Il redesign **sostituisce** l'interfaccia attuale per l'utente, conservando tutte le funzioni
-   (comprese le 6 demo senza account).
+## Decisioni confermate in chiusura (2026-11-30)
+1. Nome **OpenAccessMap** invariato; **logo, design system e branding nuovi**, creati da noi.
+2. Interfaccia in **italiano** (testi comunque separati dal codice).
+3. Asset: video con Higgsfield se gratuito, altrimenti generati da noi (codice/3D registrato);
+   immagini create da noi. **Vietato l'"AI slop"**: niente testi generici o gonfiati, niente
+   immagini stereotipate o artefatti tipici da generatore. Ogni asset e testo deve essere
+   specifico di OpenAccessMap, verificabile e curato.
+4. Il redesign **sostituisce** l'interfaccia attuale conservando tutte le funzioni (comprese le
+   6 demo), che vanno **ripensate e modernizzate a fondo**, non solo ridipinte.
+5. Provenienza dei visitatori (link diretto, presentazione, QR): assunzione approvata.
 
 ## Registro della chiarezza
 | Voce | Stato | Valore | Fonte |
 |---|---|---|---|
 | 1.1 Cos'è | chiaro | Pianificatore di percorsi accessibili a Milano; incarico = redesign frontend | repo + messaggio iniziale |
-| 1.2 Nome | assunzione da confermare | OpenAccessMap + logo nuovo | proposta giro 4 |
+| 1.2 Nome | chiaro | OpenAccessMap; logo, design system e branding nuovi | conferma brief |
 | 1.4 Perché ora | chiaro | Progetto universitario valutato da una docente: nuovo approccio grafico per rendere l'app fruibile al pubblico | giro 1 |
 | Cliente / chi approva | chiaro | La docente; backend usato così com'è | giri 1-3 |
 | 2.1 Visitatore principale | chiaro | Quattro pubblici alla pari, regola: caso più vincolato | giri 2-3 |
 | 2.3 Dispositivo | chiaro | Telefono e computer alla pari | giro 2 |
-| 2.3 Provenienza | assunzione da confermare | Link diretto, presentazione, QR | proposta |
-| 2.4 Lingua | assunzione da confermare | Italiano, pronto per inglese | proposta giro 4 |
+| 2.3 Provenienza | assunzione approvata | Link diretto, presentazione, QR | conferma brief |
+| 2.4 Lingua | chiaro | Italiano | conferma brief |
 | 3.1 Problema | chiaro | Ostacoli e ascensori guasti scoperti solo sul posto | giro 3 |
 | 3.2 Perché OAM | chiaro | Ostacoli evitati; mezzi/ascensori accessibili; velocità reale | giro 3 |
 | 4.1 Azione principale | chiaro | Calcolare un percorso | giro 2 |
 | 5.1 Pagine | chiaro | Landing, home, accesso, registrazione + onboarding, mappa 3D | messaggio iniziale |
-| 5.2-5.3 Contenuti e foto | assunzione da confermare | Dati reali del backend; nessuna foto/video propri; testi scritti da noi | deduzione da budget 0 € e repo |
-| 5.4 Logo/colori | assunzione da confermare | Nessuno esistente, si crea in fase Design | screenshot |
+| 5.2-5.3 Contenuti e asset | chiaro | Dati reali del backend; video Higgsfield se gratis o generati da noi; immagini nostre; no AI slop | conferma brief |
+| 5.4 Logo/colori | chiaro | Si creano da zero (logo, design system, branding) | conferma brief |
 | 6.1 Aggettivi | chiaro | Eccezionale, ultra fruibile, molto bello, moderno, animazioni fluide | giro 1 |
 | 6.2 Riferimenti | chiaro | Effetti, animazioni inattese mai viste, scroll tipo film, 3D | giro 4 |
 | 6.3 Movimento | chiaro | Cinematografico a strati, riducibile | giro 4 + regola A |

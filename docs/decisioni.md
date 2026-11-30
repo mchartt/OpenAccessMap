@@ -4,6 +4,7 @@ Ogni decisione importante, anche quelle delegate ("decidi tu"). Le più recenti 
 
 | Data | Fase | Decisione | Alternative scartate | Motivo | Chi ha deciso |
 |---|---|---|---|---|---|
+| 2026-11-30 | 2 | Asset video ed effetti: Remotion o altri strumenti gratuiti da codice; Higgsfield solo se gratuito; immagini create da noi; vietato AI slop | Video generati a pagamento | Budget 0 € e qualità specifica del progetto | Persona |
 | 2026-11-30 | 1 | Si usa solo il backend già sviluppato e dichiarato: nessun endpoint nuovo atteso dal team. L'adattatore nel fork diventa la via principale per i dati della mappa 3D; la richiesta di endpoint resta una proposta facoltativa | Contare sull'endpoint del team | Indicazione della persona; non dipendere dai tempi del team | Persona |
 | 2026-11-30 | 1 | Priorità tra i pubblici: progettare sul caso più vincolato, spettacolo come strato riducibile | Pubblico unico; priorità al curioso | Quattro pubblici alla pari richiesti; accessibilità come prodotto | Persona |
 | 2026-11-30 | 1 | Requisito trasversale: architettura ingegnerizzata ed estendibile con design pattern Refactoring.Guru dove risolvono un problema reale (regola in `CLAUDE.md` §6) | Codice senza struttura esplicita; pattern ovunque | Il frontend deve evolvere con il backend per anni | Persona |

@@ -10,7 +10,9 @@
 | Riferimenti UI | 21st.dev (MCP) | collegato | pronto (solo metadati) | 0 € |
 | Riferimenti UI | Mobbin (MCP) | collegato | **non utilizzabile: serve piano a pagamento** | — |
 | Esplorazione design | Superdesign, Impeccable (skill del plugin) | — | da usare in fase 5 | da valutare |
-| Asset generati | Higgsfield (MCP) | collegato, solo lettura/import | da valutare in fase 6 | a consumo |
+| Asset video | Higgsfield (MCP) | collegato, ma il connettore NON genera media (solo elenco/import) | utilizzabile solo per importare generazioni fatte sul sito se gratuite | piano gratuito se esiste |
+| Asset video ed effetti di scroll | **Remotion** (video da codice React, render locale con ffmpeg) o equivalenti gratuiti (Three.js/WebGL registrato con Playwright + ffmpeg) | — | scelta della persona, da usare in fase 6 | 0 € (licenza Remotion gratuita per uso individuale: da riverificare) |
+| Immagini | create da noi (SVG, render 3D, illustrazione da codice) | — | fase 6 | 0 € |
 | Deploy | Vercel / Render (MCP collegati) | — | da decidere in fase 9 | da valutare |
 
 ## Chiavi necessarie (solo i nomi, mai i valori)
