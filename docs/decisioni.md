@@ -4,6 +4,7 @@ Ogni decisione importante, anche quelle delegate ("decidi tu"). Le più recenti 
 
 | Data | Fase | Decisione | Alternative scartate | Motivo | Chi ha deciso |
 |---|---|---|---|---|---|
+| 2026-11-30 | 5 | Icone e pittogrammi "da cartello", comprensibili da tutti: grammatica di forma e colore della segnaletica di sicurezza (ISO 3864: triangolo con bordo rosso = attenzione/ostacolo, quadrato blu = informazione/servizio, quadrato verde = condizione sicura/facilitatore) con pittogrammi disegnati da noi nello stile dei simboli pubblici (AIGA/DOT, ISO 7001) | Forme astratte (cerchio, quadrato, triangolo grafite) | Comprensibilità immediata per i quattro pubblici; si evita di copiare cartelli ufficiali o il marchio ATM | Persona (supera la correzione 6 della critica di fase 5) |
 | 2026-11-30 | 5 | Concept grafico **Plastico** (con le correzioni della critica) | Segnaletica, Ora blu | Identità, coerenza copertina-app, nessun rischio di marchi | Persona |
 | 2026-11-30 | 4 | Linea di taglio: S1 (3D del percorso) → S5 profili → S6 stampa → Could → video Remotion; M13 minima = 4 capitoli statici + scena 3D essenziale | Tagliare la copertina 3D | Proteggere le Must e la copertina | Persona |
 | 2026-11-30 | 4 | Frontend in Astro + isole React + TypeScript (ADR-001) | Vite SPA; Next.js | Copertina statica veloce, JS solo dove serve, nessun server Node | Persona |
