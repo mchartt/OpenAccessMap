@@ -32,7 +32,7 @@ riconosciuto si mostra con il valore grezzo [ASSUNZIONE]. «Origin» e «Destina
 
 ## Tastiera e lettore di schermo
 Elenco ordinato; ogni tappa letta come frase: «Tram 9, da Porta Genova a Duomo, 16:35-16:52, 17
-minuti». Pulsante «Mostra sulla mappa» con nome completo («Mostra sulla mappa la tappa 2»).
+minuti». Pulsante «Mostra sulla mappa» con nome completo («Mostra sulla mappa la tappa 2» [testo nuovo]).
 
 ## Token
 `--route-line-*` (segno del modo), `--panel-*`.

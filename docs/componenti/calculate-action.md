@@ -27,7 +27,7 @@ se il servizio dei mezzi non è pronto). **Non usarlo** per altri invii (usa But
 | successo | si apre il Risultato; fuoco sul titolo del risultato | «Percorso pronto.» |
 | errore | messaggio §8 sopra il modulo (Notice errore), fuoco sul messaggio; modulo compilato | `alert` |
 
-Indicatore: tre segmenti della Linea del percorso che si riempiono in sequenza (240 ms); con
+Indicatore [derivato]: tre segmenti della Linea del percorso che si riempiono in sequenza (240 ms); con
 movimento ridotto è **statico** (solo testo). **Nessuna barra percentuale**: il backend non
 fornisce avanzamento.
 

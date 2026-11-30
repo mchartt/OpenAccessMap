@@ -9,7 +9,7 @@ nome, link alla copertina) · navigazione «Il progetto», «Esempi», «Accessi
 «Account», «Esci») · ReduceMotionToggle (variante `nav`) · azione «Calcola un percorso» (Button
 primary). Altezza 64 px (`--header-height`), fondo Gesso, bordo inferiore Cartone 1 px. Nessuna ombra.
 
-Telefono (< 48rem): logo + pulsante «Menu» (`aria-expanded`, `aria-controls`); il pannello si apre
+Telefono (< 48rem): logo + pulsante «Menu» [testo nuovo] (`aria-expanded`, `aria-controls`); il pannello si apre
 sotto l'intestazione (240 ms, istantaneo con movimento ridotto), Esc lo chiude e riporta il fuoco a «Menu».
 
 | Prop | Tipo | Predefinito |

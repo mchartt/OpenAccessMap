@@ -32,14 +32,14 @@ stessi, cambia solo la composizione.
 | fuoco | anello su ogni controllo |
 | premuto | pulsanti − / + come Button secondary |
 | disabilitato | agli estremi − (a 0,5) o + (a 10) disabilitato, con il valore scritto che spiega il limite; tutto in sola lettura durante il calcolo |
-| successo | profilo scelto: compila i tre valori e annuncia «Profilo «Con Anna» applicato» (`status`) |
-| errore | oltre il 3° profilo: salvataggio bloccato con motivo «Puoi salvare al massimo 3 profili» |
+| successo | profilo scelto: compila i tre valori e annuncia «Profilo «Con Anna» applicato» [testo nuovo] (`status`) |
+| errore | oltre il 3° profilo: salvataggio bloccato con motivo «Puoi salvare al massimo 3 profili» [testo nuovo] |
 | vuoto / caricamento | n/a: tutto locale |
 
 ## Tastiera e lettore di schermo
 Radio con frecce. Regolatore (`role="slider"` o `<input type="range">`): frecce ±0,5, Home = 0,5,
 Fine = 10; `aria-valuetext="3,5 chilometri orari"`; pulsanti − e + come alternativa al
-trascinamento (WCAG 2.5.7), con nome «Diminuisci velocità» / «Aumenta velocità». Valore sempre
+trascinamento (WCAG 2.5.7), con nome «Diminuisci velocità» / «Aumenta velocità» [testo nuovo]. Valore sempre
 scritto «3,5 km/h» con virgola, cifre tabulari.
 
 ## Contenuti

@@ -19,12 +19,12 @@ con lettera.
 | Nome | Tipo | Predefinito |
 |---|---|---|
 | `mode` | `"preview" \| "result"` | `"result"` |
-| `route` | geometria e tappe, o `null` (anteprima) | `null` |
-| `elements` | elementi da disegnare | `[]` |
+| `result` | `{route, elements}` (geometria, tappe, elementi) o punti dell'anteprima | `null` |
 | `view` | `"2d" \| "3d"` | `"2d"` |
 | `basemap` | `"street" \| "satellite"` | `"street"` |
 | `focus` | tappa o elemento da inquadrare | percorso intero |
 | `label` | nome accessibile («Mappa del percorso da … a …») | obbligatorio |
+| `on` | gestori `{selectElement, retry, viewChange, basemapChange}` | — |
 
 ## Varianti (stesso contratto, Strategy)
 | Variante | Quando | Note |
@@ -60,6 +60,6 @@ dei marcatori resta; per il filo vedi punto aperto in DESIGN.md (verifica con fo
 
 ## Esempio
 ```tsx
-<MapView mode="result" route={percorso} elements={elementi}
+<MapView mode="result" result={{ route: percorso, elements: elementi }} on={{ selectElement: apriScheda, retry: ricarica }}
          label="Mappa del percorso da Politecnico a Duomo" />
 ```

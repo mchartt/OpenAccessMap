@@ -16,7 +16,7 @@ per mostrare dislivelli o quote (il backend non le fornisce).
 6. **Etichette** sotto la linea: orari (cifre tabulari) alle fermate, durata dei tratti.
 **Nessun dislivello**: la linea è sempre orizzontale; nessuna quota in centimetri.
 
-Lunghezza dei tratti proporzionale ai minuti; un tratto non scende sotto 44 px di lunghezza perché
+Lunghezza dei tratti proporzionale ai minuti; [derivato] un tratto non scende sotto 44 px di lunghezza perché
 la sua tacca resti selezionabile. Su telefono (una colonna) la linea scorre in orizzontale dentro
 il proprio contenitore senza far scorrere la pagina (oppure si dispone in verticale: decisione di
 costruzione, stesso contratto).
@@ -39,7 +39,7 @@ capitolo con `progress`). Stesso contratto: con movimento ridotto `progress` è 
 | Stato | Comportamento |
 |---|---|
 | riposo | linea completa |
-| passaggio su tacca / tratto | contorno della tacca Grafite 2 px in più; il cursore mostra il nome |
+| passaggio su tacca / tratto | contorno Grafite 2 px in più, fuori dall'alone Bianco; il cursore mostra il nome |
 | fuoco | anello di fuoco attorno alla tacca o al tratto |
 | premuto / selezionato | tacca o tratto selezionato con `aria-current="true"`, etichetta in grassetto; si apre la scheda; la mappa inquadra (istantaneo con movimento ridotto) |
 | vuoto | se non ci sono elementi: solo tratti e fermate, e sotto «Nessun ostacolo segnalato lungo i tratti a piedi. I dati vengono da OpenStreetMap e possono essere incompleti.» |
@@ -48,7 +48,7 @@ capitolo con `progress`). Stesso contratto: con movimento ridotto `progress` è 
 | disabilitato | n/a |
 
 ## Tastiera e lettore di schermo
-È un **elenco ordinato `<ol>`** con nome («Linea del percorso, da … a …»). Ogni tratto, fermata
+È un **elenco ordinato `<ol>`** con nome («Linea del percorso, da … a …» [testo nuovo]). Ogni tratto, fermata
 e tacca è un `<li>` con un pulsante: Tab passa fra i pulsanti in ordine di viaggio; Invio o Spazio
 apre la scheda. Nome di ogni voce come frase: «Ostacolo: bordo marciapiede, a 320 m dalla
 partenza, nel tratto a piedi 1». Il disegno SVG è `aria-hidden`; tutto il contenuto è nel testo

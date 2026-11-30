@@ -12,7 +12,7 @@ Linea, elenchi) chiedono il marcatore al registro e non conoscono i colori.
 | `Barriera` | Ostacolo | **triangolo Grafite con anello Rosso freno** | `--marker-obstacle-shape`, `--marker-obstacle-ring` |
 | `Facilitatore` | Facilitatore | **cerchio Verde varco** | `--marker-facilitator` |
 | `Infrastruttura` | Servizio [ASSUNZIONE: nome da validare] | **quadrato Blu sosta** | `--marker-service` |
-| sconosciuto | valore grezzo come etichetta | cerchio Bianco con contorno Grafite (come una fermata) | `--route-line-stop-*` |
+| sconosciuto | valore grezzo come etichetta [ASSUNZIONE] | nessuna forma semantica: solo etichetta testuale nell'elenco e punto Grafite 12 px sulla mappa [derivato; da confermare] | `--color-text` |
 Aggiungere un tipo = una riga nel registro, nessun cambio ai renderer.
 
 **Anatomia**: alone Bianco 2 px · (solo ostacolo) anello Rosso freno 3 px · forma 28 px ·
@@ -31,9 +31,9 @@ pittogramma Bianco su misura (stesso tratto delle icone, 2 px) · bersaglio invi
 | Stato | Aspetto |
 |---|---|
 | riposo | forma con alone |
-| passaggio | alone Grafite 2 px al posto del Bianco |
+| passaggio | contorno Grafite 2 px **in più, fuori dall'alone Bianco** (l'alone resta: la forma non tocca mai il Grafite) |
 | fuoco | anello di fuoco (sulla mappa: elemento DOM focalizzabile o elenco gemello) |
-| premuto / selezionato | forma 36 px, alone Grafite; scheda aperta |
+| premuto / selezionato | contorno Grafite 3 px fuori dall'alone, `aria-pressed`/`aria-current`; scheda aperta. Nessun cambio di dimensione |
 | disabilitato | n/a (filtrato: non disegnato) |
 
 ## Contrasto

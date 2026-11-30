@@ -12,7 +12,7 @@ Fonti uniche dei valori:
 
 Regola per chi scrive codice: componenti e pagine usano **solo token semantici o di componente**,
 mai `--oam-*` né colori, misure o durate scritti a mano. Ogni modifica al sistema aggiorna insieme
-`tokens.css`, `design-tokens.json` e questo file, e rifà la verifica dei contrasti (§12).
+`tokens.css`, `design-tokens.json` e questo file, e rifà la verifica dei contrasti (§13) con `python3 ops/design_tokens_check.py . --write-json --table`.
 
 ---
 
@@ -38,7 +38,7 @@ la sedia a rotelle come simbolo del prodotto.
 
 Tema: **un solo tema chiaro** per scelta. Il tema scuro (Could C1) si aggiungerà ridefinendo solo
 i token semantici in `:root[data-theme="dark"]`: i token di componente puntano solo a semantici e
-`base.css` non usa primitivi (lo verifica lo script di §12).
+`base.css` non usa primitivi (lo verifica lo script di §13).
 
 ---
 
@@ -355,20 +355,42 @@ Valori non presenti in `docs/design.md`, ricavati in modo coerente dalla direzio
 | Bordo dei controlli 2 px; bordo di enfasi 4 px | `--border-width-control`, `--border-width-emphasis` | 2 px = bordo del filo approvato; 4 px = contorno fermate del logo |
 | Linea del percorso: nucleo 6 / 16 px, bordo 2 px, fermata raggio 9 px | `--route-line-*` | proporzioni del logo (6/10 e 16/20) |
 | Tacca e marcatore 28 px visibili, bersaglio 44 px | `--route-line-tick-size`, `--marker-size` | forma leggibile dentro il bersaglio minimo |
-| Alone Bianco 2 px e anello 3 px dei marcatori | `--marker-halo-width`, `--marker-ring-width` | contrasto su Cartone (§12) |
+| Alone Bianco 2 px e anello 3 px dei marcatori | `--marker-halo-width`, `--marker-ring-width` | contrasto su Cartone (§13) |
 | Filo sulla mappa: 4 px a piedi, 10 px in mezzo | `--map-route-*-width` | scala ridotta del rapporto della Linea |
 | Altezza minima mappa 20 rem | `--map-min-height` | area fissa al caricamento (ux §7.6) |
 | Interruttore 52 × 28 px | `--switch-*` | dentro un bersaglio di 44 px |
+| Stati disabilitati: fondo Base, testo Grafite chiaro, bordo Cartone | `--color-disabled-*` | colori approvati; testo comunque 4,97:1 |
+| Badge linea e marcatori P/A: Grafite con testo Bianco | `--color-line-badge`, `--marker-endpoint-*` | stessa coppia dell'azione primaria |
+| Link: Grafite sottolineato 1 px, 3 px al passaggio, distanza 0,2 em | `base.css` | design.md non definisce i link |
+| Avvisi: errore su Rosa freno; conferma e informazione su Bianco con bordo sinistro Verde varco / Bordo | `--notice-*` | Rosa freno approvato solo come fondo avviso |
+| Mappa: strade Bianche con bordo Cartone | `--color-map-road`, `--map-road-casing` | colori approvati; stile «gesso» da finire (§12) |
+| Gutter 24 px, padding pulsanti 24 px, padding campi 12 px | `--grid-gutter`, `--button-padding-inline`, `--field-padding-inline` | dalla scala approvata |
+| Indicatore d'attesa a tre segmenti della Linea; mini-Linea dello Stepper | schede `calculate-action.md`, `stepper.md` | elemento firma riusato, statico con movimento ridotto |
+| Tratto minimo 44 px nella Linea del percorso | scheda `route-line.md` | bersaglio minimo delle tacche |
+| Tipo di elemento sconosciuto: punto Grafite 12 px + etichetta, nessuna forma semantica | scheda `element-marker.md` | «un ruolo, una forma»: non si presta la forma di un altro ruolo |
+| Passaggio e selezione dei marcatori: contorno Grafite fuori dall'alone | scheda `element-marker.md` | la forma non tocca mai il Grafite (Blu su Grafite 2,45:1) |
 | Fuoco: alone Bianco anche fuori dall'anello | `base.css` | design.md dice «spazio Bianco 2 px», il mandato «alone»: entrambi applicati, così l'anello si vede anche su Grafite e satellite |
 
 ---
 
-## 12. Verifica dei contrasti
+## 12. Punti aperti
 
-Calcolo WCAG 2.x (luminanza relativa sRGB) eseguito da uno script che legge `tokens.css`, risolve
+1. **Colori della mappa oltre la palette**: acqua, verde urbano e ferrovie non hanno un colore approvato. Da decidere con la persona prima di scrivere lo stile MapLibre «gesso».
+2. **Filo sul satellite**: il bordo Grafite regge su tutti i fondi chiari, ma su zone scure del satellite il contrasto non è garantito. Da verificare con foto reali; possibile soluzione senza colori nuovi: alone Bianco esterno al bordo Grafite solo sul satellite.
+3. **Tacche vicine nella Linea del percorso**: con la scala in minuti più tacche possono cadere a meno di 44 px. Regola di raggruppamento da scegliere in costruzione (`docs/componenti/route-line.md`).
+4. **Fuoco «spazio» o «alone»**: `base.css` applica entrambi (spazio Bianco 2 px fra controllo e anello, alone Bianco 2 px fuori dall'anello). Da confermare a vista sulla mappa e sul pulsante Grafite.
+5. **Asse larghezza di Archivo**: fissato a 125% come nel logo; design.md indica 118-125. Da verificare con il file del carattere effettivamente caricato.
+
+---
+
+## 13. Verifica dei contrasti
+
+Calcolo WCAG 2.x (luminanza relativa sRGB) eseguito da `ops/design_tokens_check.py`, che legge `tokens.css`, risolve
 le catene `var()`, confronta il CSS con `docs/design-tokens.json` e controlla che componenti e
 `base.css` non usino primitivi né colori scritti a mano. Soglie: testo 4,5:1; componenti e
-grafica 3:1 (WCAG 1.4.3 e 1.4.11). Esito della prima emissione: **0 errori**.
+grafica 3:1 (WCAG 1.4.3 e 1.4.11). Il JSON si confronta anche risolvendo ogni alias fino al
+valore. Esito della prima emissione: **55 coppie, 0 errori**. Rigenerare la tabella con
+`python3 ops/design_tokens_check.py . --table` (esce con codice 1 se una verifica fallisce).
 
 <!-- contrasti:inizio -->
 | Uso | Primo piano | Fondo | Rapporto | Soglia | Esito |
@@ -443,13 +465,3 @@ Coppie informative (non ammesse come uso; spiegano bordo e alone obbligatori):
 | Testo secondario su Cartone: vietato | `--color-text-muted` #5B6368 | `--color-surface-pressed` #AEB4B1 | 2.91:1 |
 | Bordo disabilitato (esente, 1.4.11) | `--color-disabled-border` #AEB4B1 | `--color-surface` #FFFFFF | 2.11:1 |
 <!-- contrasti:fine -->
-
----
-
-## 13. Punti aperti
-
-1. **Colori della mappa oltre la palette**: acqua, verde urbano e ferrovie non hanno un colore approvato. Da decidere con la persona prima di scrivere lo stile MapLibre «gesso».
-2. **Filo sul satellite**: il bordo Grafite regge su tutti i fondi chiari, ma su zone scure del satellite il contrasto non è garantito. Da verificare con foto reali; possibile soluzione senza colori nuovi: alone Bianco esterno al bordo Grafite solo sul satellite.
-3. **Tacche vicine nella Linea del percorso**: con la scala in minuti più tacche possono cadere a meno di 44 px. Regola di raggruppamento da scegliere in costruzione (`docs/componenti/route-line.md`).
-4. **Fuoco «spazio» o «alone»**: `base.css` applica entrambi (spazio Bianco 2 px fra controllo e anello, alone Bianco 2 px fuori dall'anello). Da confermare a vista sulla mappa e sul pulsante Grafite.
-5. **Asse larghezza di Archivo**: fissato a 125% come nel logo; design.md indica 118-125. Da verificare con il file del carattere effettivamente caricato.

@@ -4,7 +4,7 @@
 velocità, riepilogo con «Riduci effetti»). Valori salvati nel dispositivo. **Non usarlo** per
 moduli lunghi o con invio al server.
 
-**Anatomia**: indicatore «Passo N di 4» in testo (più una Linea del percorso in miniatura con N
+**Anatomia**: indicatore «Passo N di 4» in testo (più [derivato] una Linea del percorso in miniatura con N
 fermate piene, decorativa e `aria-hidden`) · titolo del passo (domanda, H1) · controllo · testo
 d'aiuto · «Indietro» (secondary), «Avanti» (primary), «Salta» (quiet).
 

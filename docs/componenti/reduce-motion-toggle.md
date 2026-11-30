@@ -10,6 +10,7 @@ raggio 4 px) · stato a parole («attivo» / «non attivo») · motivo quando bl
 ## Props
 | Nome | Tipo | Predefinito |
 |---|---|---|
+| `variant` | `"nav" \| "page"` | `"nav"` |
 | `checked` | `boolean` | segue `prefers-reduced-motion` |
 | `systemRequestsReduce` | `boolean` | da `matchMedia` |
 | `allowOverride` | `boolean` (vero solo nella pagina Accessibilità) | `false` |

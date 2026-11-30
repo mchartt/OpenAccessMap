@@ -1,5 +1,5 @@
 {
-  "$description": "OpenAccessMap, sistema «Plastico» 1.0.0. Generato da frontend/src/styles/tokens.css (fonte unica). Riferimenti {livello.nome} = var(--nome).",
+  "$description": "OpenAccessMap, sistema «Plastico» 1.0.0. Generato da frontend/src/styles/tokens.css (fonte unica) con ops/design_tokens_check.py --write-json. Riferimenti {livello.nome} = var(--nome). Valori clamp/calc/percentuali senza $type: sono valori CSS in $extensions.",
   "primitive": {
     "oam-color-gesso": {
       "$value": "#F3F4F2",
@@ -271,28 +271,34 @@
       "$type": "cubicBezier"
     },
     "oam-z-0": {
-      "$value": "0px",
-      "$type": "dimension"
+      "$value": 0,
+      "$type": "number",
+      "$description": "[derivato] non presente in docs/design.md"
     },
     "oam-z-10": {
       "$value": 10,
-      "$type": "number"
+      "$type": "number",
+      "$description": "[derivato] non presente in docs/design.md"
     },
     "oam-z-20": {
       "$value": 20,
-      "$type": "number"
+      "$type": "number",
+      "$description": "[derivato] non presente in docs/design.md"
     },
     "oam-z-30": {
       "$value": 30,
-      "$type": "number"
+      "$type": "number",
+      "$description": "[derivato] non presente in docs/design.md"
     },
     "oam-z-40": {
       "$value": 40,
-      "$type": "number"
+      "$type": "number",
+      "$description": "[derivato] non presente in docs/design.md"
     },
     "oam-z-50": {
       "$value": 50,
-      "$type": "number"
+      "$type": "number",
+      "$description": "[derivato] non presente in docs/design.md"
     }
   },
   "semantic": {

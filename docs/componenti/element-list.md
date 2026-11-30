@@ -34,10 +34,10 @@ le fermate non accessibili sono comunque evitate nel calcolo.
 
 ## Tastiera e lettore di schermo
 Gruppi con titolo `h3`; elenco `<ul>` per gruppo. Link Street View con «(nuova scheda)» nel testo.
-Cambiando il filtro il conteggio si aggiorna e si annuncia (`status`: «Ostacoli: 3 su 5»).
+Cambiando il filtro il conteggio si aggiorna e si annuncia (`status`: «Ostacoli: 3 su 5» [testo nuovo]).
 
 ## Contenuti
-Descrizione fino a 200 caratteri, poi «Mostra tutto». Stato della stazione: solo «Stato
+Descrizione fino a 200 caratteri, poi «Mostra tutto» [testo nuovo]. Stato della stazione: solo «Stato
 dell'ascensore non disponibile» oggi; «accessibile» / «accessibilità non garantita» con fonte (dati
 ATM) solo quando il backend lo fornirà.
 

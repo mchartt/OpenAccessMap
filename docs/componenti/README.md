@@ -5,7 +5,7 @@ Una scheda per componente. Regole del sistema in `DESIGN.md`; valori in
 
 Ogni scheda: scopo e quando non usarlo, anatomia, props (≤ 7), varianti (stesso contratto:
 chi usa il componente non deve sapere quale variante riceve), stati, tastiera, lettore di schermo,
-limiti dei contenuti, token, esempio. I testi tra «» vengono da `docs/ux.md` e si usano così.
+limiti dei contenuti, token, esempio. I testi tra «» vengono da `docs/ux.md` e si usano così, **tranne** quelli marcati `[testo nuovo]`: sono proposte di questo sistema da validare con la persona. Le scelte visive non presenti in `docs/design.md` sono marcate `[derivato]`.
 `[ASSUNZIONE]` e `[FASE 4]` riprendono le marcature di `docs/ux.md`.
 
 Regole comuni a tutti (ux §7):
