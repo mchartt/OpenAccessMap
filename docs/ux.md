@@ -266,7 +266,7 @@ Principi:
 - Ogni capitolo è una sezione con un titolo vero (h2) e un testo di 1-2 frasi: lettore di schermo
   e motori leggono il racconto anche senza la scena.
 - La scena mostra luoghi e dati reali quando li ha (partenza e arrivo di un esempio reale, i
-  numeri di `progetto.md`), ma **mai** tappe, linee o durate di un esempio, che cambiano con l'ora; dove servono dati che oggi non escono strutturati dal backend, è una scena
+  numeri di `progetto.md`); tappe, linee o durate di un esempio compaiono solo **datate** ("calcolato il … alle …"), come nel cartiglio approvato il 2026-11-30; dove servono dati che oggi non escono strutturati dal backend, è una scena
   illustrativa dichiarata, senza percorsi o numeri inventati [FASE 4].
 - L'omino: figura semplice; se è in carrozzina o a piedi si decide in fase 5 con la persona.
 

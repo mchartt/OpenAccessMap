@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "logo-orizzontale",
+      "kind": "logo",
+      "description": "Logo: Linea del percorso in miniatura + nome in Archivo convertito in tracciati",
+      "usage": [
+        "intestazione",
+        "piè di pagina"
+      ],
+      "source": "designed",
+      "tool": "asset/script/logo.py (fonttools, uharfbuzz)",
+      "prompt": "",
+      "license": "Logo del progetto; font Archivo SIL OFL 1.1 (asset/originali/font/OFL-Archivo.txt)",
+      "author": "OpenAccessMap (redesign frontend)",
+      "altText": "OpenAccessMap",
+      "original": "asset/originali/logo/logo-orizzontale.svg",
+      "optimized": [
+        "asset/originali/logo/logo-orizzontale.svg"
+      ],
+      "costUsd": 0,
+      "createdAt": "2026-11-30"
+    },
+    {
+      "id": "logo-negativo",
+      "kind": "logo",
+      "description": "Logo per fondi scuri",
+      "usage": [
+        "fondi scuri"
+      ],
+      "source": "designed",
+      "tool": "asset/script/logo.py",
+      "prompt": "",
+      "license": "come logo-orizzontale",
+      "author": "OpenAccessMap (redesign frontend)",
+      "altText": "OpenAccessMap",
+      "original": "asset/originali/logo/logo-orizzontale-negativo.svg",
+      "optimized": [
+        "asset/originali/logo/logo-orizzontale-negativo.svg"
+      ],
+      "costUsd": 0,
+      "createdAt": "2026-11-30"
+    },
+    {
+      "id": "marchio",
+      "kind": "logo",
+      "description": "Solo marchio (Linea del percorso in miniatura)",
+      "usage": [
+        "usi ridotti"
+      ],
+      "source": "designed",
+      "tool": "asset/script/logo.py",
+      "prompt": "",
+      "license": "Logo del progetto",
+      "author": "OpenAccessMap (redesign frontend)",
+      "altText": "OpenAccessMap",
+      "original": "asset/originali/logo/marchio.svg",
+      "optimized": [
+        "asset/originali/logo/marchio.svg"
+      ],
+      "costUsd": 0,
+      "createdAt": "2026-11-30"
+    },
+    {
+      "id": "favicon",
+      "kind": "icon",
+      "description": "Favicon: percorso a gomito con due fermate su fondo Grafite",
+      "usage": [
+        "<head>",
+        "manifest web"
+      ],
+      "source": "designed",
+      "tool": "asset/script/logo.py + raster.js",
+      "prompt": "",
+      "license": "Logo del progetto",
+      "author": "OpenAccessMap (redesign frontend)",
+      "altText": "",
+      "original": "asset/originali/logo/favicon.svg",
+      "optimized": [
+        "asset/originali/logo/favicon-32.png",
+        "asset/originali/logo/favicon-180.png",
+        "asset/originali/logo/favicon-192.png",
+        "asset/originali/logo/favicon-512.png",
+        "asset/originali/logo/favicon.svg"
+      ],
+      "costUsd": 0,
+      "createdAt": "2026-11-30"
+    },
+    {
+      "id": "condivisione",
+      "kind": "social",
+      "description": "Immagine di condivisione 1200×630: plastico + riquadro con logo, frase e descrizione",
+      "usage": [
+        "og:image",
+        "twitter:image"
+      ],
+      "source": "designed",
+      "tool": "asset/script/raster.js",
+      "prompt": "",
+      "license": "Mappa: © OpenStreetMap contributors (ODbL), tile © OpenMapTiles via OpenFreeMap; dati del percorso dal backend OpenAccessMap (OTP, ORS); render nostro",
+      "author": "OpenAccessMap (redesign frontend)",
+      "altText": "OpenAccessMap: vedi prima di uscire il percorso che puoi fare davvero. Plastico bianco di Milano con un percorso arancio.",
+      "original": "asset/originali/condivisione-1200x630.png",
+      "optimized": [
+        "asset/ottimizzati/condivisione-1200x630.jpg"
+      ],
+      "costUsd": 0,
+      "createdAt": "2026-11-30"
+    },
+    {
+      "id": "copertina-plastico",
+      "kind": "render",
+      "description": "Plastico 3D di Milano (stile gesso) con il percorso dell'esempio 5 in diagonale e il segnale di bordo alto",
+      "usage": [
+        "copertina, immagine statica (LCP)"
+      ],
+      "source": "rendered",
+      "tool": "asset/script/render-gesso.html (MapLibre 6.20 + OpenFreeMap)",
+      "prompt": "",
+      "license": "Mappa: © OpenStreetMap contributors (ODbL), tile © OpenMapTiles via OpenFreeMap; dati del percorso dal backend OpenAccessMap (OTP, ORS); render nostro",
+      "author": "OpenAccessMap (redesign frontend)",
+      "altText": "Plastico bianco di Milano tra corso Magenta e il Castello Sforzesco. Il filo arancio di un percorso attraversa gli isolati; lungo il tratto a piedi un segnale di bordo alto e un bar.",
+      "original": "asset/originali/render/cover-1600.jpg",
+      "optimized": [
+        "asset/ottimizzati/render/cover-1600-1024.avif",
+        "asset/ottimizzati/render/cover-1600-1024.webp",
+        "asset/ottimizzati/render/cover-1600-1440.avif",
+        "asset/ottimizzati/render/cover-1600-1440.webp",
+        "asset/ottimizzati/render/cover-1600-1920.avif",
+        "asset/ottimizzati/render/cover-1600-1920.webp",
+        "asset/ottimizzati/render/cover-1600-390.avif",
+        "asset/ottimizzati/render/cover-1600-390.webp",
+        "asset/ottimizzati/render/cover-1600-768.avif",
+        "asset/ottimizzati/render/cover-1600-768.webp",
+        "asset/ottimizzati/render/cover-390-390.avif",
+        "asset/ottimizzati/render/cover-390-390.webp",
+        "asset/ottimizzati/render/cover-390-768.avif",
+        "asset/ottimizzati/render/cover-390-768.webp",
+        "asset/ottimizzati/render/cover-390-780.avif",
+        "asset/ottimizzati/render/cover-390-780.webp"
+      ],
+      "costUsd": 0,
+      "createdAt": "2026-11-30"
+    },
+    {
+      "id": "capitolo-1",
+      "kind": "render",
+      "description": "Capitolo 1: il bordo alto visto da vicino",
+      "usage": [
+        "copertina, capitolo 1 (versione statica e movimento ridotto)"
+      ],
+      "source": "rendered",
+      "tool": "asset/script/render-gesso.html",
+      "prompt": "",
+      "license": "Mappa: © OpenStreetMap contributors (ODbL), tile © OpenMapTiles via OpenFreeMap; dati del percorso dal backend OpenAccessMap (OTP, ORS); render nostro",
+      "author": "OpenAccessMap (redesign frontend)",
+      "altText": "Strada di Milano vista dall'altezza di una persona: il percorso arriva a un segnale di bordo marciapiede alto.",
+      "original": "asset/originali/render/ch1-1200.png",
+      "optimized": [
+        "asset/ottimizzati/render/ch1-1200-1024.avif",
+        "asset/ottimizzati/render/ch1-1200-1024.webp",
+        "asset/ottimizzati/render/ch1-1200-1440.avif",
+        "asset/ottimizzati/render/ch1-1200-1440.webp",
+        "asset/ottimizzati/render/ch1-1200-1920.avif",
+        "asset/ottimizzati/render/ch1-1200-1920.webp",
+        "asset/ottimizzati/render/ch1-1200-390.avif",
+        "asset/ottimizzati/render/ch1-1200-390.webp",
+        "asset/ottimizzati/render/ch1-1200-768.avif",
+        "asset/ottimizzati/render/ch1-1200-768.webp"
+      ],
+      "costUsd": 0,
+      "createdAt": "2026-11-30"
+    },
+    {
+      "id": "capitolo-2",
+      "kind": "render",
+      "description": "Capitolo 2: partenza e arrivo dall'alto",
+      "usage": [
+        "copertina, capitolo 2 (versione statica e movimento ridotto)"
+      ],
+      "source": "rendered",
+      "tool": "asset/script/render-gesso.html",
+      "prompt": "",
+      "license": "Mappa: © OpenStreetMap contributors (ODbL), tile © OpenMapTiles via OpenFreeMap; dati del percorso dal backend OpenAccessMap (OTP, ORS); render nostro",
+      "author": "OpenAccessMap (redesign frontend)",
+      "altText": "Mappa di Milano vista dall'alto con due punti: partenza vicino a piazzale Baracca, arrivo all'Ortomercato.",
+      "original": "asset/originali/render/ch2-1200.png",
+      "optimized": [
+        "asset/ottimizzati/render/ch2-1200-1024.avif",
+        "asset/ottimizzati/render/ch2-1200-1024.webp",
+        "asset/ottimizzati/render/ch2-1200-1440.avif",
+        "asset/ottimizzati/render/ch2-1200-1440.webp",
+        "asset/ottimizzati/render/ch2-1200-1920.avif",
+        "asset/ottimizzati/render/ch2-1200-1920.webp",
+        "asset/ottimizzati/render/ch2-1200-390.avif",
+        "asset/ottimizzati/render/ch2-1200-390.webp",
+        "asset/ottimizzati/render/ch2-1200-768.avif",
+        "asset/ottimizzati/render/ch2-1200-768.webp"
+      ],
+      "costUsd": 0,
+      "createdAt": "2026-11-30"
+    },
+    {
+      "id": "capitolo-3",
+      "kind": "render",
+      "description": "Capitolo 3: il percorso con i segnali",
+      "usage": [
+        "copertina, capitolo 3 (versione statica e movimento ridotto)"
+      ],
+      "source": "rendered",
+      "tool": "asset/script/render-gesso.html",
+      "prompt": "",
+      "license": "Mappa: © OpenStreetMap contributors (ODbL), tile © OpenMapTiles via OpenFreeMap; dati del percorso dal backend OpenAccessMap (OTP, ORS); render nostro",
+      "author": "OpenAccessMap (redesign frontend)",
+      "altText": "Plastico di Milano con il percorso arancio e i segnali lungo il tratto a piedi: un bordo alto e un bar.",
+      "original": "asset/originali/render/ch3-1200.png",
+      "optimized": [
+        "asset/ottimizzati/render/ch3-1200-1024.avif",
+        "asset/ottimizzati/render/ch3-1200-1024.webp",
+        "asset/ottimizzati/render/ch3-1200-1440.avif",
+        "asset/ottimizzati/render/ch3-1200-1440.webp",
+        "asset/ottimizzati/render/ch3-1200-1920.avif",
+        "asset/ottimizzati/render/ch3-1200-1920.webp",
+        "asset/ottimizzati/render/ch3-1200-390.avif",
+        "asset/ottimizzati/render/ch3-1200-390.webp",
+        "asset/ottimizzati/render/ch3-1200-768.avif",
+        "asset/ottimizzati/render/ch3-1200-768.webp"
+      ],
+      "costUsd": 0,
+      "createdAt": "2026-11-30"
+    },
+    {
+      "id": "capitolo-4",
+      "kind": "render",
+      "description": "Capitolo 4: l'arrivo",
+      "usage": [
+        "copertina, capitolo 4 (versione statica e movimento ridotto)"
+      ],
+      "source": "rendered",
+      "tool": "asset/script/render-gesso.html",
+      "prompt": "",
+      "license": "Mappa: © OpenStreetMap contributors (ODbL), tile © OpenMapTiles via OpenFreeMap; dati del percorso dal backend OpenAccessMap (OTP, ORS); render nostro",
+      "author": "OpenAccessMap (redesign frontend)",
+      "altText": "Plastico della zona dell'Ortomercato: l'ultimo tratto del percorso arriva alla bandiera d'arrivo.",
+      "original": "asset/originali/render/ch4-1200.png",
+      "optimized": [
+        "asset/ottimizzati/render/ch4-1200-1024.avif",
+        "asset/ottimizzati/render/ch4-1200-1024.webp",
+        "asset/ottimizzati/render/ch4-1200-1440.avif",
+        "asset/ottimizzati/render/ch4-1200-1440.webp",
+        "asset/ottimizzati/render/ch4-1200-1920.avif",
+        "asset/ottimizzati/render/ch4-1200-1920.webp",
+        "asset/ottimizzati/render/ch4-1200-390.avif",
+        "asset/ottimizzati/render/ch4-1200-390.webp",
+        "asset/ottimizzati/render/ch4-1200-768.avif",
+        "asset/ottimizzati/render/ch4-1200-768.webp"
+      ],
+      "costUsd": 0,
+      "createdAt": "2026-11-30"
+    },
+    {
+      "id": "mappa-risultato",
+      "kind": "render",
+      "description": "Mappa 2D del risultato dell'esempio 5 (riferimento visivo; nel sito la mappa è viva)",
+      "usage": [
+        "mockup, documentazione"
+      ],
+      "source": "rendered",
+      "tool": "asset/script/render-gesso.html",
+      "prompt": "",
+      "license": "Mappa: © OpenStreetMap contributors (ODbL), tile © OpenMapTiles via OpenFreeMap; dati del percorso dal backend OpenAccessMap (OTP, ORS); render nostro",
+      "author": "OpenAccessMap (redesign frontend)",
+      "altText": "Mappa del percorso da piazzale Baracca all'Ortomercato con i segnali.",
+      "original": "asset/originali/render/result-900.jpg",
+      "optimized": [
+        "asset/ottimizzati/render/result-900-1024.avif",
+        "asset/ottimizzati/render/result-900-1024.webp",
+        "asset/ottimizzati/render/result-900-1440.avif",
+        "asset/ottimizzati/render/result-900-1440.webp",
+        "asset/ottimizzati/render/result-900-1800.avif",
+        "asset/ottimizzati/render/result-900-1800.webp",
+        "asset/ottimizzati/render/result-900-390.avif",
+        "asset/ottimizzati/render/result-900-390.webp",
+        "asset/ottimizzati/render/result-900-768.avif",
+        "asset/ottimizzati/render/result-900-768.webp",
+        "asset/ottimizzati/render/result-390-390.avif",
+        "asset/ottimizzati/render/result-390-390.webp",
+        "asset/ottimizzati/render/result-390-768.avif",
+        "asset/ottimizzati/render/result-390-768.webp",
+        "asset/ottimizzati/render/result-390-780.avif",
+        "asset/ottimizzati/render/result-390-780.webp"
+      ],
+      "costUsd": 0,
+      "createdAt": "2026-11-30"
+    },
+    {
+      "id": "pittogrammi",
+      "kind": "icons",
+      "description": "Sprite SVG: contenitori dei segnali (triangolo, cerchio, quadrato, mezzi, partenza/arrivo) e 17 pittogrammi",
+      "usage": [
+        "mappa, linee del percorso, elenchi, legenda"
+      ],
+      "source": "designed",
+      "tool": "disegnati a mano in SVG (docs/context/icons/pittogrammi.html)",
+      "prompt": "",
+      "license": "Disegni originali del progetto; forme ispirate alla grammatica dei segnali (Convenzione di Vienna, ISO 7010), nessun cartello ufficiale copiato; sedia a rotelle in forma attiva ispirata all'Accessible Icon Project (pubblico dominio), ridisegnata",
+      "author": "OpenAccessMap (redesign frontend)",
+      "altText": "Decorativi: il testo accanto porta il significato",
+      "original": "docs/context/icons/pittogrammi.html",
+      "optimized": [
+        "asset/ottimizzati/pittogrammi.svg"
+      ],
+      "costUsd": 0,
+      "createdAt": "2026-11-30"
+    },
+    {
+      "id": "font-archivo",
+      "kind": "font",
+      "description": "Archivo variabile (wght 100-900, wdth 62-125)",
+      "usage": [
+        "titoli, nome"
+      ],
+      "source": "stock",
+      "tool": "Google Fonts (github.com/google/fonts)",
+      "prompt": "",
+      "license": "SIL Open Font License 1.1",
+      "author": "Omnibus-Type",
+      "altText": "",
+      "original": "asset/originali/font/Archivo-VF.ttf",
+      "optimized": [
+        "da installare in fase 7: @fontsource-variable/archivo (woff2, self-hosted)"
+      ],
+      "costUsd": 0,
+      "createdAt": "2026-11-30"
+    },
+    {
+      "id": "font-atkinson",
+      "kind": "font",
+      "description": "Atkinson Hyperlegible Next",
+      "usage": [
+        "testo, interfaccia, dati"
+      ],
+      "source": "stock",
+      "tool": "Google Fonts / Fontsource",
+      "prompt": "",
+      "license": "SIL Open Font License 1.1",
+      "author": "Braille Institute of America",
+      "altText": "",
+      "original": "",
+      "optimized": [
+        "da installare in fase 7: @fontsource-variable/atkinson-hyperlegible-next (woff2, self-hosted)"
+      ],
+      "costUsd": 0,
+      "createdAt": "2026-11-30"
+    }
+  ]
+}

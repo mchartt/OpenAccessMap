@@ -13,15 +13,15 @@
 - [x] 2. Obiettivi (`obiettivi-sito`)
 - [x] 3. Tipologia e UX (`tipologia-sito`, `esperto-ux`): mappa pagine, onboarding, percorsi
 - [x] 4. Architettura e tecnologia (`architettura-sito`): dove vive il frontend, adapter, 3D
-- [~] 5. Design (`design-sito`)
-- [ ] 6. Asset (`crea-asset`)
+- [x] 5. Design (`design-sito`)
+- [~] 6. Asset (`crea-asset`)
 - [ ] 7. Costruzione (`costruisci-sito` / `sito-film`)
 - [ ] 8. Verifica (`verifica-sito`)
 - [ ] 9. Messa online (`deploy-sito`): da chiarire se previsto
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
 
 ## Fase corrente
-Fase 5: design system 2.0.0 allineato ai segnali (0 errori), pittogrammi v2, mockup v3 pubblicato; correzioni della revisione dei cancelli 5/5b applicate. In attesa dell'approvazione della persona.
+Fase 6 (asset) in corso; poi fase 7 (costruzione) per incrementi (`docs/architettura.md` §11-bis).
 
 ## Prossima azione
 Approvazione del mockup v3 (https://claude.ai/artifact/Gyw7o9ohcCW9M2ycZAg2RY) e conferma: cartiglio con un esempio datato in copertina (ux §5 contro design §1.5). Poi chiusura fase 5 e fase 6 (asset: logo definitivo, favicon, immagini statiche della scena).

@@ -304,3 +304,4 @@ livello three.js della scena.
 | Data | Cosa | Esito |
 |---|---|---|
 | 2026-11-30 | Concept | **Plastico** scelto dalla persona |
+| 2026-11-30 | Mockup v3 e design system 2.0 | **Approvati** dalla persona; cartiglio con esempio datato in copertina approvato |
