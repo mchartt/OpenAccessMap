@@ -1,0 +1,26 @@
+---
+import Base from "@/layouts/Base.astro";
+import SignUpForm from "@/features/account/SignUpForm";
+import { ACCOUNT_TEXT as T } from "@/content/account";
+---
+
+<Base title={T.signUpTitle} current="registrati" description={T.signUpLede}>
+  <div class="gutter">
+    <div class="wrap account-page">
+      <h1>{T.signUpTitle}</h1>
+      <p class="lede">{T.signUpLede}</p>
+      <SignUpForm client:load />
+      <noscript>
+        <p class="notice">
+          Serve JavaScript. Puoi usare l'<a href="/classic/signup">interfaccia originale</a>.
+        </p>
+      </noscript>
+      <p>
+        {T.haveAccount}{" "}
+        <a href="/accedi/" data-keep-next>
+          {T.signInTitle}
+        </a>
+      </p>
+    </div>
+  </div>
+</Base>

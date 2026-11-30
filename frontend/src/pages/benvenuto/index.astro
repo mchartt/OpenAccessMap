@@ -1,0 +1,12 @@
+---
+import Base from "@/layouts/Base.astro";
+import Welcome from "@/features/account/Welcome";
+---
+
+<Base title="Benvenuto" current="benvenuto" description="Imposta una volta come ti muovi.">
+  <div class="gutter">
+    <div class="wrap account-page">
+      <Welcome client:load />
+    </div>
+  </div>
+</Base>

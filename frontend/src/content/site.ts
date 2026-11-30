@@ -11,6 +11,7 @@ export const SITE = {
   ],
   primaryAction: { label: "Calcola un percorso", href: "/pianifica/" },
   signIn: { label: "Accedi", href: "/accedi/" },
+  signOut: "Esci",
   skip: "Salta al contenuto",
   menu: "Menu",
   footerNote: "Progetto universitario del Politecnico di Milano. Dati aperti, codice aperto.",
