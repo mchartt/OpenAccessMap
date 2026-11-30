@@ -29,6 +29,7 @@
   --oam-color-bordo: oklch(59.64% 0.0094 168.55);          /* #7A817E bordi dei controlli */
   --oam-color-cartone: oklch(76.43% 0.0079 164.87);        /* #AEB4B1 volumi e decorazioni non essenziali */
   --oam-color-base: oklch(92.89% 0.0034 145.55);           /* #E6E8E6 fondo della base della città */
+  --oam-color-acqua: oklch(88.04% 0.0066 185.25);           /* #D3D9D8 [derivato] acqua sulla mappa gesso, appena più fredda della base */
   --oam-color-filo: oklch(62.79% 0.1888 38.87);            /* #E2531B percorso; mai testo */
   --oam-color-rosso-freno: oklch(52.19% 0.1723 26.17);     /* #B8312F ostacolo, errore */
   --oam-color-verde-varco: oklch(51.54% 0.1096 157.45);    /* #1E7A4E facilitatore, successo */
@@ -174,6 +175,7 @@
   --color-map-land: var(--oam-color-base);
   --color-map-building: var(--oam-color-cartone);
   --color-map-road: var(--oam-color-bianco);
+  --color-map-water: var(--oam-color-acqua);
 }
 
 /* Tipografia, spazio, forma, movimento: semantici indipendenti dal tema. */
@@ -329,6 +331,9 @@
   --map-building: var(--color-map-building);
   --map-road: var(--color-map-road);
   --map-road-casing: var(--color-border-decor);
+  --map-water: var(--color-map-water);
+  --map-fit-padding: 56;              /* [derivato] px attorno al percorso inquadrato (numero: lo legge MapLibre) */
+  --map-sign-gap: 4;                  /* [derivato] px fra segnali vicini aperti a ventaglio */
   --map-route-walk-width: 4px;        /* [derivato] */
   --map-route-transit-width: 10px;    /* [derivato] */
   --map-route-casing-width: var(--border-width-control);

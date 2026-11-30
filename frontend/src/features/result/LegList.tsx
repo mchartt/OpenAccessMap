@@ -1,5 +1,5 @@
 import type { Route } from "@/domain/route";
-import { formatDistance } from "@/domain/format";
+import { formatDistanceRange, sentenceCase } from "@/domain/format";
 import { Pict, Sign } from "@/components/Sign";
 import { END_SIGN, START_SIGN, signFor, transitMode } from "@/features/map/markers/registry";
 import { RESULT_TEXT as T } from "@/content/result";
@@ -40,7 +40,7 @@ export function LegList({ route }: { route: Route }) {
               {row.meta && <span className="meta">{row.meta}</span>}
               {row.elements.length > 0 && (
                 <ul className="elements" aria-label={T.alongLeg}>
-                  {row.elements.map(({ element: e, distanceM }) => {
+                  {row.elements.map(({ element: e, distanceM, count, lastDistanceM }) => {
                     const sign = signFor(e.kind, e.name);
                     return (
                       <li key={`${e.id}-${distanceM}`}>
@@ -48,13 +48,20 @@ export function LegList({ route }: { route: Route }) {
                         <div>
                           <span className="el-head">
                             <strong>
-                              {e.name}
+                              {sentenceCase(e.name)}
+                              {count > 1 && (
+                                <span className="el-count" aria-hidden="true">
+                                  {" "}
+                                  ×{count}
+                                </span>
+                              )}
                               <span className="visually-hidden">
                                 , {sign.kindLabel.toLowerCase()}
+                                {count > 1 ? T.sameNearby(count) : ""}
                               </span>
                             </strong>
                             <span className="dist">
-                              {formatDistance(distanceM)}
+                              {formatDistanceRange(distanceM, lastDistanceM)}
                               <span className="visually-hidden"> dalla partenza del tratto</span>
                             </span>
                           </span>

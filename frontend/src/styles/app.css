@@ -20,10 +20,7 @@
 .site-footer .wrap { display: grid; gap: var(--space-s); }
 .footer-nav { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-l); }
 .footer-nav a { min-height: var(--target-min); display: inline-flex; align-items: center; }
-@media (max-width: 767px) {
-  .nav { gap: 0 var(--space-m); }
-  .nav .btn-primary { display: none; }
-}
+/* Sotto i 768 px: logo + "Menu"; la navigazione è un pannello (components.css). */
 
 /* ---- Pulsanti ---- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--button-gap); min-height: var(--button-height); min-width: var(--button-min-width); padding-inline: var(--button-padding-inline); border-radius: var(--button-radius); font-weight: var(--button-font-weight); text-decoration: none; border: var(--button-border-width) solid transparent; cursor: pointer; transition: background-color var(--motion-duration-state) var(--motion-easing); }

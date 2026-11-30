@@ -34,7 +34,26 @@ export function utcToRomeTime(iso: string): string {
   return Number.isNaN(d.getTime()) ? "" : ROME.format(d);
 }
 
+/** Spazio non divisibile tra numero e unità: "410 m" non va mai a capo. */
+const NBSP = "\u00A0";
 export const formatDistance = (m: number): string =>
-  m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1).replace(".", ",")} km`;
+  m < 1000
+    ? `${Math.round(m / 10) * 10}${NBSP}m`
+    : `${(m / 1000).toFixed(1).replace(".", ",")}${NBSP}km`;
+
+/** Intervallo di distanze: unità scritta una volta se è la stessa ("590–640 m"). */
+export function formatDistanceRange(a: number, b: number): string {
+  const [x, y] = [formatDistance(a), formatDistance(b)];
+  if (x === y) return x;
+  const [xn, xu] = x.split(NBSP);
+  const [yn, yu] = y.split(NBSP);
+  return xu === yu ? `${xn}–${yn}${NBSP}${yu}` : `${x}–${y}`;
+}
+
+/** Nomi di categoria dai dati OSM ("Bordo Marciapiede") in forma di frase ("Bordo marciapiede"). */
+export const sentenceCase = (s: string): string => {
+  const t = s.trim();
+  return t ? t[0]!.toUpperCase() + t.slice(1).toLowerCase() : t;
+};
 
 export const formatSpeed = (kmh: number): string => `${String(kmh).replace(".", ",")} km/h`;

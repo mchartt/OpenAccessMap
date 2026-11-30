@@ -8,6 +8,29 @@ import { RESULT_TEXT as T } from "@/content/result";
 export interface ElementRow {
   readonly element: MapElement;
   readonly distanceM: number;
+  /** Elementi uguali e vicini fusi in una riga (critica metà fase 7, M3). */
+  readonly count: number;
+  readonly lastDistanceM: number;
+}
+
+/** Distanza massima entro cui elementi uguali consecutivi diventano una riga sola. */
+export const GROUP_WITHIN_M = 100;
+
+const sameElement = (a: MapElement, b: MapElement) =>
+  a.kind === b.kind && a.name === b.name && a.description === b.description;
+
+/** Pre: `sorted` ordinato per distanza. Post: stessa sequenza, con i gruppi fusi. */
+export function groupElements(
+  sorted: readonly { element: MapElement; distanceM: number }[],
+): ElementRow[] {
+  const out: ElementRow[] = [];
+  for (const it of sorted) {
+    const g = out.at(-1);
+    if (g && sameElement(g.element, it.element) && it.distanceM - g.distanceM <= GROUP_WITHIN_M) {
+      out[out.length - 1] = { ...g, count: g.count + 1, lastDistanceM: it.distanceM };
+    } else out.push({ ...it, count: 1, lastDistanceM: it.distanceM });
+  }
+  return out;
 }
 export interface LegRow {
   readonly kind: "walk" | "transit" | "end";
@@ -47,13 +70,15 @@ export function describeLegs(route: Route): LegRow[] {
         meta: `${span} ${T.until(place(leg.to))}. ${T.stopUnavailable}`,
       };
     }
-    const elements = route.elements
-      .filter((e) => e.legIndex === i)
-      .map((e) => ({
-        element: e,
-        distanceM: leg.geometry ? Math.round(distanceAlongM(leg.geometry, e)) : 0,
-      }))
-      .sort((a, b) => a.distanceM - b.distanceM);
+    const elements = groupElements(
+      route.elements
+        .filter((e) => e.legIndex === i)
+        .map((e) => ({
+          element: e,
+          distanceM: leg.geometry ? Math.round(distanceAlongM(leg.geometry, e)) : 0,
+        }))
+        .sort((a, b) => a.distanceM - b.distanceM),
+    );
     const prev = route.legs[i - 1];
     const title =
       i === 0
@@ -83,7 +108,7 @@ export function describeLegs(route: Route): LegRow[] {
   rows.push({
     kind: "end",
     time: last.endTime,
-    title: T.arrival,
+    title: T.arrivalAt(place(last.to)),
     meta: "",
     elements: [],
     first: false,

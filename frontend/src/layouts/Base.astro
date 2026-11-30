@@ -5,6 +5,7 @@ import "@fontsource-variable/atkinson-hyperlegible-next";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
 import "@/styles/app.css";
+import "@/styles/components.css";
 import sprite from "@/components/pittogrammi.svg?raw";
 import logo from "../../../asset/originali/logo/logo-orizzontale.svg?raw";
 import { SITE } from "@/content/site";
@@ -53,7 +54,16 @@ const logoSvg = logo
         <a class="logo" href="/" aria-label={`${SITE.name}, copertina`}>
           <Fragment set:html={logoSvg} />
         </a>
-        <nav class="nav" aria-label="Principale">
+        <button
+          type="button"
+          class="btn btn-secondary menu-toggle"
+          aria-expanded="false"
+          aria-controls="nav-principale"
+          hidden
+        >
+          {SITE.menu}
+        </button>
+        <nav class="nav" id="nav-principale" aria-label="Principale">
           {SITE.nav.map((n) => (
             <a href={n.href} aria-current={current === n.id ? "page" : undefined}>
               {n.label}
@@ -68,6 +78,32 @@ const logoSvg = logo
         </nav>
       </div>
     </header>
+    <script>
+      // Menu a pannello sotto i 768 px (critica metà fase 7, M1). Senza JavaScript la
+      // navigazione resta visibile per intero: il pulsante nasce nascosto.
+      const btn = document.querySelector<HTMLButtonElement>(".menu-toggle");
+      const nav = document.getElementById("nav-principale");
+      if (btn && nav) {
+        const narrow = matchMedia("(max-width: 767px)");
+        const set = (open: boolean) => {
+          btn.setAttribute("aria-expanded", String(open));
+          nav.dataset.open = String(open);
+        };
+        const sync = () => {
+          btn.hidden = !narrow.matches;
+          set(false);
+        };
+        btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+            set(false);
+            btn.focus();
+          }
+        });
+        narrow.addEventListener("change", sync);
+        sync();
+      }
+    </script>
     <main id="contenuto" tabindex="-1">
       <slot />
     </main>
