@@ -442,7 +442,7 @@ Fonte: `resultData[]` con `mode`, `distance` (m), `start_name`, `end_name`, `sta
 - Vuoto: non può capitare con un risultato valido; se `resultData` è vuoto: "Il percorso non ha
   tappe da mostrare." [ASSUNZIONE].
 
-### 7.8 Ostacoli, facilitatori, servizi e stazioni (M7, S4)
+### 7.8 Ostacoli, facilitatori, servizi e stazioni (M7)
 Fonte: estratta dal ponte (ADR-002) [VERIFICATO con spike]. **Stato delle stazioni**: oggi il backend etichetta ogni fermata come accessibile per un bug (`docs/memoria/richieste-al-backend.md` n. 6): finché non è corretto si mostra "Stato dell'ascensore non disponibile" e si spiega che le fermate non accessibili sono comunque evitate nel calcolo.
 
 - Gruppi con titolo e numero: "Stazioni (2)", "Ostacoli (5)", "Facilitatori (3)", "Servizi
@@ -455,7 +455,7 @@ Fonte: estratta dal ponte (ADR-002) [VERIFICATO con spike]. **Stato delle stazio
   possono essere incompleti."
 - Dati non estraibili (ripiego): "Ostacoli e stazioni sono visibili solo sulla mappa, toccando i
   simboli." [FASE 4]
-- Evitati/presenti (S4): solo se l'adattatore lo rende disponibile; altrimenti non si afferma.
+- Ostacoli evitati: non mostrati (non osservabili dal ponte, W6); si mostrano solo quelli presenti sul percorso finale.
 - Filtro per categoria [ASSUNZIONE, utile a Franco per panchine e bagni]: gruppo di caselle,
   il conteggio si aggiorna e si annuncia.
 
@@ -661,7 +661,7 @@ Ancora aperte:
 
 ### Rischi UX
 - **Dati strutturati assenti** (mappa 2D/3D, elenco ostacoli e stazioni): senza adattatore
-  restano nella mappa folium, e M7, S1, S4 degradano al ripiego [FASE 4].
+  restano nella mappa folium, e M7, S1 degradano al ripiego (ADR-002, ADR-004).
 - **Errore OTP ambiguo**: "Impossibile calcolare questo percorso con OTP!" non distingue fuori
   area, nessun mezzo accessibile e servizio notturno; il messaggio resta generico.
 - **Attesa fino a 3 minuti con chiusura senza messaggio** (`sys.exit`): solo "Annulla" e un

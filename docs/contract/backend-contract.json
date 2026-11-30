@@ -80,6 +80,34 @@
     "services.arcgisonline.com",
     "www.google.com"
   ],
+  "flash_and_error_texts": [
+    "ORS_routing.py: RuntimeError: Accesso negato da ORS. Verifica i permessi della chiave API.",
+    "ORS_routing.py: RuntimeError: Chiave API ORS non valida o mancante. Controlla la variabile ORS_API_KEY.",
+    "ORS_routing.py: RuntimeError: Errore HTTP da ORS ({call.status_code}): {e}",
+    "ORS_routing.py: RuntimeError: Errore imprevisto durante la comunicazione con ORS: {e}",
+    "ORS_routing.py: RuntimeError: La richiesta a ORS è troppo grande: troppe barriere da evitare o percorso troppo lungo.",
+    "ORS_routing.py: RuntimeError: ORS non ha trovato nessun percorso pedonale tra i due punti indicati.",
+    "ORS_routing.py: RuntimeError: Richiesta non valida inviata a ORS (400). Controlla i parametri del percorso: {e}",
+    "ORS_routing.py: RuntimeError: ⚠️ Attenzione: La variabile d'ambiente ORS_API_KEY non è settata! Imposta ORS_API_KEY nel container/ambiente.",
+    "main.py: Benvenuto, {user['username']}.",
+    "main.py: Email già esistente.",
+    "main.py: Errore database: {e}",
+    "main.py: Errore generico durante il routing: {e}",
+    "main.py: Errore imprevisto: {e}",
+    "main.py: Errore nel rendering della mappa: {e}",
+    "main.py: Label FROM già esistente tra i preferiti.",
+    "main.py: Label TO già esistente tra i preferiti.",
+    "main.py: Logout effettuato.",
+    "main.py: Non trovo OTP_routing.py: {e}",
+    "main.py: OTP non è raggiungibile al momento.",
+    "main.py: Password errata.",
+    "main.py: Percorso troppo fuori da Milano: {e}",
+    "main.py: Username già esistente.",
+    "main.py: Username, email e password sono obbligatori.",
+    "main.py: Utente creato con successo. Ora puoi fare login.",
+    "main.py: Utente non trovato.",
+    "router.py: RuntimeError: Impossibile calcolare questo percorso con OTP!"
+  ],
   "flash_categories": [
     "error",
     "success"
@@ -90,6 +118,11 @@
     "infrastruttura.svg",
     "salire.svg",
     "scendere.svg"
+  ],
+  "map_creation_sites": [
+    "app/ORS_routing.py: import maps.Map",
+    "app/router.py: import maps",
+    "app/router.py: maps.Map()"
   ],
   "python_api": {
     "app/DB/database.py": [

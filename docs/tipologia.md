@@ -36,7 +36,7 @@ OpenAccessMap
 ├── Risultato del percorso ....................... privato o demo, Operare
 │   ├── Mappa 2D (M5, M16) ⇄ Vista 3D (S1)
 │   ├── Tappe (M6) con mappa che segue (S2)
-│   ├── Ostacoli, facilitatori, stazioni (M7, S4)
+│   ├── Ostacoli, facilitatori, stazioni (M7)
 │   ├── Riepilogo parametri + "Modifica ricerca" (M15) · Stampa (S6)
 ├── Il progetto (metodo, dati, team, limiti) ..... pubblico, Leggere
 ├── Accessibilità (dichiarazione + "riduci effetti") pubblico, Leggere/Operare (M12)

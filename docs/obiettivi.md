@@ -67,7 +67,6 @@ Nomi di fantasia; situazioni plausibili dal brief, da validare con i test.
 | S1 | Giulia | vedere il percorso in 3D sulla città e girarci intorno | "vedo dal vivo" dove vado | Dato un risultato, passo da 2D a 3D (edifici, percorso, ostacoli) e ritorno; solo dati reali via adattatore; senza WebGL resta il 2D |
 | S2 | Giulia | rivedere il percorso tappa per tappa con la mappa che segue | mi preparo | Selezionando una tappa la mappa la inquadra; con movimento ridotto senza animazione di volo |
 | S3 | Sara | una home dopo l'accesso con preferiti e ultime ricerche | riparto in un tocco | Home con i preferiti del backend e le ultime 5 ricerche di questo dispositivo, rilanciabili |
-| S4 | Giulia | capire quali ostacoli il percorso ha evitato | mi fido del risultato | Distinzione ostacoli evitati/presenti se l'adattatore la rende disponibile (fase 4) |
 | S5 | Sara | salvare fino a 3 profili di parametri con un nome (es. "Marco", "Mamma") | pianifico per più persone | In questo dispositivo creo, rinomino ed elimino profili e ne scelgo uno prima del calcolo |
 | S6 | Sara | stampare o salvare in PDF il risultato | lo do a chi accompagno | Stampa leggibile in bianco e nero con mappa, tappe, ostacoli e parametri [nessun link condivisibile: il risultato nasce da un POST] |
 
@@ -86,6 +85,7 @@ Nomi di fantasia; situazioni plausibili dal brief, da validare con i test.
 | W3 | Percorsi alternativi da confrontare | Il backend restituisce un solo itinerario |
 | W4 | Navigazione GPS in tempo reale | Fuori scopo |
 | W5 | Preferenze salvate nell'account | Il backend non le memorizza |
+| W6 | (ex S4) Sapere quali ostacoli il percorso ha evitato | Non osservabile dal ponte: il backend non espone le barriere scartate nei ricalcoli (fase 4) |
 
 ## Scenari principali (passo per passo)
 **A. Giulia, telefono, prima visita.** Link → landing: legge cosa fa OpenAccessMap → "Calcola un

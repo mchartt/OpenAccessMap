@@ -12,7 +12,7 @@
 - [x] 1. Idea chiarita (`intervista-idea`): brief del redesign
 - [x] 2. Obiettivi (`obiettivi-sito`)
 - [x] 3. Tipologia e UX (`tipologia-sito`, `esperto-ux`): mappa pagine, onboarding, percorsi
-- [~] 4. Architettura e tecnologia (`architettura-sito`): dove vive il frontend, adapter, 3D
+- [x] 4. Architettura e tecnologia (`architettura-sito`): dove vive il frontend, adapter, 3D
 - [ ] 5. Design (`design-sito`)
 - [ ] 6. Asset (`crea-asset`)
 - [ ] 7. Costruzione (`costruisci-sito` / `sito-film`)
@@ -21,10 +21,10 @@
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
 
 ## Fase corrente
-Fase 4: `docs/architettura.md` + ADR 001-006 scritti, spike riusciti (ponte, registrazione mappa, 3D Milano); cancello `revisore-ingegneria` in corso.
+Fase 4 chiusa (cancello superato dopo correzioni, `docs/revisioni/fase4-2026-11-30.md`). Prossima: fase 5 design.
 
 ## Prossima azione
-Applicare i rilievi del revisore; la persona approva ADR-001 (Astro + React) e l'architettura in breve; poi fase 5 (design).
+Aprire la fase 5 (`design-sito`): concept con nome, critica indipendente, direzione artistica, design system. Spunti: `docs/memoria/idee-persona-design.md`.
 
 ## Domande aperte
 - Il redesign deve sostituire l'interfaccia servita da Flask o affiancarla? (fase 4)
@@ -43,6 +43,7 @@ Applicare i rilievi del revisore; la persona approva ADR-001 (Astro + React) e l
 Speso finora: 0 €. Servizi usati: OpenRouteService (piano gratuito, chiave della persona).
 
 ## Registro sessioni
+- 2026-11-30: fase 4 chiusa: ADR 001-006 (Astro accettato), revisione revisore-ingegneria applicata, contratto statico esteso a testi dei flash e punti `maps.Map`.
 - 2026-11-30: fase 4: bug del backend sullo stato delle stazioni verificato e documentato; spike: RecordingMap, vista originale eseguita dal ponte, MapLibre 3D con edifici reali di Milano.
 - 2026-11-30: fase 3: tipologia approvata, `docs/ux.md` scritto e revisionato (passa con correzioni applicate); 6 esempi eseguiti e categorie verificate (`docs/memoria/esempi-reali.md`); promesse ridimensionate al comportamento reale del backend.
 - 2026-11-30: fase 2 chiusa, obiettivi approvati (T1 demo ≤ 30 s, T2 percorso ≤ 2 min, SUS ≥ 80), revisione esperto-ux applicata.

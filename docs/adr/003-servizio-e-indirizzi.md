@@ -23,10 +23,21 @@ del team modificato) che smista le richieste per prefisso:
 | `/classic/` | interfaccia attuale del backend, intera, montata sotto `/classic` (stessa sessione) |
 | tutto il resto | file statici della build Astro (`frontend/dist`), con pagina 404 dedicata |
 
+**Forma di pubblicazione scelta (per i requisiti di disponibilità)**: il frontend statico su un
+hosting gratuito che **riscrive** `/api/*` e `/classic/*` verso il processo del backend+ponte.
+L'utente vede una sola origine (il cookie resta di prima parte) e la copertina resta servita anche
+con il backend spento. `bridge/wsgi.py` sa servire anche i file statici: si usa in sviluppo, in
+locale e come ripiego se la riscrittura non è disponibile.
+
 In sviluppo: `ops/dev-up.sh` avvia il ponte al posto di `app/main.py`; Astro in modalità sviluppo
-usa un proxy verso il ponte per `/api`. In pubblicazione (fase 9): un `Dockerfile` e un file
-compose **nuovi e nostri** riusano l'immagine del team cambiando solo il comando; oppure un
-hosting statico con riscrittura `/api/*` verso il backend, purché l'utente veda una sola origine.
+usa un proxy verso il ponte per `/api`. Processo backend+ponte in pubblicazione: un `Dockerfile` e
+un compose **nuovi e nostri** che riusano l'immagine del team cambiando solo il comando.
+
+**Server WSGI**: `waitress` (Python puro, multi-thread, nessuna compilazione), in un file
+`bridge/requirements.txt` nostro, non in quello del team. Il server di sviluppo Flask resta solo
+per lo sviluppo. **Segreto obbligatorio**: fuori dallo sviluppo `bridge/wsgi.py` rifiuta di
+partire se `FLASK_SECRET_KEY` non è impostato (il valore predefinito del backend
+`dev-secret-key-change-me` renderebbe le sessioni falsificabili).
 
 ## Alternative considerate
 | Alternativa | Pro | Contro | Perché no |
@@ -40,10 +51,10 @@ hosting statico con riscrittura `/api/*` verso il backend, purché l'utente veda
   interfaccia attuale disponibile su `/classic/` per il confronto dei test di usabilità.
 - **Negative**: il frontend non può stare da solo su un hosting statico gratuito *con* il calcolo
   funzionante: dove gira il backend gira anche il frontend (o un proxy).
-- **Modi di guasto**: backend non raggiungibile → la copertina e le pagine statiche restano
-  servite solo se l'hosting statico è separato dal backend; per questo la fase 9 valuta anche
-  "statico + riscrittura /api". Con un solo processo, se cade il processo cade tutto (accettabile
-  per un progetto universitario, disponibilità obiettivo ≥ 99% del solo frontend da rivedere).
+- **Modi di guasto**: backend non raggiungibile → con la forma scelta (statico + riscrittura) la
+  copertina e le pagine statiche restano disponibili, ricerca, calcolo ed esempi mostrano il
+  messaggio di servizio non disponibile. Calcoli bloccati: il controllo rapido di OTP (ADR-002)
+  libera subito i thread di `waitress`.
 - **Costi operativi**: 0 € in locale; in produzione da decidere in fase 9 (il backend pesa ~6 GB di RAM per OTP).
 
 ## Compromesso accettato

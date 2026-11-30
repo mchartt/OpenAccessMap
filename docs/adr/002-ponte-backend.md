@@ -31,10 +31,39 @@ Pacchetto Python nuovo `bridge/` alla radice del fork (nessun file di `app/` toc
   (sicuro con più thread).
 - **Classifica gli errori** (testo del flash dopo il prefisso "Percorso troppo fuori da Milano: ")
   in codici di dominio stabili (`docs/ux.md` §8), con catena di regole.
-- Intercetta `SystemExit` (`attendi_otp` dopo 3 minuti) → 503 `otp_unavailable`.
+- Intercetta `SystemExit` (`attendi_otp` dopo 3 minuti) → 503 `otp_unavailable`; **prima** di
+  invocare `dashboard` fa un controllo rapido di OTP (timeout 3 s) e risponde subito 503 se non è
+  pronto, così nessun thread resta occupato 3 minuti.
+
+### Regole di sicurezza del ponte (dalla revisione di fase 4)
+1. **Segnali**: un solo ricevitore di `template_rendered`, collegato **all'avvio**, che scrive in
+   una `ContextVar` (o `flask.g`) della richiesta corrente; mai collegare/scollegare per richiesta
+   (il segnale è globale: con più thread una richiesta riceverebbe il contesto di un'altra).
+   Test obbligatorio: due calcoli in parallelo ricevono ciascuno i propri dati.
+2. **Messaggi flash**: prima di ogni vista invocata `session.pop('_flashes', None)`; dopo la vista
+   lettura diretta di `session['_flashes']` (non `get_flashed_messages`, che memorizza il primo
+   risultato della richiesta); pulizia finale, così non ricompaiono in `/classic`. Solo la
+   categoria `error` decide l'esito.
+3. **Testi del backend**: il ponte tronca ogni testo prima di `"\nDettagli:"` e non invia mai al
+   browser traceback o testo grezzo; il testo completo va solo nel log del server.
+4. **Completezza della registrazione** (invarianti per metodo, verificati a ogni risposta):
+   chiamate a `aggiungiPercorso` = chiamate a `aggiungiBarriereFacilitatoriInfrastrutture` =
+   tappe FOOT di `resultData`; chiamate a `aggiungiMezzoPubblico` = tappe non FOOT. Abbinamento
+   alle tappe **in ordine dentro ogni tipo** (`router` aggiunge prima tutti i mezzi e poi tutti i
+   tratti a piedi). Se un invariante fallisce → `degraded: true` e ripiego (ADR-004); mai 0 ostacoli
+   presentati come dato completo.
+5. **Isolamento degli errori**: la registrazione in `RecordingMap` è racchiusa in `try/except`
+   e chiama sempre `super()`: un errore del ponte non rompe il backend (anche `/classic`, che usa
+   la stessa classe sostituita nel processo).
+6. **CSRF**: i POST di `/api/v1` accettano solo `Content-Type: application/json` con intestazione
+   `X-OAM-Client: 1` (un modulo di un altro sito non può inviarli senza CORS).
+7. **Limiti noti**: lo stato della stazione è calcolato dentro `aggiungiMezzoPubblico` leggendo un
+   file e non passa negli argomenti (oltre al bug n. 6): M7 mostra "stato non disponibile". Le
+   barriere evitate dai ricalcoli ORS non sono osservabili: S4 non è realizzabile con il ponte.
 - Restituisce anche l'HTML folium del backend come **ripiego** (ADR-004).
-- Quando il team aggiungerà un endpoint JSON ufficiale, si scrive un nuovo adattatore lato
-  frontend e il ponte si ritira, senza toccare i componenti.
+- Quando il team aggiungerà un endpoint JSON ufficiale del percorso, si scrive un nuovo
+  adattatore lato frontend e si ritira **solo la parte del ponte per il percorso**; accesso,
+  registrazione, preferiti ed esempi restano sul ponte finché il team non li espone in JSON.
 
 ## Alternative considerate
 | Alternativa | Pro | Contro | Perché no |
@@ -63,8 +92,9 @@ Accoppiamento a dettagli interni del backend, reso visibile e controllato da tes
 in cambio di zero duplicazione della logica e nessuna modifica ai file del team.
 
 ## Come verificarla
-- `ops/contract_snapshot.py` già traccia rotte, campi, funzioni di `maps.py`/`router.py`, template e
-  variabili di contesto: ogni cambiamento compare al controllo di inizio sessione.
+- `ops/contract_snapshot.py` traccia rotte, campi, funzioni di `maps.py`/`router.py`, template,
+  variabili di contesto, **testi dei flash** e **punti in cui viene creata `maps.Map`**: ogni
+  cambiamento compare al controllo di inizio sessione.
 - Test del ponte (fase 7) contro il backend reale: per ogni esempio `/debug-route` con tappe, la
   registrazione non è vuota; ogni ramo d'errore di `dashboard` produce il codice atteso.
 - Compatibilità Python 3.10 (versione del Dockerfile del team): test eseguiti almeno una volta

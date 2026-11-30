@@ -255,6 +255,29 @@ def build() -> dict:
     for f in py_files:
         hosts |= set(re.findall(r"https?://([a-zA-Z0-9.-]+)", f.read_text(encoding="utf-8")))
     contract["external_hosts_python"] = hosts
+    # testi dei flash (il ponte li classifica) e punti in cui si crea la mappa (il ponte la registra)
+    flash_texts, map_sites = set(), set()
+    for f in py_files:
+        tree = ast.parse(f.read_text(encoding="utf-8"))
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Call):
+                name = _call_name(n)
+                if name == "flash" and n.args:
+                    t = _const(n.args[0])
+                    if t:
+                        flash_texts.add(f"{f.name}: {t.split(chr(10))[0][:120]}")
+                if name in ("maps.Map", "Map"):
+                    map_sites.add(f"{f.relative_to(ROOT)}: {name}()")
+            if isinstance(n, ast.Raise) and n.exc is not None and isinstance(n.exc, ast.Call) and n.exc.args:
+                t = _const(n.exc.args[0])
+                if t and _call_name(n.exc) == "RuntimeError":
+                    flash_texts.add(f"{f.name}: RuntimeError: {t[:120]}")
+            if isinstance(n, (ast.Import, ast.ImportFrom)):
+                for a in n.names:
+                    if a.name == "Map" or (isinstance(n, ast.Import) and a.name == "maps"):
+                        map_sites.add(f"{f.relative_to(ROOT)}: import {getattr(n, 'module', None) or ''}{'.' if getattr(n, 'module', None) else ''}{a.name}")
+    contract["flash_and_error_texts"] = flash_texts
+    contract["map_creation_sites"] = map_sites
     req = (APP / "requirements.txt").read_text(encoding="utf-8").split()
     contract["python_requirements"] = sorted(req)
     return to_jsonable(contract)

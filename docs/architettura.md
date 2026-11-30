@@ -91,8 +91,9 @@ flowchart LR
   APP --> NOM["Nominatim"]
   MS --> OFM["Tile OpenFreeMap"]
 ```
-Ogni scatola è sostituibile a parità di interfaccia: quando il team pubblicherà un endpoint JSON,
-nasce `OfficialRouteSource` che implementa `RouteSource`; isole e facciata non cambiano.
+Ogni scatola è sostituibile a parità di interfaccia: quando il team pubblicherà un endpoint JSON
+del percorso, nasce `OfficialRouteSource` che implementa `RouteSource` e si ritira solo
+`BridgeRouteSource`; accesso, preferiti ed esempi restano sul ponte. Isole e facciata non cambiano.
 
 ## 4. Flussi critici (diagrammi di sequenza)
 
@@ -147,6 +148,31 @@ sequenceDiagram
   end
 ```
 
+### 4.3 Esempio senza account
+```mermaid
+sequenceDiagram
+  participant U as Utente
+  participant FA as Facciata
+  participant BR as Ponte /api/v1/examples/{id}
+  participant BE as Vista debug_route (backend)
+  U->>FA: openExample(id)
+  FA->>BR: GET con X-OAM-Client
+  BR->>BR: controllo rapido OTP (3 s)
+  alt OTP non pronto
+    BR-->>FA: 503 otp_unavailable
+  else
+    BR->>BE: vista originale (RecordingMap attiva)
+    alt risultato (result.html)
+      BR-->>FA: 200 Route con profilo dell'esempio (velocità in km/h dalla tabella degli esempi, non dai m/s del backend)
+    else errore: 200 con login.html + flash "Errore nel rendering della mappa"
+      BR-->>FA: 502 example_failed (esito dal template, non dal codice HTTP)
+    end
+  end
+```
+
+### 4.4 Uscita
+`POST /api/v1/logout` → vista `logout` originale → sessione svuotata → 204; flash rimossi.
+
 ## 5. Dominio: tipi di dato astratti con invarianti
 Lo schema zod di ogni tipo è il suo **invariante di rappresentazione**; le funzioni dell'adattatore
 che trasformano il JSON del ponte sono la **funzione di astrazione**. Uno stato illegale non deve
@@ -160,8 +186,9 @@ poter esistere nel frontend.
 | `RouteRequest` | `{from: Place, to: Place, profile, saveFrom?, saveTo?}` | from ≠ to; entrambi `inServiceArea`; etichette di salvataggio non vuote e non già tra i preferiti |
 | `Leg` | unione `WalkLeg \| TransitLeg` | orari locali "HH:MM"; durata in secondi ≥ 0; `TransitLeg` ha linea e modo |
 | `MapElement` | `{id, kind: obstacle \| facilitator \| service, category, name, description, lat, lon, forNeeds[]}` | `kind` derivato dal ruolo nel backend (barriera/facilitatore/infrastruttura) |
-| `Route` | `{legs, elements, geometry?, query, degraded, classicHtml?}` | se `degraded = false` allora `geometry` copre ogni tappa; altrimenti `classicHtml` presente |
-| `BackendError` | `{code, retryable, backendText}` | `code` ∈ elenco chiuso (`docs/ux.md` §8) + `unknown` |
+| `StationStop` | `{name, lat, lon, role: board \| alight, status: "unavailable"}` | lo stato per stazione oggi non è osservabile dal ponte (bug n. 6 e calcolo interno): solo `unavailable` finché il backend non cambia |
+| `Route` | `{legs, elements, geometry?, query, degraded, classicHtml}` | `classicHtml` sempre presente (ripiego anche senza WebGL); se `degraded = false` allora `geometry` copre ogni tappa e gli invarianti di registrazione (ADR-002 regola 4) valgono |
+| `BackendError` | `{code, retryable}` | `code` ∈ elenco chiuso (`docs/ux.md` §8) + `unknown`; il testo del backend non arriva mai al browser (ADR-002 regola 3) |
 | `ExampleRoute` | `{id: 1..6, name, profile}` | nome da partenza/arrivo/parametri, mai dall'esito |
 
 Confine dell'area di servizio ("fuori area", M2): **estensione dei dati del backend** (riquadro
@@ -180,14 +207,14 @@ interface RouteSource { plan(req: RouteRequest, signal?: AbortSignal): Promise<R
 interface Examples { open(id: ExampleId, signal?: AbortSignal): Promise<Result<Route, BackendError>>; }
 
 /** Ricerca su richiesta esplicita (policy Nominatim). Pre: testo ≥ 3 caratteri.
- *  Post: ≤ 5 Place; ritenta 2 volte su errore transitorio. */
+ *  Post: ≤ 5 Place oppure errore. I ritentativi sono della facciata, non dell'adattatore. */
 interface Geocoder { search(text: string, signal?: AbortSignal): Promise<Result<Place[], BackendError>>; }
 
 interface Auth {
   signUp(d: SignUpData): Promise<Result<User, BackendError>>;   // effetto: sessione attiva (accesso automatico)
   signIn(c: Credentials): Promise<Result<User, BackendError>>;
-  signOut(): Promise<void>;
-  current(): Promise<User | null>;
+  signOut(): Promise<Result<void, BackendError>>;
+  current(): Promise<Result<User | null, BackendError>>;
 }
 /** Preferiti: lettura dal backend; creazione SOLO durante plan() (vincolo del backend). */
 interface Favourites { list(): Promise<Result<Favourite[], BackendError>>; }
@@ -211,7 +238,7 @@ Copertina: `content/cover/chapters.json` → `ScrollDirector` → capitoli (`Web
 | **Adapter** | Il backend parla HTML/form e nomi suoi (`on_foot`, `from_lat`); il frontend parla dominio | `services/adapters/bridge/`, `bridge/serialize.py` | Nuova fonte (endpoint ufficiale) = nuovo adattatore |
 | **Facade** | Le isole non devono conoscere porte, memento, rilettura preferiti, ritentativi | `services/index.ts` | Nuova operazione = nuova funzione della facciata |
 | **Strategy** | Fonte del percorso (ponte oggi, endpoint ufficiale domani); vista della mappa (2D, 3D, folium); capitolo 3D o statico | `ports.ts`, `features/map/strategies/`, `features/cover/` | Nuova strategia = nuovo file che implementa l'interfaccia |
-| **Proxy (registrazione)** | Ottenere i dati della mappa senza modificare `maps.Map` | `bridge/recording.py` | Nuovo metodo registrato = override nella sottoclasse |
+| **Decorator (sottoclasse che registra)** | Ottenere i dati della mappa senza modificare `maps.Map`; ogni override registra in `try/except` e chiama sempre `super()` | `bridge/recording.py` | Nuovo metodo registrato = override nella sottoclasse |
 | **Chain of Responsibility** | Classificare testi d'errore del backend che cambiano nel tempo | `bridge/errors.py` | Nuovo errore = nuova regola in coda, `unknown` in fondo |
 | **Factory Method (registro)** | Disegnare ogni tipo di elemento con forma, icona ed etichetta coerenti in 2D, 3D e elenco | `features/map/markers/registry.ts` | Nuovo tipo (es. segnalazione comunitaria) = nuova voce |
 | **State** | Ciclo del calcolo: idle → validating → calculating → slow → result \| error \| cancelled \| sessionExpired | `features/planner/state.ts` | Nuovo stato = nuova classe di stato |
@@ -226,12 +253,13 @@ Factory e Bridge (un solo tema; il tema chiaro/scuro passa dai token).
 | Dipendenza | Perché |
 |---|---|
 | astro, react, react-dom, typescript | ADR-001 |
+| waitress (Python, solo `bridge/requirements.txt`) | server WSGI di pubblicazione, ADR-003 |
 | zod | schemi = invarianti dei tipi e dei contenuti |
 | maplibre-gl | ADR-004 |
 | three, gsap | ADR-005 |
 | vitest, @playwright/test, @axe-core/playwright, lighthouse | ADR-006 |
 | remotion (solo per produrre asset, fuori dal sito pubblicato) | ADR-005, fase 6 |
-| Python: solo la libreria standard + le dipendenze già in `app/requirements.txt` | il ponte non aggiunge dipendenze al backend |
+| Python: libreria standard + dipendenze già in `app/requirements.txt` (+ waitress solo per pubblicare) | il ponte non aggiunge dipendenze al backend |
 Versioni: si creano con i comandi ufficiali aggiornati e si bloccano nel lockfile; versioni
 correnti al 2026-11-30 in ADR-001.
 
@@ -239,7 +267,7 @@ correnti al 2026-11-30 in ADR-001.
 | Modifica tipica | File toccati | Esito |
 |---|---|---|
 | Cambiare un testo dell'interfaccia | 1 file in `content/` | ok |
-| Il team aggiunge un endpoint JSON ufficiale del percorso | 1 adattatore nuovo + 1 riga di configurazione; il ponte si ritira | ok |
+| Il team aggiunge un endpoint JSON ufficiale del percorso | 1 adattatore nuovo + 1 riga di configurazione; si ritira solo la parte percorso del ponte | ok |
 | Il team rinomina un campo del form (es. `speed`) | 1 adattatore (`bridge` invariato perché esegue la vista); il contratto lo segnala | ok |
 | Il team aggiunge un tipo di elemento (es. segnalazioni comunitarie, W1) | registrazione nel ponte (1 override) + 1 voce nel registro dei marker + testi | ok |
 | Nuova pagina (es. "Le mie segnalazioni") | 1 pagina + eventuale isola + voce di navigazione | ok |
@@ -248,7 +276,23 @@ correnti al 2026-11-30 in ADR-001.
 | Sostituire OpenFreeMap con altro fornitore di tile | 1 costante di configurazione dello stile | ok |
 | Il team cambia `router` da `maps.Map()` a `from maps import Map` | il ponte rileva registrazione vuota → `degraded` → ripiego folium; correzione in `bridge/recording.py` | ok, con ripiego |
 
-## 11. Ordine degli incrementi (fase 7)
+## 11. Calendario e ordine degli incrementi
+Scadenza: gennaio 2027 (giorno esatto da comunicare; il piano chiude entro il 10 gennaio per avere
+margine). Una persona con Claude.
+| Periodo | Lavoro |
+|---|---|
+| 1-8 dic | Fase 5 design (concept, direzione, design system) |
+| 9-11 dic | Fase 6 asset essenziali (logo, icone, immagini statiche della copertina) |
+| 12 dic - 3 gen | Fase 7 incrementi qui sotto |
+| 4-8 gen | Fase 8 verifica + test di usabilità con ≥ 5 persone |
+| 9-10 gen | Fase 9 pubblicazione e fumo |
+
+**Linea di taglio** (si taglia in quest'ordine se il calendario slitta): S1 vista 3D del percorso →
+S5 profili → S6 stampa → Could → video Remotion (la copertina usa solo la scena in codice).
+**Versione minima di M13**: i 4 capitoli statici completi più la scena 3D essenziale (città,
+percorso, omino), senza effetti aggiuntivi.
+
+## 11-bis. Ordine degli incrementi (fase 7)
 Prima il rischio, poi la vista:
 1. **Ponte** + test contro il backend reale + `health` (rischio maggiore, sblocca tutto).
 2. **Scheletro frontend**: dominio, porte, adattatori, facciata con test Vitest.
@@ -267,4 +311,7 @@ Ogni incremento chiude con: test verdi, axe, foto a 390 e 1440, `ops/compat-chec
 | Il backend online richiede ~6 GB di RAM (OTP) e nessun piano gratuito comune lo regge | decisione in fase 9; demo locale come ripiego dichiarato |
 | Bug del backend sullo stato delle stazioni | segnalato (`richieste-al-backend.md` n. 6); interfaccia onesta |
 | Python 3.10 nel Docker del team, 3.13 in sviluppo | ponte compatibile 3.10, test con `uv python install 3.10` |
+| Segreto di sessione predefinito del backend (`dev-secret-key-change-me`) | `bridge/wsgi.py` non parte fuori dallo sviluppo senza `FLASK_SECRET_KEY` |
+| CSRF sui POST del ponte (cookie senza `SameSite`) | solo JSON con intestazione `X-OAM-Client` (ADR-002 regola 6) |
+| Calcoli concorrenti che si scambiano dati | ricevitore unico dei segnali + `ContextVar`, test di concorrenza (ADR-002 regola 1) |
 | Tempi (gennaio 2027) | incrementi verticali in ordine di rischio; Could e alcune Should sacrificabili |
