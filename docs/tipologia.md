@@ -102,7 +102,7 @@ Non è consulenza legale; da riverificare prima della pubblicazione (fase 9).
 ## Registro della chiarezza
 | Voce | Stato | Valore | Fonte |
 |---|---|---|---|
-| Tipologia | da confermare | Web app di servizio + copertina cinematografica | proposta |
-| Mappa del sito | da confermare | come sopra | proposta |
-| Pagina "Il progetto" separata | da confermare | utile alla docente e al pubblico curioso | proposta |
-| Ricerca indirizzi su richiesta (non mentre si scrive) | da confermare | modifica di M2 per la policy Nominatim | policy d'uso Nominatim |
+| Tipologia | chiaro (approvato 2026-11-30) | Web app di servizio + copertina cinematografica | proposta |
+| Mappa del sito | chiaro (approvato 2026-11-30) | come sopra | proposta |
+| Pagina "Il progetto" separata | chiaro (approvato 2026-11-30) | utile alla docente e al pubblico curioso | proposta |
+| Ricerca indirizzi su richiesta (non mentre si scrive) | chiaro (approvato 2026-11-30) | modifica di M2 per la policy Nominatim | policy d'uso Nominatim |

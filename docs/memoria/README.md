@@ -12,5 +12,6 @@ eseguendo l'app, con data) da **[ASSUNZIONE]** (dedotto, da confermare).
 | `procedura-sync.md` | Sincronizzazione upstream, integrazione, compatibilità, manutenzione evolutiva |
 | `richieste-al-backend.md` | Bisogni del frontend non coperti dal backend, come proposte per il team |
 | `riferimenti-design.md` | Ricerca sui siti di riferimento (incluse animazioni allo scroll) |
+| `idee-persona-design.md` | Tavole di idee visive della persona (spunti non vincolanti per la fase 5) |
 
 Ultimo allineamento con upstream: `05db4db` (2026-11-28, "fix4: deprecated ors api").
