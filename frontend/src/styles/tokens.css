@@ -1,0 +1,380 @@
+/*
+ * OpenAccessMap: design tokens, versione 1.0.0
+ * Direzione artistica: «Plastico» (docs/design.md §1.1, §1.5, §3). Documentazione: DESIGN.md.
+ * Dati equivalenti: docs/design-tokens.json (formato W3C Design Tokens).
+ *
+ * Tre livelli:
+ *   1. Primitivi   --oam-*        valori grezzi. Li usano SOLO i token semantici.
+ *   2. Semantici   --color-*, --font-*, --space-*, --radius-*, --motion-*, ...   ruolo d'uso.
+ *   3. Componente  --button-*, --field-*, --route-line-*, --marker-*, --map-*    scelte di un componente.
+ * Regola: componenti e pagine usano solo semantici o di componente, mai primitivi né valori a mano.
+ * I token di componente puntano solo a semantici: un tema scuro futuro (Could C1) ridefinisce
+ * soltanto il blocco dei semantici dentro [data-theme="dark"], senza toccare i componenti.
+ *
+ * Valori marcati [derivato] non sono in docs/design.md: sono ricavati in modo coerente dalla
+ * direzione approvata e sono elencati in DESIGN.md §11.
+ */
+
+/* ==========================================================================
+   1. PRIMITIVI
+   ========================================================================== */
+:root {
+  /* --- Colore: palette Plastico (OKLCH; esadecimale approvato in commento) --- */
+  --oam-color-gesso: oklch(96.58% 0.0028 128.49);          /* #F3F4F2 sfondo pagina, grigio freddo da modellino */
+  --oam-color-bianco: oklch(100% 0 0);                     /* #FFFFFF superfici, campi */
+  --oam-color-grafite: oklch(24.44% 0.0106 242.15);        /* #1C2125 testo, azione primaria */
+  --oam-color-grafite-medio: oklch(37.03% 0.0116 232.7);   /* #3A4145 [derivato] metà OKLCH fra Grafite e Grafite chiaro: passaggio sull'azione */
+  --oam-color-grafite-chiaro: oklch(49.45% 0.0128 235.04); /* #5B6368 testo secondario */
+  --oam-color-bordo: oklch(59.64% 0.0094 168.55);          /* #7A817E bordi dei controlli */
+  --oam-color-cartone: oklch(76.43% 0.0079 164.87);        /* #AEB4B1 volumi e decorazioni non essenziali */
+  --oam-color-base: oklch(92.89% 0.0034 145.55);           /* #E6E8E6 fondo della base della città */
+  --oam-color-filo: oklch(62.79% 0.1888 38.87);            /* #E2531B percorso; mai testo */
+  --oam-color-rosso-freno: oklch(52.19% 0.1723 26.17);     /* #B8312F ostacolo, errore */
+  --oam-color-verde-varco: oklch(51.54% 0.1096 157.45);    /* #1E7A4E facilitatore, successo */
+  --oam-color-blu-sosta: oklch(48.08% 0.1338 260.09);      /* #2D5BA8 servizio */
+  --oam-color-rosa-freno: oklch(94.76% 0.0223 38.33);      /* #FCE9E3 fondo avviso */
+
+  /* --- Famiglie di carattere --- */
+  --oam-font-archivo: "Archivo", "Archivo Expanded", system-ui, sans-serif;
+  --oam-font-atkinson: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --oam-font-stretch-wide: 125%;  /* asse larghezza di Archivo (118-125 approvato; 125 come nel logo) */
+
+  /* --- Pesi --- */
+  --oam-font-weight-400: 400;
+  --oam-font-weight-600: 600;
+  --oam-font-weight-700: 700;
+  --oam-font-weight-800: 800;
+
+  /* --- Scala tipografica (base 18 px, rapporto ~1,25; html resta al 100%) --- */
+  --oam-font-size-cover: clamp(2.5rem, 6vw, 4.75rem);
+  --oam-font-size-h1: clamp(2rem, 4vw, 3rem);
+  --oam-font-size-h2: clamp(1.5rem, 2.6vw, 2rem);
+  --oam-font-size-h3: 1.375rem;
+  --oam-font-size-body: 1.125rem;
+  --oam-font-size-small: 1rem;    /* mai sotto 16 px */
+
+  /* --- Interlinee --- */
+  --oam-line-height-display: 1.1;  /* [derivato] titoli di copertina */
+  --oam-line-height-heading: 1.2;  /* [derivato] H1-H3 */
+  --oam-line-height-text: 1.55;
+
+  /* --- Spazio (scala approvata in px) --- */
+  --oam-space-1: 4px;
+  --oam-space-2: 8px;
+  --oam-space-3: 12px;
+  --oam-space-4: 16px;
+  --oam-space-6: 24px;
+  --oam-space-8: 32px;
+  --oam-space-12: 48px;
+  --oam-space-16: 64px;
+  --oam-space-24: 96px;
+
+  /* --- Raggi --- */
+  --oam-radius-0: 0;
+  --oam-radius-4: 4px;
+  --oam-radius-8: 8px;
+
+  /* --- Spessori dei bordi --- */
+  --oam-border-1: 1px;
+  --oam-border-2: 2px;
+  --oam-border-3: 3px;
+  --oam-border-4: 4px;
+
+  /* --- Dimensioni --- */
+  --oam-size-44: 44px;  /* bersaglio tattile minimo */
+  --oam-size-48: 48px;  /* altezza pulsanti e campi */
+
+  /* --- Movimento --- */
+  --oam-duration-160: 160ms;  /* stati */
+  --oam-duration-240: 240ms;  /* pannelli */
+  --oam-duration-600: 600ms;  /* transizioni di mappa */
+  --oam-easing-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* --- Livelli z [derivato] --- */
+  --oam-z-0: 0;
+  --oam-z-10: 10;
+  --oam-z-20: 20;
+  --oam-z-30: 30;
+  --oam-z-40: 40;
+  --oam-z-50: 50;
+}
+
+/* ==========================================================================
+   2. SEMANTICI (tema chiaro, unico tema approvato)
+   Un tema scuro si aggiunge ridefinendo SOLO questo blocco in :root[data-theme="dark"].
+   ========================================================================== */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* --- Superfici --- */
+  --color-bg: var(--oam-color-gesso);
+  --color-surface: var(--oam-color-bianco);
+  --color-surface-muted: var(--oam-color-base);       /* fondo città, passaggio su controlli chiari */
+  --color-surface-pressed: var(--oam-color-cartone);  /* premuto su controlli chiari */
+
+  /* --- Testo --- */
+  --color-text: var(--oam-color-grafite);
+  --color-text-muted: var(--oam-color-grafite-chiaro);  /* solo su bg, surface, surface-muted */
+  --color-text-inverse: var(--oam-color-bianco);
+  --color-link: var(--oam-color-grafite);
+
+  /* --- Bordi --- */
+  --color-border-control: var(--oam-color-bordo);       /* ≥ 3:1, WCAG 1.4.11 */
+  --color-border-control-hover: var(--oam-color-grafite-chiaro);
+  --color-border-decor: var(--oam-color-cartone);       /* separatori di pannello, mai unico portatore di informazione */
+
+  /* --- Azione (Grafite pieno, testo Bianco) --- */
+  --color-action: var(--oam-color-grafite);
+  --color-action-hover: var(--oam-color-grafite-medio);
+  --color-action-active: var(--oam-color-grafite-chiaro);
+  --color-on-action: var(--oam-color-bianco);
+
+  /* --- Disabilitato --- */
+  --color-disabled-surface: var(--oam-color-base);
+  --color-disabled-text: var(--oam-color-grafite-chiaro);
+  --color-disabled-border: var(--oam-color-cartone);
+
+  /* --- Dominio: percorso ed elementi (sempre con forma ed etichetta) --- */
+  --color-route: var(--oam-color-filo);                 /* solo linee e icone, mai testo */
+  --color-route-casing: var(--oam-color-grafite);       /* bordo obbligatorio del filo */
+  --color-stop-fill: var(--oam-color-bianco);
+  --color-stop-stroke: var(--oam-color-grafite);
+  --color-obstacle: var(--oam-color-rosso-freno);       /* anello */
+  --color-obstacle-shape: var(--oam-color-grafite);     /* triangolo interno */
+  --color-facilitator: var(--oam-color-verde-varco);    /* cerchio */
+  --color-service: var(--oam-color-blu-sosta);          /* quadrato */
+  --color-on-element: var(--oam-color-bianco);          /* pittogramma dentro la forma */
+  --color-element-halo: var(--oam-color-bianco);        /* alone che separa la forma dal fondo mappa */
+  --color-line-badge: var(--oam-color-grafite);         /* badge della linea dei mezzi: mai il colore di linea */
+  --color-on-line-badge: var(--oam-color-bianco);
+
+  /* --- Stati --- */
+  --color-danger: var(--oam-color-rosso-freno);         /* testo solo su bg, surface, danger-surface */
+  --color-danger-surface: var(--oam-color-rosa-freno);  /* fondo di avvisi ed errori di compito */
+  --color-success: var(--oam-color-verde-varco);        /* testo solo su bg e surface, mai su surface-muted */
+
+  /* --- Fuoco e superfici del browser --- */
+  --color-focus: var(--oam-color-grafite);
+  --color-focus-halo: var(--oam-color-bianco);
+  --color-selection-bg: var(--oam-color-grafite);
+  --color-selection-text: var(--oam-color-bianco);
+  --color-caret: var(--oam-color-grafite);
+  --color-accent-control: var(--oam-color-grafite);    /* accent-color di caselle, radio, range */
+  --color-scrollbar-thumb: var(--oam-color-bordo);
+  --color-scrollbar-track: var(--oam-color-base);
+
+  /* --- Mappa «gesso» (solo i colori approvati; acqua e verde urbano: punto aperto) --- */
+  --color-map-land: var(--oam-color-base);
+  --color-map-building: var(--oam-color-cartone);
+  --color-map-road: var(--oam-color-bianco);
+}
+
+/* Tipografia, spazio, forma, movimento: semantici indipendenti dal tema. */
+:root {
+  /* --- Tipografia --- */
+  --font-display: var(--oam-font-archivo);
+  --font-text: var(--oam-font-atkinson);
+  --font-stretch-display: var(--oam-font-stretch-wide);
+  --font-weight-regular: var(--oam-font-weight-400);
+  --font-weight-medium: var(--oam-font-weight-600);
+  --font-weight-bold: var(--oam-font-weight-700);
+  --font-weight-display: var(--oam-font-weight-800);
+  --font-size-cover: var(--oam-font-size-cover);
+  --font-size-h1: var(--oam-font-size-h1);
+  --font-size-h2: var(--oam-font-size-h2);
+  --font-size-h3: var(--oam-font-size-h3);
+  --font-size-body: var(--oam-font-size-body);
+  --font-size-small: var(--oam-font-size-small);
+  --line-height-display: var(--oam-line-height-display);
+  --line-height-heading: var(--oam-line-height-heading);
+  --line-height-text: var(--oam-line-height-text);
+  --measure: 66ch;  /* righe ≤ 66 caratteri */
+
+  /* --- Spazio --- */
+  --space-2xs: var(--oam-space-1);
+  --space-xs: var(--oam-space-2);
+  --space-s: var(--oam-space-3);
+  --space-m: var(--oam-space-4);
+  --space-l: var(--oam-space-6);
+  --space-xl: var(--oam-space-8);
+  --space-2xl: var(--oam-space-12);
+  --space-3xl: var(--oam-space-16);
+  --space-4xl: var(--oam-space-24);
+  --space-section: clamp(var(--oam-space-12), 8vw, var(--oam-space-24));  /* [derivato] */
+  --space-page-inline: clamp(var(--oam-space-4), 4vw, var(--oam-space-12)); /* [derivato] */
+
+  /* --- Griglia (breakpoint di riferimento in DESIGN.md §4: 390, 768, 1024, 1440) --- */
+  --grid-columns: 12;
+  --grid-gutter: var(--oam-space-6);
+  --layout-max: 90rem;          /* [derivato] 1440 px */
+  --header-height: var(--oam-space-16);  /* [derivato] per scroll-padding (WCAG 2.4.11) */
+
+  /* --- Forma --- */
+  --radius-control: var(--oam-radius-4);
+  --radius-panel: var(--oam-radius-8);
+  --radius-map: var(--oam-radius-0);
+  --border-width-decor: var(--oam-border-1);
+  --border-width-control: var(--oam-border-2);  /* [derivato] */
+  --border-width-emphasis: var(--oam-border-4); /* [derivato] bordo sinistro degli avvisi */
+  --focus-ring-width: var(--oam-border-3);
+  --focus-ring-gap: var(--oam-border-2);
+  --target-min: var(--oam-size-44);
+  --control-height: var(--oam-size-48);
+  /* Nessuna ombra d'interfaccia: non esiste una scala di elevazione (design.md §3.4). */
+
+  /* --- Movimento --- */
+  --motion-duration-state: var(--oam-duration-160);
+  --motion-duration-panel: var(--oam-duration-240);
+  --motion-duration-map: var(--oam-duration-600);
+  --motion-easing: var(--oam-easing-standard);
+
+  /* --- Livelli z --- */
+  --z-base: var(--oam-z-0);
+  --z-map-controls: var(--oam-z-10);
+  --z-sticky: var(--oam-z-20);     /* Linea del percorso fissa nella copertina */
+  --z-header: var(--oam-z-30);
+  --z-dialog: var(--oam-z-40);
+  --z-skip-link: var(--oam-z-50);
+}
+
+/* ==========================================================================
+   3. COMPONENTE (puntano solo a semantici)
+   ========================================================================== */
+:root {
+  /* --- Button --- */
+  --button-height: var(--control-height);
+  --button-min-width: var(--target-min);
+  --button-padding-inline: var(--space-l);
+  --button-gap: var(--space-xs);
+  --button-radius: var(--radius-control);
+  --button-border-width: var(--border-width-control);
+  --button-font-weight: var(--font-weight-bold);
+  --button-primary-bg: var(--color-action);
+  --button-primary-bg-hover: var(--color-action-hover);
+  --button-primary-bg-active: var(--color-action-active);
+  --button-primary-text: var(--color-on-action);
+  --button-secondary-bg: var(--color-surface);
+  --button-secondary-bg-hover: var(--color-surface-muted);
+  --button-secondary-bg-active: var(--color-surface-pressed);
+  --button-secondary-text: var(--color-text);
+  --button-secondary-border: var(--color-border-control);
+  --button-quiet-text: var(--color-link);
+  --button-quiet-bg-hover: var(--color-surface-muted);
+  --button-disabled-bg: var(--color-disabled-surface);
+  --button-disabled-text: var(--color-disabled-text);
+  --button-disabled-border: var(--color-disabled-border);
+
+  /* --- Field (TextField, AddressSearch, Select) --- */
+  --field-height: var(--control-height);
+  --field-padding-inline: var(--space-s);
+  --field-radius: var(--radius-control);
+  --field-border-width: var(--border-width-control);
+  --field-bg: var(--color-surface);
+  --field-text: var(--color-text);
+  --field-border: var(--color-border-control);
+  --field-border-hover: var(--color-border-control-hover);
+  --field-border-error: var(--color-danger);
+  --field-help-text: var(--color-text-muted);
+  --field-error-text: var(--color-danger);
+  --field-readonly-bg: var(--color-surface-muted);
+  --field-label-weight: var(--font-weight-medium);
+
+  /* --- Route line (diagramma «Linea del percorso»; proporzioni del logo) --- */
+  --route-line-walk-width: 6px;       /* [derivato] tratto a piedi, nucleo */
+  --route-line-transit-width: 16px;   /* [derivato] tratto in mezzo, nucleo */
+  --route-line-casing-width: var(--border-width-control);  /* per lato: obbligatorio */
+  --route-line-color: var(--color-route);
+  --route-line-casing: var(--color-route-casing);
+  --route-line-stop-radius: 9px;      /* [derivato] dal logo */
+  --route-line-stop-stroke: var(--border-width-emphasis);
+  --route-line-stop-fill: var(--color-stop-fill);
+  --route-line-stop-stroke-color: var(--color-stop-stroke);
+  --route-line-tick-size: 28px;       /* [derivato] forma visibile della tacca */
+  --route-line-tick-target: var(--target-min);
+  --route-line-badge-bg: var(--color-line-badge);
+  --route-line-badge-text: var(--color-on-line-badge);
+  --route-line-badge-radius: var(--radius-control);
+
+  /* --- Marker (forme semantiche sulla mappa e nella Linea del percorso) --- */
+  --marker-size: 28px;                /* [derivato] */
+  --marker-target: var(--target-min);
+  --marker-halo-width: var(--border-width-control);   /* [derivato] alone Bianco */
+  --marker-ring-width: var(--focus-ring-width);       /* [derivato] anello Rosso freno dell'ostacolo */
+  --marker-halo: var(--color-element-halo);
+  --marker-pictogram: var(--color-on-element);
+  --marker-obstacle-shape: var(--color-obstacle-shape);
+  --marker-obstacle-ring: var(--color-obstacle);
+  --marker-facilitator: var(--color-facilitator);
+  --marker-service: var(--color-service);
+  --marker-endpoint-bg: var(--color-action);          /* P = Partenza, A = Arrivo, con lettera */
+  --marker-endpoint-text: var(--color-on-action);
+
+  /* --- Map --- */
+  --map-radius: var(--radius-map);
+  --map-land: var(--color-map-land);
+  --map-building: var(--color-map-building);
+  --map-road: var(--color-map-road);
+  --map-road-casing: var(--color-border-decor);
+  --map-route-walk-width: 4px;        /* [derivato] */
+  --map-route-transit-width: 10px;    /* [derivato] */
+  --map-route-casing-width: var(--border-width-control);
+  --map-route-color: var(--color-route);
+  --map-route-casing: var(--color-route-casing);
+  --map-attribution-bg: var(--color-surface);
+  --map-attribution-text: var(--color-text-muted);
+  --map-control-size: var(--target-min);
+  --map-min-height: 20rem;            /* [derivato] area fissa, niente salti al caricamento */
+  --map-transition: var(--motion-duration-map);
+
+  /* --- Notice (Alert) --- */
+  --notice-border-width: var(--border-width-emphasis);
+  --notice-radius: var(--radius-panel);
+  --notice-padding: var(--space-m);
+  --notice-text: var(--color-text);
+  --notice-danger-bg: var(--color-danger-surface);
+  --notice-danger-border: var(--color-danger);
+  --notice-success-bg: var(--color-surface);
+  --notice-success-border: var(--color-success);
+  --notice-info-bg: var(--color-surface);
+  --notice-info-border: var(--color-border-control);
+
+  /* --- Switch (Riduci effetti) --- */
+  --switch-width: 52px;               /* [derivato] */
+  --switch-height: 28px;              /* [derivato] dentro un bersaglio di 44 px */
+  --switch-radius: var(--radius-control);
+  --switch-track-off: var(--color-surface);
+  --switch-track-on: var(--color-action);
+  --switch-border: var(--color-border-control);
+  --switch-thumb-off: var(--color-text-muted);
+  --switch-thumb-on: var(--color-on-action);
+
+  /* --- Panel --- */
+  --panel-bg: var(--color-surface);
+  --panel-border: var(--color-border-decor);
+  --panel-radius: var(--radius-panel);
+  --panel-padding: var(--space-l);
+}
+
+/* ==========================================================================
+   4. MOVIMENTO RIDOTTO
+   Il sistema chiede movimento ridotto -> pannelli e mappa a 0 ms. Il cambio di stato (colore,
+   160 ms) resta: non è movimento. L'interruttore «Riduci effetti» scrive data-motion sulla radice
+   e vince in entrambi i versi (ux §7.9).
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-panel: 0ms;
+    --motion-duration-map: 0ms;
+  }
+}
+
+:root[data-motion="reduce"] {
+  --motion-duration-panel: 0ms;
+  --motion-duration-map: 0ms;
+}
+
+:root[data-motion="full"] {
+  --motion-duration-panel: var(--oam-duration-240);
+  --motion-duration-map: var(--oam-duration-600);
+}
