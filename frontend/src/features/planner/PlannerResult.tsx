@@ -28,6 +28,7 @@ export function PlannerResult(p: { route: Route; form: PlannerForm; onEdit: () =
           firstPart(form.from.place?.label ?? ""),
           firstPart(form.to.place?.label ?? ""),
         )}
+        arrivalName={form.to.place ? shortLabel(form.to.place.label) : undefined}
         note={T.requestedAt(utcToRomeTime(route.query.requestedAtUtc))}
         actions={
           <button type="button" className="btn btn-secondary" onClick={p.onEdit}>

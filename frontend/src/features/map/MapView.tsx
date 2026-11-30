@@ -15,6 +15,7 @@ import {
   addRouteLayers,
   addStops,
   placeSigns,
+  routeStops,
   setSatellite,
   type SignPoint,
 } from "./layers";
@@ -54,7 +55,7 @@ function LiveMap({ route, label, onFail }: { route: Route; label: string; onFail
         addRouteLayers(m, route);
         addStops(ml, m, route);
         if (b) m.fitBounds(b, { padding, animate: !reducedMotion() });
-        placeSigns(ml, m, signPoints(route));
+        placeSigns(ml, m, signPoints(route), routeStops(route));
       },
     },
     [route],

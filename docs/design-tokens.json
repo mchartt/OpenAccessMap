@@ -859,7 +859,12 @@
       "$description": "[derivato] non presente in docs/design.md"
     },
     "map-sign-gap": {
-      "$value": 4,
+      "$value": 12,
+      "$type": "number",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "map-stop-size": {
+      "$value": 18,
       "$type": "number",
       "$description": "[derivato] non presente in docs/design.md"
     },

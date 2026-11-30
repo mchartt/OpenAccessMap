@@ -51,7 +51,7 @@ export function totalMinutes(start: string, end: string): number {
   return (toMin(end) - toMin(start) + 24 * 60) % (24 * 60);
 }
 
-export function describeLegs(route: Route): LegRow[] {
+export function describeLegs(route: Route, arrivalName?: string): LegRow[] {
   const how = route.query.wheelchair ? T.wheelchair : T.onFoot;
   const rows: LegRow[] = route.legs.map((leg, i) => {
     const dur = leg.durationS !== null ? formatDuration(leg.durationS) : "";
@@ -108,7 +108,7 @@ export function describeLegs(route: Route): LegRow[] {
   rows.push({
     kind: "end",
     time: last.endTime,
-    title: T.arrivalAt(place(last.to)),
+    title: T.arrivalAt(arrivalName ?? place(last.to)),
     meta: "",
     elements: [],
     first: false,

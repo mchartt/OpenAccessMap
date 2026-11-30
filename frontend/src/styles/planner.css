@@ -19,8 +19,11 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .btn-small { min-height: var(--target-min); padding-inline: var(--space-s); }
 .btn-square { min-width: var(--target-min); padding-inline: 0; font-size: var(--font-size-h3); }
 .btn-large { min-height: calc(var(--control-height) + var(--space-xs)); padding-inline: var(--space-l); font-size: var(--font-size-h3); }
-.btn[aria-disabled="true"] { background: var(--color-surface-muted); color: var(--color-text-muted); border-color: var(--color-border-control); cursor: not-allowed; }
-.notice-small { padding: var(--space-xs) var(--space-s); font-size: var(--font-size-small); }
+.btn[aria-disabled="true"] { background: var(--button-disabled-bg); color: var(--button-disabled-text); border-color: var(--button-disabled-border); cursor: not-allowed; }
+/* Motivo del blocco: testo normale, colore del testo (critica inc. 4-5, M4). */
+.calc .field-help#calc-why { font-size: var(--font-size-body); color: var(--color-text); font-weight: var(--font-weight-medium); }
+/* Avviso nel contesto: barra a sinistra, non un riquadro che sembra un campo (m1). */
+.notice-small { padding: var(--space-2xs) 0 var(--space-2xs) var(--space-s); font-size: var(--font-size-small); border: 0; border-left: var(--border-width-emphasis) solid var(--color-border-control); border-radius: 0; background: transparent; }
 
 /* ---- Impaginazione ---- */
 .planner { padding-block: var(--space-xl) var(--space-3xl); display: grid; gap: var(--space-l); }
@@ -69,6 +72,10 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .preview-note { color: var(--color-text-muted); }
 .preview-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs); font-weight: var(--font-weight-medium); }
 .map-preview { height: clamp(16rem, 40vh, 28rem); display: block; }
+@media (max-width: 767px) { .map-preview { height: 12rem; } }
+.how-collapsed { display: grid; gap: var(--space-xs); }
+.how-collapsed h2 { font-size: var(--font-size-h2); }
+.how-summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s); font-weight: var(--font-weight-medium); }
 
 /* ---- Come ti muovi ---- */
 .how { display: grid; gap: var(--space-m); }
@@ -92,6 +99,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .account-form { display: grid; gap: var(--space-m); }
 .account-form .btn-large { justify-self: start; }
 .tf-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs); }
+@media (max-width: 479px) { .tf-row { grid-template-columns: 1fr; } .tf-row .btn { justify-self: start; } }
 .err-links { margin: var(--space-2xs) 0 0; padding-left: var(--space-m); }
 .err-links a { color: var(--color-danger); font-weight: var(--font-weight-medium); }
 .radios-stack { display: grid; gap: 0; }

@@ -81,9 +81,19 @@ const logoSvg = logo
             {SITE.signOut}
             <span class="nav-user"></span>
           </button>
-          <a class="btn btn-primary" href={SITE.primaryAction.href}>
-            {SITE.primaryAction.label}
-          </a>
+          {mode === "cover" ? (
+            <a class="btn btn-primary" href={SITE.primaryAction.href}>
+              {SITE.primaryAction.label}
+            </a>
+          ) : (
+            <a
+              class="nav-plan"
+              href={SITE.planLink.href}
+              aria-current={current === "pianifica" ? "page" : undefined}
+            >
+              {SITE.planLink.label}
+            </a>
+          )}
         </nav>
       </div>
     </header>

@@ -140,16 +140,18 @@ export default function Welcome() {
             {W.finish}
           </button>
         )}
-        <a
-          className="btn btn-quiet"
-          href="/pianifica/"
-          onClick={(e) => {
-            e.preventDefault();
-            location.assign(next());
-          }}
-        >
-          {W.skip}
-        </a>
+        {step < LAST && (
+          <a
+            className="btn btn-quiet"
+            href="/pianifica/"
+            onClick={(e) => {
+              e.preventDefault();
+              location.assign(next());
+            }}
+          >
+            {W.skip}
+          </a>
+        )}
       </div>
     </section>
   );

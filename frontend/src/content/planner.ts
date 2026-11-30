@@ -34,6 +34,7 @@ export const PLANNER_TEXT = {
     invalid: "Indirizzo non valido. Cercalo di nuovo.",
   },
   howTitle: "Come ti muovi",
+  editHow: "Modifica",
   wheelchairQ: "Ti sposti in sedia a rotelle?",
   yes: "Sì",
   no: "No",

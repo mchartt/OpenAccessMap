@@ -77,14 +77,15 @@ export function addRouteLayers(map: MlMap, route: Route): void {
   }
 }
 
+export const routeStops = (route: Route) =>
+  route.legs.flatMap((l) => (l.kind === "transit" && l.stops ? l.stops : []));
+
 export function addStops(ml: MapLib, map: MlMap, route: Route): void {
-  for (const leg of route.legs)
-    if (leg.kind === "transit" && leg.stops)
-      for (const s of leg.stops) {
-        const el = document.createElement("div");
-        el.className = "map-stop";
-        new ml.Marker({ element: el }).setLngLat([s.lon, s.lat]).addTo(map);
-      }
+  for (const s of routeStops(route)) {
+    const el = document.createElement("div");
+    el.className = "map-stop";
+    new ml.Marker({ element: el }).setLngLat([s.lon, s.lat]).addTo(map);
+  }
 }
 
 export interface SignPoint {
@@ -97,9 +98,15 @@ export interface SignPoint {
  * Segnali senza sovrapposizioni: ridisposti a ogni fine zoom. Restituisce la funzione che li toglie.
  * I segnali sono decorativi (aria-hidden): l'equivalente accessibile è il testo accanto alla mappa.
  */
-export function placeSigns(ml: MapLib, map: MlMap, points: readonly SignPoint[]): () => void {
+export function placeSigns(
+  ml: MapLib,
+  map: MlMap,
+  points: readonly SignPoint[],
+  blockers: readonly { lat: number; lon: number }[] = [],
+): () => void {
   const size = tokenPx("--sign-size", 32);
-  const gap = tokenPx("--map-sign-gap", 4);
+  const gap = tokenPx("--map-sign-gap", 12);
+  const stopRadius = tokenPx("--map-stop-size", 18) / 2;
   let markers: Marker[] = [];
   const draw = () => {
     for (const m of markers) m.remove();
@@ -107,7 +114,8 @@ export function placeSigns(ml: MapLib, map: MlMap, points: readonly SignPoint[])
       const px = map.project([p.lon, p.lat]);
       return { key: i, kind: signKind(p.sign), priority: p.sign.priority, x: px.x, y: px.y };
     });
-    markers = layoutSigns(inputs, size, gap).map((g) => {
+    const blocked = blockers.map((b) => map.project([b.lon, b.lat]));
+    markers = layoutSigns(inputs, size, gap, blocked, stopRadius).map((g) => {
       const p = points[g.keys[0]!]!;
       const el = document.createElement("div");
       el.className = g.dx || g.dy ? "map-sign map-sign--fanned" : "map-sign";

@@ -42,7 +42,7 @@ export const ACCOUNT_TEXT = {
   },
   mobility: "Tipo di difficoltà (facoltativo)",
   mobilityHelp:
-    "Facoltativo. È un dato sulla tua salute: lo salviamo solo se lo scegli. Oggi non cambia il calcolo del percorso e dopo la registrazione non si può modificare da qui.",
+    "È un dato sulla tua salute: lo salviamo solo se lo scegli. Oggi non cambia il calcolo del percorso e dopo la registrazione non si può modificare da qui.",
   mobilityOptions: [
     { value: "", label: "Preferisco non indicarlo" },
     { value: "Motoria", label: "Motoria" },

@@ -64,7 +64,15 @@ describe("destinazione dopo l'accesso (?dopo=)", () => {
     ["/\\evil.example", "/pianifica/"],
     ["javascript:alert(1)", "/pianifica/"],
     ["/accedi/", "/pianifica/"],
-  ])("%j → %j", (raw, out) => expect(safeNext(raw)).toBe(out));
+    ["/accedi", "/pianifica/"],
+    ["/accedi?x=1", "/pianifica/"],
+    // revisione inc. 4-5, B1: i browser tolgono tab e a capo dagli URL
+    ["/\t/evil.example", "/pianifica/"],
+    ["/\n/evil.example", "/pianifica/"],
+    ["/%09/evil.example", "/%09/evil.example"], // resta un percorso di questo sito
+    ["/%2F%2Fevil.example", "/%2F%2Fevil.example"],
+    ["/esempi/?x=1#a", "/esempi/?x=1#a"],
+  ])("%j → %j", (raw, out) => expect(safeNext(raw, "https://oam.example")).toBe(out));
 });
 
 describe("tipo di difficoltà (dato sulla salute, decisioni fase 3)", () => {

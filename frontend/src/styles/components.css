@@ -16,7 +16,7 @@
 }
 
 /* ---- Avvisi: varianti (critica m2) ---- */
-.notice-error { background: var(--notice-danger-bg); border-color: var(--notice-danger-border); }
+.notice-error { background: var(--notice-danger-bg); border-color: var(--notice-danger-border); border-width: var(--notice-border-width); }
 .notice-success { border-color: var(--notice-success-border); border-width: var(--notice-border-width); }
 .notice-info { border-color: var(--notice-info-border); }
 .notice-icon { display: grid; grid-template-columns: var(--sign-size) minmax(0, 1fr); gap: var(--space-s); align-items: start; }
@@ -48,3 +48,4 @@
 .wait-ind i:nth-child(2) { animation-delay: var(--motion-duration-panel); }
 .wait-ind i:nth-child(3) { animation-delay: calc(var(--motion-duration-panel) * 2); }
 @keyframes wait-fill { 0% { background: var(--map-route-color); } 33%, 100% { background: var(--color-border-decor); } }
+.nav-plan[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }

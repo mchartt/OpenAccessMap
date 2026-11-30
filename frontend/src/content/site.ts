@@ -10,6 +10,8 @@ export const SITE = {
     { id: "accessibilita", label: "Accessibilità", href: "/accessibilita/" },
   ],
   primaryAction: { label: "Calcola un percorso", href: "/pianifica/" },
+  /** Nelle pagine dell'app l'azione dell'intestazione è una voce (critica inc. 4-5, M1). */
+  planLink: { label: "Pianifica", href: "/pianifica/" },
   signIn: { label: "Accedi", href: "/accedi/" },
   signOut: "Esci",
   skip: "Salta al contenuto",

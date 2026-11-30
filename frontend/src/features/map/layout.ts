@@ -44,10 +44,18 @@ export function layoutSigns<K>(
   items: readonly PlacedInput<K>[],
   size: number,
   gap: number,
+  /** Punti già occupati sulla mappa (fermate): nessun segnale ci si posa sopra. */
+  blocked: readonly { x: number; y: number }[] = [],
+  blockRadius = 0,
 ): Placed<K>[] {
   const reach = size + gap;
   const placed: { keys: K[]; kind: string; x: number; y: number; dx: number; dy: number }[] = [];
+  const clearOfBlocked = (cx: number, cy: number) =>
+    blocked.every(
+      (b) => Math.max(Math.abs(b.x - cx), Math.abs(b.y - cy)) >= size / 2 + blockRadius,
+    );
   const free = (cx: number, cy: number) =>
+    clearOfBlocked(cx, cy) &&
     placed.every((p) => Math.max(Math.abs(p.x + p.dx - cx), Math.abs(p.y + p.dy - cy)) >= reach);
   const byPriority = [...items].sort((a, b) => b.priority - a.priority);
   for (const it of byPriority) {

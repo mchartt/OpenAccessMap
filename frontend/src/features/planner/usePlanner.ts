@@ -22,6 +22,8 @@ export function usePlanner(
     initialForm(services().lastRequest(), profileStore().get()),
   );
   const [showErrors, setShowErrors] = useState(false);
+  // Profilo già scelto in questo dispositivo: «Come ti muovi» parte dal riepilogo (critica M3).
+  const [hasProfile] = useState(() => profileStore().get() !== null);
   const [view, setView] = useState<"form" | "result">("form");
   const remote = useRemote<Route>();
   const refs = {
@@ -89,7 +91,19 @@ export function usePlanner(
   }
 
   const fieldErrors = showErrors && !check.ok ? (check.field ?? {}) : {};
-  return { form, dispatch, check, remote, refs, view, search, calculate, editSearch, fieldErrors };
+  return {
+    form,
+    dispatch,
+    check,
+    remote,
+    refs,
+    view,
+    search,
+    calculate,
+    editSearch,
+    fieldErrors,
+    hasProfile,
+  };
 }
 
 export const isNameError = (e: string | undefined): boolean => !!e && NAME_ERRORS.has(e);

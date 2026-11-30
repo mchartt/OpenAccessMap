@@ -41,15 +41,25 @@ export function validateSignIn(d: {
 }
 
 const DEFAULT_NEXT = "/pianifica/";
-const NO_RETURN = /^\/(accedi|registrati|benvenuto)\//;
+const NO_RETURN = /^\/(accedi|registrati|benvenuto)(\/|$)/;
 
-/** Destinazione dopo l'accesso: solo percorsi interni (mai `//host` o schemi), mai le pagine
- *  dell'account stesse (evita i giri a vuoto). Protegge dal reindirizzamento aperto. */
-export function safeNext(raw: string | null | undefined): string {
-  if (!raw || !raw.startsWith("/") || raw.startsWith("//") || raw.includes("\\"))
+/**
+ * Destinazione dopo l'accesso: solo pagine di QUESTO sito, mai le pagine dell'account stesse.
+ * Protegge dal reindirizzamento aperto: l'indirizzo si risolve come fa il browser (che toglie
+ * tab e a capo: "/\t/evil.com" diventa "//evil.com") e si accetta solo la stessa origine.
+ * Revisione inc. 4-5, B1.
+ */
+export function safeNext(raw: string | null | undefined, origin?: string): string {
+  if (!raw || !raw.startsWith("/")) return DEFAULT_NEXT;
+  const base = origin ?? (typeof location === "undefined" ? "https://oam.invalid" : location.origin);
+  let u: URL;
+  try {
+    u = new URL(raw, base);
+  } catch {
     return DEFAULT_NEXT;
-  if (NO_RETURN.test(raw)) return DEFAULT_NEXT;
-  return raw;
+  }
+  if (u.origin !== new URL(base).origin || NO_RETURN.test(u.pathname)) return DEFAULT_NEXT;
+  return u.pathname + u.search + u.hash;
 }
 
 /** Scelte del modulo: i valori del backend più due scelte che NON si inviano. */

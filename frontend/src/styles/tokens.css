@@ -333,7 +333,8 @@
   --map-road-casing: var(--color-border-decor);
   --map-water: var(--color-map-water);
   --map-fit-padding: 56;              /* [derivato] px attorno al percorso inquadrato (numero: lo legge MapLibre) */
-  --map-sign-gap: 4;                  /* [derivato] px fra segnali vicini aperti a ventaglio */
+  --map-sign-gap: 12;                 /* [derivato] px fra segnali vicini: lascia spazio al contatore */
+  --map-stop-size: 18;                /* [derivato] px del cerchio di fermata (occupa spazio per i segnali) */
   --map-route-walk-width: 4px;        /* [derivato] */
   --map-route-transit-width: 10px;    /* [derivato] */
   --map-route-casing-width: var(--border-width-control);

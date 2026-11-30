@@ -12,10 +12,12 @@ export interface ResultViewProps {
   /** Riga di contesto (es. "Esempio reale, calcolato alle 21:31.") */
   note: string;
   actions?: React.ReactNode;
+  /** Nome del luogo d'arrivo, quando il frontend lo conosce (il backend dice "Destination"). */
+  arrivalName?: string | undefined;
 }
 
 /** Pagina Risultato (M5, M6, M7, M15, M16): riepilogo, mappa, Linea del percorso. */
-export function ResultView({ route, title, note, actions }: ResultViewProps) {
+export function ResultView({ route, title, note, actions, arrivalName }: ResultViewProps) {
   const start = route.legs[0]!.startTime;
   const end = route.legs.at(-1)!.endTime;
   const hasTransit = route.legs.some((l) => l.kind === "transit");
@@ -50,7 +52,7 @@ export function ResultView({ route, title, note, actions }: ResultViewProps) {
             </div>
           )}
         </div>
-        <LegList route={route} />
+        <LegList route={route} arrivalName={arrivalName} />
       </div>
     </>
   );

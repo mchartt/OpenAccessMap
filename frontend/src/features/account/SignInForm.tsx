@@ -70,13 +70,7 @@ export default function SignInForm() {
                 .map((f) => ({ id: `in-${f}`, text: text[f] }))
             : []
         }
-      >
-        {message && (
-          <p>
-            <a href="/esempi/">{T.seeExample}</a>
-          </p>
-        )}
-      </ErrorSummary>
+      />
       <TextField
         fieldId="in-username"
         label={T.username}

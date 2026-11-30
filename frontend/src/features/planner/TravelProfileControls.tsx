@@ -2,7 +2,7 @@
  * «Come ti muovi» (`docs/componenti/travel-profile-controls.md`, ux §7.3): domande in positivo
  * con radio, velocità con regolatore e pulsanti − / + (alternativa al trascinamento, WCAG 2.5.7).
  */
-import { useId } from "react";
+import { useId, useState } from "react";
 import type { TravelProfileDraft } from "@/domain/profile";
 import { SPEED_MAX, SPEED_MIN, SPEED_STEP } from "@/domain/speed";
 import { formatSpeed } from "@/domain/format";
@@ -11,12 +11,36 @@ import { PLANNER_TEXT as T } from "@/content/planner";
 export function TravelProfileControls(p: {
   value: TravelProfileDraft;
   readOnly: boolean;
+  /** Con un profilo già salvato (Benvenuto o ricerca precedente) si parte dal riepilogo. */
+  collapsed?: boolean;
+  summary?: string;
   onWheelchair: (on: boolean) => void;
   onTransit: (on: boolean) => void;
   onSpeed: (v: number) => void;
 }) {
   const id = useId();
+  const [open, setOpen] = useState(!p.collapsed);
   const v = p.value.speedKmh;
+  if (!open)
+    return (
+      <section className="how how-collapsed" aria-labelledby={`${id}-t`}>
+        <h2 id={`${id}-t`}>{T.howTitle}</h2>
+        <p className="how-summary">
+          <span>{p.summary}</span>
+          {!p.readOnly && (
+            <button
+              type="button"
+              className="btn btn-secondary btn-small"
+              aria-expanded={false}
+              onClick={() => setOpen(true)}
+            >
+              {T.editHow}
+              <span className="visually-hidden"> {T.howTitle.toLowerCase()}</span>
+            </button>
+          )}
+        </p>
+      </section>
+    );
   const spoken = T.speedText(String(v).replace(".", ","));
   return (
     <fieldset className="how" disabled={p.readOnly}>
@@ -107,6 +131,7 @@ export function TravelProfileControls(p: {
           {T.speedHelp}
         </p>
       </div>
+      {p.summary && <p className="planner-summary">{p.summary}</p>}
     </fieldset>
   );
 }

@@ -32,7 +32,6 @@
 /* ---- Avvisi ---- */
 .notice { padding: var(--notice-padding); border: var(--border-width-control) solid var(--color-text); border-radius: var(--notice-radius); background: var(--color-surface); }
 .notice p { max-width: none; }
-.notice-error { border-width: var(--border-width-emphasis); }
 
 /* ---- Esempi ---- */
 .examples { list-style: none; padding: 0; margin: 0; display: grid; border-top: var(--border-width-control) solid var(--color-text); }
@@ -58,7 +57,7 @@
 .map { margin: 0; border: var(--border-width-control) solid var(--color-text); background: var(--map-land); width: 100%; }
 .map-live, .map-classic { height: clamp(var(--map-min-height), 62vh, 44rem); display: block; }
 .map-sign { line-height: 0; pointer-events: none; }
-.map-stop { width: 18px; height: 18px; border-radius: 50%; background: var(--route-line-stop-fill); border: var(--route-line-stop-stroke) solid var(--route-line-stop-stroke-color); }
+.map-stop { width: calc(var(--map-stop-size) * 1px); height: calc(var(--map-stop-size) * 1px); border-radius: 50%; background: var(--route-line-stop-fill); border: var(--route-line-stop-stroke) solid var(--route-line-stop-stroke-color); }
 .maplibregl-ctrl-attrib { background: var(--map-attribution-bg) !important; color: var(--map-attribution-text); font-size: var(--font-size-small); }
 .wait { padding-block: var(--space-xl) var(--space-3xl); display: grid; gap: var(--space-m); }
 .wait h1 { font-size: var(--font-size-h1); }

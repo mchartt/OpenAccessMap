@@ -77,17 +77,16 @@ export default function Planner() {
           <TravelProfileControls
             value={form.profile}
             readOnly={loading}
-            onWheelchair={(on) => dispatch({ type: "wheelchair", on })}
-            onTransit={(on) => dispatch({ type: "transit", on })}
-            onSpeed={(value) => dispatch({ type: "speed", value })}
-          />
-          <p className="planner-summary">
-            {R.params({
+            collapsed={pl.hasProfile}
+            summary={R.params({
               wheelchair: form.profile.wheelchair,
               publicTransport: form.profile.publicTransport,
               speed: formatSpeed(form.profile.speedKmh),
             })}
-          </p>
+            onWheelchair={(on) => dispatch({ type: "wheelchair", on })}
+            onTransit={(on) => dispatch({ type: "transit", on })}
+            onSpeed={(value) => dispatch({ type: "speed", value })}
+          />
           <CalculateAction
             missing={check.ok ? null : (check.missing ?? null)}
             state={remote.state}

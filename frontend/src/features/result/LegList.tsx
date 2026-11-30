@@ -9,8 +9,14 @@ const streetView = (lat: number, lon: number) =>
   `https://www.google.com/maps?layer=c&cbll=${lat},${lon}`;
 
 /** Linea del percorso verticale: un solo `<ol>` letto nell'ordine del viaggio (M6, M7). */
-export function LegList({ route }: { route: Route }) {
-  const rows = describeLegs(route);
+export function LegList({
+  route,
+  arrivalName,
+}: {
+  route: Route;
+  arrivalName?: string | undefined;
+}) {
+  const rows = describeLegs(route, arrivalName);
   return (
     <section aria-labelledby="tappe-title">
       <h2 id="tappe-title" className="visually-hidden">
