@@ -1,0 +1,87 @@
+/* Pianifica (incremento 4) e moduli. Solo token. Schede: docs/componenti/address-search.md,
+   favourite-picker.md, travel-profile-controls.md, calculate-action.md, text-field.md. */
+
+/* ---- Campi ---- */
+.field {
+  width: 100%; min-height: var(--field-height); padding-inline: var(--field-padding-inline);
+  background: var(--field-bg); color: var(--field-text); font: inherit;
+  border: var(--field-border-width) solid var(--field-border); border-radius: var(--field-radius);
+}
+.field:hover { border-color: var(--field-border-hover); }
+.field[readonly], .field:disabled { background: var(--field-readonly-bg); }
+.field[aria-invalid="true"] { border-color: var(--field-border-error); border-width: var(--border-width-emphasis); }
+.field-label { display: block; font-weight: var(--field-label-weight); margin-bottom: var(--space-2xs); }
+.field-help { font-size: var(--font-size-small); color: var(--field-help-text); margin: var(--space-2xs) 0 0; }
+.field-error { font-size: var(--font-size-small); color: var(--field-error-text); font-weight: var(--font-weight-medium); margin: var(--space-2xs) 0 0; }
+.check, .radio { display: inline-flex; align-items: center; gap: var(--space-s); min-height: var(--target-min); cursor: pointer; }
+.check input, .radio input { width: 1.375rem; height: 1.375rem; margin: 0; accent-color: var(--color-accent-control); }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.btn-small { min-height: var(--target-min); padding-inline: var(--space-s); }
+.btn-square { min-width: var(--target-min); padding-inline: 0; font-size: var(--font-size-h3); }
+.btn-large { min-height: calc(var(--control-height) + var(--space-xs)); padding-inline: var(--space-l); font-size: var(--font-size-h3); }
+.btn[aria-disabled="true"] { background: var(--color-surface-muted); color: var(--color-text-muted); border-color: var(--color-border-control); cursor: not-allowed; }
+.notice-small { padding: var(--space-xs) var(--space-s); font-size: var(--font-size-small); }
+
+/* ---- Impaginazione ---- */
+.planner { padding-block: var(--space-xl) var(--space-3xl); display: grid; gap: var(--space-l); }
+.planner-head { display: grid; gap: var(--space-xs); }
+.planner-head h1 { font-size: var(--font-size-h1); }
+.planner-form {
+  display: grid; gap: var(--space-xl);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  grid-template-areas: "points preview" "how preview";
+  align-items: start;
+}
+.planner-points { grid-area: points; display: grid; gap: var(--space-l); }
+.planner-preview { grid-area: preview; position: sticky; top: var(--space-m); }
+.planner-how { grid-area: how; display: grid; gap: var(--space-l); }
+@media (max-width: 1023px) {
+  .planner-form { grid-template-columns: 1fr; grid-template-areas: "points" "preview" "how"; }
+  .planner-preview { position: static; }
+}
+
+/* ---- Partenza / Arrivo ---- */
+.point { display: grid; gap: var(--space-s); padding: var(--space-m); background: var(--color-surface); border: var(--border-width-control) solid var(--color-text); border-radius: var(--radius-panel); }
+.addr { position: relative; }
+.addr-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs); }
+.addr-status { font-size: var(--font-size-small); color: var(--color-text-muted); margin: var(--space-2xs) 0 0; min-height: 1lh; }
+.addr-status:empty { min-height: 0; margin: 0; }
+.addr-list {
+  list-style: none; margin: var(--space-xs) 0 0; padding: 0; background: var(--color-surface);
+  border: var(--border-width-control) solid var(--color-text); border-radius: var(--radius-control);
+}
+.addr-list[hidden] { display: none; }
+.addr-list li { max-width: none; min-height: var(--target-min); padding: var(--space-xs) var(--space-s); border-left: var(--border-width-emphasis) solid transparent; cursor: pointer; display: flex; flex-wrap: wrap; gap: 0 var(--space-xs); align-items: center; }
+.addr-list li + li { border-top: var(--border-width-decor) solid var(--color-border-decor); }
+.addr-list li.is-active { background: var(--color-surface-muted); border-left-color: var(--color-text); }
+.addr-list li[aria-disabled="true"] { color: var(--color-text-muted); cursor: not-allowed; }
+.addr-out { font-size: var(--font-size-small); margin-left: auto; }
+.addr-chosen { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-2xs) var(--space-s); }
+.addr-chosen .field-label { grid-column: 1 / -1; margin: 0; }
+.addr-value { font-weight: var(--font-weight-bold); max-width: none; margin: 0; }
+.addr-chosen .field-error { grid-column: 1 / -1; }
+.fav-select select { appearance: auto; }
+.save-fav { display: grid; gap: var(--space-xs); }
+
+/* ---- Anteprima ---- */
+.preview { display: grid; gap: var(--space-s); }
+.preview h2 { font-size: var(--font-size-h3); }
+.preview-note { color: var(--color-text-muted); }
+.preview-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs); font-weight: var(--font-weight-medium); }
+.map-preview { height: clamp(16rem, 40vh, 28rem); display: block; }
+
+/* ---- Come ti muovi ---- */
+.how { display: grid; gap: var(--space-m); }
+.how > legend { padding: 0; margin-bottom: var(--space-s); }
+.how h2 { font-size: var(--font-size-h2); }
+.radios { display: flex; flex-wrap: wrap; gap: 0 var(--space-l); }
+.radios > legend { width: 100%; }
+.speed-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: var(--space-s); align-items: center; }
+.speed-row input[type="range"] { width: 100%; min-height: var(--target-min); accent-color: var(--color-accent-control); }
+.speed-value { font-variant-numeric: tabular-nums; font-weight: var(--font-weight-bold); min-width: 5.5ch; text-align: right; }
+.planner-summary { color: var(--color-text-muted); border-top: var(--border-width-decor) solid var(--color-border-decor); padding-top: var(--space-s); }
+
+/* ---- Calcola ---- */
+.calc { display: grid; gap: var(--space-s); justify-items: start; }
+.calc-status:empty { display: none; }
+@media (max-width: 767px) { .calc .btn-large { width: 100%; } }

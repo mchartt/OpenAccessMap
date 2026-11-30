@@ -3,7 +3,8 @@
 - **Modalità**: professionale (`sito-professionale`: ADR, requisiti misurabili, test prima del codice, revisori a ogni cancello)
 - **Dove si lavora**: spazio di lavoro cloud Claude, ambiente `openaccessmap`
 - **Repository GitHub**: fork https://github.com/mchartt/OpenAccessMap, branch `feature/frontend-redesign`
-  (sessione cloud del 2026-11-30 sera: lavoro su `claude/gifted-mayer-ewj8sp`, partito da `feature/frontend-redesign`, con PR in bozza verso di essa)
+  (sessione cloud del 2026-11-30 sera: lavoro su `claude/gifted-mayer-ewj8sp`, partito da `feature/frontend-redesign`, con PR in bozza verso di essa;
+  sessione successiva: `claude/wizardly-heisenberg-59ktqj`, partito dalla testa di quella PR)
 - **Upstream**: https://github.com/Alberto-Pini-Polimi/OpenAccessMap (sola lettura)
 - **Partito da una ricetta?**: no
 - **Vincolo permanente**: backend non modificabile; compatibilità continua con upstream (vedi `CLAUDE.md`)
@@ -16,7 +17,7 @@
 - [x] 4. Architettura e tecnologia (`architettura-sito`): dove vive il frontend, adapter, 3D
 - [x] 5. Design (`design-sito`)
 - [x] 6. Asset (`crea-asset`)
-- [ ] 7. Costruzione (`costruisci-sito` / `sito-film`) — IN CORSO: incrementi 1-3 fatti su 7
+- [ ] 7. Costruzione (`costruisci-sito` / `sito-film`) — IN CORSO: incrementi 1-4 fatti su 7
 - [ ] 8. Verifica (`verifica-sito`)
 - [ ] 9. Messa online (`deploy-sito`): da chiarire se previsto
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
@@ -30,21 +31,38 @@ Fase 7 in corso (`docs/architettura.md` §11-bis):
   invarianti, porte, adattatori del ponte, facciata; Vitest su fixture registrate dal ponte reale.
 - [x] 3. Risultato via Esempi: `/esempi/`, `/esempi/1..6/` (mappa MapLibre gesso, Linea del percorso,
   segnali, stati di attesa ed errore, ripiego folium); copertina statica provvisoria; 404.
-- [ ] 4. Pianifica + calcolo con tutti gli stati (M2, M3, M4, M11, M14, M15)
+- [x] 4. Pianifica + calcolo (M2, M3, M4, M11, M14, M15) provati nel browser col backend reale:
+  ricerca a combobox con "fuori area" (`service-area.json` da `ops/service_area.py`), preferito
+  salvato e riletto, anteprima, "Come ti muovi", attesa > 400 ms, Annulla dopo 15 s, errore di
+  rete, sessione scaduta con modulo ripristinato da `sessionStorage`, "Modifica ricerca"; axe
+  WCAG 2.2 AA 0 violazioni a 1440 e 390; foto `docs/context/fase7/pianifica-*.png`.
 - [ ] 5. Accesso, registrazione, Benvenuto (M9, M10)
 - [ ] 6. Home dell'app: preferiti, ultime ricerche, profili (S3, S5)
 - [ ] 7. Vista 3D (S1, S2) — prima voce della linea di taglio
 - [ ] in parallelo: copertina con scena 3D e capitoli (M13); menu telefono a pannello; «Riduci effetti»;
   pagine Il progetto, Accessibilità, Privacy
-Revisioni di metà fase (revisore-ingegneria + critico-design) lanciate dopo l'incremento 3:
-rapporti in `docs/revisioni/fase7-*.md`.
+Revisioni di metà fase (revisore-ingegneria + critico-design) dopo l'incremento 3, rilanciate e
+salvate in `docs/revisioni/fase7-meta-*.md`: tutti i rilievi bloccanti e materiali corretti
+(font del sistema applicati, menu a pannello sotto 768 px, segnali senza sovrapposizioni, zoom
+44 px, elementi raggruppati, porte separate dagli adattatori, richiesta con marchio di tipo,
+memento persistente, annullamento classificato, ripiego della mappa reattivo, ponte con errori
+JSON, origini pubbliche configurabili, health con cache). Metriche motivate in
+`docs/revisioni/fase7-metriche-frontend.txt`.
+Verifiche: Vitest 91/91, ponte 24/24 contro il backend reale, `astro check`, `tsc`, `eslint`
+puliti, build ok, `verifica-pagina controlli` 0 errori su /pianifica/, /esempi/, /esempi/5/.
 
 ## Prossima azione
-Applicare i rilievi bloccanti/materiali delle revisioni di metà fase 7, poi incremento 4 (Pianifica).
+Incremento 5: Accesso, Registrazione, Benvenuto (M9, M10) su `/accedi/` e `/registrati/`
+(Pianifica li linka già con `?dopo=/pianifica/`; il Benvenuto scrive `oam.profile.v1`). Poi
+revisione codice + design sugli incrementi 4-5.
 Avvio in sviluppo: `ops/dev-up.sh` (OTP + backend :5000), `ops/bridge-up.sh` (ponte + sito :5100),
 `cd frontend && npm run build` (il ponte serve `frontend/dist`) oppure `npm run dev` (proxy verso :5100).
 
 ## Domande aperte
+- Lavoro di questa sessione su `claude/wizardly-heisenberg-59ktqj`: unirlo alla PR esistente
+  (branch `claude/gifted-mayer-ewj8sp`) o aprire una seconda PR verso `feature/frontend-redesign`?
+- Cookie di sessione `SameSite=Lax` impostato dal ponte sulla configurazione di `main.app`
+  (protegge i POST di `/classic`, non tocca i file del backend): da confermare.
 - Nomi degli indirizzi delle pagine scelti in italiano (`/esempi/`, `/pianifica/`, `/accedi/`,
   `/registrati/`, `/benvenuto/`, `/progetto/`, `/accessibilita/`, `/privacy/`): confermare.
 - Il redesign deve sostituire l'interfaccia servita da Flask o affiancarla? (fase 4)
@@ -63,6 +81,11 @@ Avvio in sviluppo: `ops/dev-up.sh` (OTP + backend :5000), `ops/bridge-up.sh` (po
 Speso finora: 0 €. Servizi usati: OpenRouteService (piano gratuito, chiave della persona).
 
 ## Registro sessioni
+- 2026-11-30 (notte, cloud): revisioni di metà fase 7 rilanciate (i rapporti della sessione
+  precedente non erano salvati) e applicate; nuovo ambiente cloud "OpenAccessMap" con segreto ORS
+  (il precedente non era più disponibile); incremento 4 Pianifica completo e provato col backend
+  reale; difetto trovato nel flusso reale (preferito appena salvato segnalato come duplicato) e
+  corretto.
 - 2026-11-30 (sera, cloud): fase 7 aperta; incrementi 1-3; `superdesign` non utilizzabile (login
   impossibile senza browser nella sessione cloud): UI scritta direttamente seguendo il mockup v3
   approvato con il metodo `frontend-design`; ORS gratuito al limite (429) durante i test: gestito come
