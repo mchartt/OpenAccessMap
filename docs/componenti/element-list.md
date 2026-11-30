@@ -5,7 +5,7 @@ per ostacoli evitati (non osservabili dal ponte, W6: non si mostrano).
 
 **Anatomia**: gruppi con titolo `h3` e numero («Stazioni (2)», «Ostacoli (5)», «Facilitatori
 (3)», «Servizi lungo il percorso (4)») · filtro per categoria (caselle) [ASSUNZIONE] · voci: forma
-(ElementMarker 28 px) + nome + categoria + descrizione + «Mostra sulla mappa» + «Apri in Street
+(ElementMarker 32 px) + nome + categoria + descrizione + «Mostra sulla mappa» + «Apri in Street
 View (nuova scheda)».
 
 Ordine: fermate di salita e discesa per prime («Sali a …», «Scendi a …») con la nota «Stato
@@ -42,7 +42,7 @@ dell'ascensore non disponibile» oggi; «accessibile» / «accessibilità non ga
 ATM) solo quando il backend lo fornirà.
 
 ## Token
-`--marker-*`, `--panel-*`, `--color-text-muted`.
+`--sign-*`, `--panel-*`, `--color-text-muted`.
 
 ## Esempio
 ```tsx

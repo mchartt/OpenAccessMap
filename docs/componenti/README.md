@@ -1,4 +1,4 @@
-# Componenti del sistema «Plastico» (v1.0.0)
+# Componenti del sistema «Plastico» (v2.0.0)
 
 Una scheda per componente. Regole del sistema in `DESIGN.md`; valori in
 `frontend/src/styles/tokens.css`. I componenti usano solo token semantici o di componente.

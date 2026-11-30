@@ -204,9 +204,9 @@ Segnaletica e Ora blu restano qui come storia delle alternative.
 | Volumi e decorazioni non essenziali | Cartone | `#AEB4B1` | mai unico portatore di informazione |
 | Fondo della base della città | Base | `#E6E8E6` | Grafite su Base 13,2:1 |
 | Percorso (filo) | Filo | `#E2531B` | sempre con **bordo Grafite 2 px** (Grafite su Cartone 7,7:1); Filo su Grafite 4,2:1; mai testo arancio |
-| Ostacolo | Rosso freno | `#B8312F` | anello su Bianco 6,0:1; triangolo interno Grafite |
-| Facilitatore | Verde varco | `#1E7A4E` | 5,3:1 su Bianco; forma: cerchio |
-| Servizio | Blu sosta | `#2D5BA8` | 6,6:1 su Bianco; forma: quadrato |
+| Ostacolo | Rosso freno | `#B8312F` | **bordo** di un triangolo con fondo Bianco e pittogramma Grafite (16,2:1), alone Bianco 2 px; bordo su Bianco 6,0:1 |
+| Facilitatore | Verde varco | `#1E7A4E` | 5,3:1 su Bianco; forma: **cerchio**, pittogramma Bianco, alone Bianco 2 px |
+| Servizio | Blu sosta | `#2D5BA8` | 6,6:1 su Bianco; forma: **quadrato** con angoli 5/48 del lato, pittogramma Bianco, alone Bianco 2 px |
 | Errore (stato) | Rosso freno | `#B8312F` | testo 5,4:1 su Gesso; sempre con icona e testo |
 | Successo (stato) | Verde varco | `#1E7A4E` | 4,8:1 su Gesso; sempre con icona e testo |
 | Fondo avviso | Rosa freno | `#FCE9E3` | Grafite su Rosa freno 13,8:1 |
@@ -240,7 +240,14 @@ quattro pubblici.
 - Bersagli tattili ≥ 44 × 44 px; pulsanti alti ≥ 48 px.
 - Nessuna ombra d'interfaccia: la profondità viene dalla luce sul plastico e dai bordi; i pannelli
   si separano con bordo `#AEB4B1` o con fondo Bianco su Gesso.
-- Griglia 12 colonne, testo allineato a sinistra; a 390 px una colonna.
+- Griglia 12 colonne, testo allineato a sinistra; a 390 px una colonna. Breakpoint: solo 768, 1024, 1440 px.
+- **Segnali degli elementi** (decisione del 2026-11-30, `docs/decisioni.md`, che supera §1.5 punto 2):
+  ostacolo = triangolo Bianco con bordo Rosso freno (segnale stradale di pericolo, Convenzione di
+  Vienna / Codice della strada); facilitatore = cerchio Verde varco (verde = condizione sicura,
+  ISO 7010); servizio = quadrato Blu sosta con angoli 5/48 (indicazione e servizi). Tutti con alone
+  Bianco 2 px; 32 px visibili al minimo (bersaglio 44 px), 44 px nella Linea orizzontale. Partenza e
+  Arrivo = cerchio Grafite con bersaglio e bandiera, mai lettere «P» / «A». Nessun cartello ufficiale
+  copiato. Token e contrasti: `DESIGN.md` §2, §7, §13.
 
 ### 3.5 Immagini, illustrazione, icone
 - **Niente foto di persone generate**, niente foto stock generiche. Le immagini sono **render della
@@ -250,7 +257,9 @@ quattro pubblici.
   coerenti: **in carrozzina** e **a piedi con bastone**; cambia nel capitolo 2.
 - **Icone di interfaccia**: Lucide (licenza ISC), tratto 2 px. **Pittogrammi degli elementi** (bordo
   marciapiede, scivolo, attraversamento, ascensore, panchina, fontana, bagno, bar): disegnati su
-  misura in SVG, stesso tratto, dentro le tre forme semantiche.
+  misura in SVG nello stile dei simboli pubblici (AIGA/DOT, ISO 7001), dentro i tre segnali di §3.4:
+  Grafite nel triangolo dell'ostacolo, Bianchi nel cerchio e nel quadrato. Partenza e Arrivo:
+  bersaglio e bandiera Bianchi nel cerchio Grafite.
 - Video (facoltativi, ultimi nella linea di taglio): Remotion o registrazione della scena.
 
 ### 3.6 Movimento
@@ -274,6 +283,22 @@ Generatore: `python3 docs/context/mockup/build_mockup.py <esempio.json> <cartell
 https://claude.ai/artifact/Gyw7o9ohcCW9M2ycZAg2RY
 Da notare: l'omino (livello three.js) non è nei render; i nomi delle fermate del backend arrivano in
 minuscolo e vengono messi in maiuscola iniziale dal frontend (regola di formattazione, non dato inventato).
+
+### 5.1 Mockup v3 (dopo la revisione dei cancelli 5 e 5b)
+Generatore: `python3 docs/context/mockup/build_mockup_v3.py docs/context/mockup/esempio5-registrato.json <cartella render>`
+(render da `render-gesso.html`). Stesso artifact: https://claude.ai/artifact/Gyw7o9ohcCW9M2ycZAg2RY
+Correzioni applicate: azioni nel primo schermo a 390 px (cartiglio prima del plastico); un solo
+`<ol>` semantico per la Linea a ogni larghezza (SVG decorativo); segnali sulla mappa con priorità e
+linee di richiamo; Partenza e Arrivo come pittogrammi (bersaglio, bandiera); valori del mockup
+portati nei token (design system 2.0.0); facilitatore = cerchio verde; alone sui segnali;
+pittogrammi ridisegnati (bordo alto, attraversamenti con e senza segnale sonoro, tram e autobus di
+lato, bastone) e provati a 64/44/32/24 px su bianco, cartone, filo e satellite; avviso senza barra
+laterale; capitoli come fermate di una linea invece della griglia 1-2-3-4; 6 esempi con il modo
+(mezzi o senza); cartiglio come tavola (legenda, nord, "Tavola 1 di 4", coordinate);
+plastico con percorso in diagonale e ostacolo in primo piano; "Accessibilità della fermata non
+disponibile" per i tram; breakpoint 768/1024.
+Limite noto: MapLibre non disegna ombre portate; luce radente e ombre lunghe arriveranno con il
+livello three.js della scena.
 
 ## Approvazioni
 | Data | Cosa | Esito |

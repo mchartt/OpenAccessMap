@@ -1,5 +1,5 @@
 {
-  "$description": "OpenAccessMap, sistema «Plastico» 1.0.0. Generato da frontend/src/styles/tokens.css (fonte unica) con ops/design_tokens_check.py --write-json. Riferimenti {livello.nome} = var(--nome). Valori clamp/calc/percentuali senza $type: sono valori CSS in $extensions.",
+  "$description": "OpenAccessMap, sistema «Plastico» 2.0.0. Generato da frontend/src/styles/tokens.css (fonte unica) con ops/design_tokens_check.py --write-json. Riferimenti {livello.nome} = var(--nome). Valori clamp/calc/percentuali senza $type: sono valori CSS in $extensions.",
   "primitive": {
     "oam-color-gesso": {
       "$value": "#F3F4F2",
@@ -368,22 +368,31 @@
     "color-stop-stroke": {
       "$value": "{primitive.oam-color-grafite}"
     },
-    "color-obstacle": {
-      "$value": "{primitive.oam-color-rosso-freno}"
-    },
-    "color-obstacle-shape": {
-      "$value": "{primitive.oam-color-grafite}"
-    },
-    "color-facilitator": {
-      "$value": "{primitive.oam-color-verde-varco}"
-    },
-    "color-service": {
-      "$value": "{primitive.oam-color-blu-sosta}"
-    },
-    "color-on-element": {
+    "sign-obstacle-fill": {
       "$value": "{primitive.oam-color-bianco}"
     },
-    "color-element-halo": {
+    "sign-obstacle-border": {
+      "$value": "{primitive.oam-color-rosso-freno}"
+    },
+    "sign-obstacle-pictogram": {
+      "$value": "{primitive.oam-color-grafite}"
+    },
+    "sign-facilitator": {
+      "$value": "{primitive.oam-color-verde-varco}"
+    },
+    "sign-service": {
+      "$value": "{primitive.oam-color-blu-sosta}"
+    },
+    "sign-pictogram": {
+      "$value": "{primitive.oam-color-bianco}"
+    },
+    "sign-halo": {
+      "$value": "{primitive.oam-color-bianco}"
+    },
+    "sign-terminal-fill": {
+      "$value": "{primitive.oam-color-grafite}"
+    },
+    "sign-terminal-pictogram": {
       "$value": "{primitive.oam-color-bianco}"
     },
     "color-line-badge": {
@@ -577,6 +586,29 @@
     "control-height": {
       "$value": "{primitive.oam-size-48}"
     },
+    "sign-size": {
+      "$value": "32px",
+      "$type": "dimension"
+    },
+    "sign-size-line": {
+      "$value": "{primitive.oam-size-44}"
+    },
+    "sign-target": {
+      "$value": "{primitive.oam-size-44}"
+    },
+    "sign-halo-width": {
+      "$value": "{primitive.oam-border-2}"
+    },
+    "sign-obstacle-border-width": {
+      "$value": "{primitive.oam-border-3}",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "sign-service-radius": {
+      "$value": "10.4167%",
+      "$extensions": {
+        "org.openaccessmap.css": "10.4167%"
+      }
+    },
     "motion-duration-state": {
       "$value": "{primitive.oam-duration-160}"
     },
@@ -744,62 +776,51 @@
     "route-line-stop-stroke-color": {
       "$value": "{semantic.color-stop-stroke}"
     },
-    "route-line-tick-size": {
+    "route-line-sign-size": {
+      "$value": "{semantic.sign-size-line}"
+    },
+    "vline-time-col": {
+      "$value": "4.25rem",
+      "$type": "dimension"
+    },
+    "vline-rail-col": {
+      "$value": "2.75rem",
+      "$type": "dimension"
+    },
+    "vline-stop-size": {
+      "$value": "22px",
+      "$type": "dimension"
+    },
+    "vline-stop-stroke": {
+      "$value": "{semantic.border-width-emphasis}"
+    },
+    "vline-terminal-size": {
+      "$value": "{semantic.sign-size}"
+    },
+    "badge-height": {
       "$value": "28px",
-      "$type": "dimension",
-      "$description": "[derivato] non presente in docs/design.md"
+      "$type": "dimension"
     },
-    "route-line-tick-target": {
-      "$value": "{semantic.target-min}"
-    },
-    "route-line-badge-bg": {
+    "badge-bg": {
       "$value": "{semantic.color-line-badge}"
     },
-    "route-line-badge-text": {
+    "badge-text": {
       "$value": "{semantic.color-on-line-badge}"
     },
-    "route-line-badge-radius": {
+    "badge-radius": {
       "$value": "{semantic.radius-control}"
     },
-    "marker-size": {
-      "$value": "28px",
-      "$type": "dimension",
-      "$description": "[derivato] non presente in docs/design.md"
+    "cover-title-size": {
+      "$value": "clamp(1.9rem, 2.7vw, 2.7rem)",
+      "$extensions": {
+        "org.openaccessmap.css": "clamp(1.9rem, 2.7vw, 2.7rem)"
+      }
     },
-    "marker-target": {
-      "$value": "{semantic.target-min}"
-    },
-    "marker-halo-width": {
-      "$value": "{semantic.border-width-control}",
-      "$description": "[derivato] non presente in docs/design.md"
-    },
-    "marker-ring-width": {
-      "$value": "{semantic.focus-ring-width}",
-      "$description": "[derivato] non presente in docs/design.md"
-    },
-    "marker-halo": {
-      "$value": "{semantic.color-element-halo}"
-    },
-    "marker-pictogram": {
-      "$value": "{semantic.color-on-element}"
-    },
-    "marker-obstacle-shape": {
-      "$value": "{semantic.color-obstacle-shape}"
-    },
-    "marker-obstacle-ring": {
-      "$value": "{semantic.color-obstacle}"
-    },
-    "marker-facilitator": {
-      "$value": "{semantic.color-facilitator}"
-    },
-    "marker-service": {
-      "$value": "{semantic.color-service}"
-    },
-    "marker-endpoint-bg": {
-      "$value": "{semantic.color-action}"
-    },
-    "marker-endpoint-text": {
-      "$value": "{semantic.color-on-action}"
+    "title-block-width": {
+      "$value": "min(32rem, 42%)",
+      "$extensions": {
+        "org.openaccessmap.css": "min(32rem, 42%)"
+      }
     },
     "map-radius": {
       "$value": "{semantic.radius-map}"

@@ -21,10 +21,10 @@
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
 
 ## Fase corrente
-Fase 5: direzione Plastico, token e base scritti, mockup di copertina e risultato pubblicati; `architetto-design-system` completa DESIGN.md, design-tokens.json e schede dei componenti (ripreso dopo il limite di utilizzo).
+Fase 5: design system 2.0.0 allineato ai segnali (0 errori), pittogrammi v2, mockup v3 pubblicato; correzioni della revisione dei cancelli 5/5b applicate. In attesa dell'approvazione della persona.
 
 ## Prossima azione
-Al termine dell'agente: critica `critico-design` di sistema e mockup (cancelli 5 e 5b), correzioni, approvazione della persona del mockup (https://claude.ai/artifact/Gyw7o9ohcCW9M2ycZAg2RY).
+Approvazione del mockup v3 (https://claude.ai/artifact/Gyw7o9ohcCW9M2ycZAg2RY) e conferma: cartiglio con un esempio datato in copertina (ux §5 contro design §1.5). Poi chiusura fase 5 e fase 6 (asset: logo definitivo, favicon, immagini statiche della scena).
 
 ## Domande aperte
 - Il redesign deve sostituire l'interfaccia servita da Flask o affiancarla? (fase 4)
@@ -43,6 +43,7 @@ Al termine dell'agente: critica `critico-design` di sistema e mockup (cancelli 5
 Speso finora: 0 €. Servizi usati: OpenRouteService (piano gratuito, chiave della persona).
 
 ## Registro sessioni
+- 2026-11-30: fase 5: Plastico scelto; design system 1.0 → 2.0 (segnali da cartello); critica dei cancelli 5/5b (5 con correzioni, 5b non passava) e correzioni applicate; pittogrammi v2; mockup v1 → v3 su dati reali.
 - 2026-11-30: fase 5 aperta: concept Plastico, Segnaletica, Ora blu; critica indipendente; Plastico rivisto (Linea del percorso, marcatori, Atkinson Hyperlegible, 3D in MapLibre).
 - 2026-11-30: fase 4 chiusa: ADR 001-006 (Astro accettato), revisione revisore-ingegneria applicata, contratto statico esteso a testi dei flash e punti `maps.Map`.
 - 2026-11-30: fase 4: bug del backend sullo stato delle stazioni verificato e documentato; spike: RecordingMap, vista originale eseguita dal ponte, MapLibre 3D con edifici reali di Milano.

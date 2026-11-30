@@ -12,8 +12,9 @@ comandi a pulsanti (zoom; in 3D ruota, inclina, «Torna alla vista iniziale») �
 («© OpenStreetMap contributors», ed Esri con il satellite) · legenda testuale.
 
 Stile «gesso»: fondo Base, edifici Cartone, strade Bianche con bordo Cartone. Filo Filo con bordo
-Grafite 2 px per lato (4 px a piedi, 10 px in mezzo). Marcatori da ElementMarker; partenza e arrivo
-con lettera.
+Grafite 2 px per lato (4 px a piedi, 10 px in mezzo). Segnali da ElementMarker (32 px, alone Bianco, priorità
+ostacoli > facilitatori > servizi in sovrapposizione); Partenza e Arrivo cerchio Grafite con
+bersaglio e bandiera, mai coperti.
 
 ## Props
 | Nome | Tipo | Predefinito |
@@ -56,7 +57,7 @@ Su fondo satellite il bordo Grafite del filo può avere poco contrasto su zone s
 dei marcatori resta; per il filo vedi punto aperto in DESIGN.md (verifica con foto reali in costruzione).
 
 ## Token
-`--map-*`, `--marker-*`, `--motion-duration-map`, `--z-map-controls`.
+`--map-*`, `--sign-*`, `--motion-duration-map`, `--z-map-controls`.
 
 ## Esempio
 ```tsx

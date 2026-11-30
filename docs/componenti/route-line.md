@@ -7,19 +7,30 @@ per mostrare dislivelli o quote (il backend non le fornisce).
 ## Anatomia
 1. **Tratto a piedi / in carrozzina**: nucleo Filo 6 px, bordo Grafite 2 px per lato.
 2. **Tratto in mezzo**: nucleo Filo 16 px, bordo Grafite 2 px per lato, **badge della linea**
-   (fondo Grafite, testo Bianco, raggio 4 px, es. «M1», «Tram 9»). Mai il colore di linea.
+   (fondo Grafite, testo Bianco, raggio 4 px, altezza 28 px `--badge-height`, es. «M1», «Tram 9»).
+   Mai il colore di linea.
 3. **Fermate**: cerchio Bianco raggio 9 px con contorno Grafite 4 px dove si sale e si scende.
-4. **Partenza e arrivo**: marcatore Grafite con lettera «P» / «A».
-5. **Tacche**: ElementMarker (triangolo, cerchio, quadrato) sopra il tratto, alla distanza in metri
-   dalla partenza (proiezione degli elementi del ponte sulla polilinea), forma visibile 28 px,
-   bersaglio 44 px.
+4. **Partenza e arrivo**: cerchio Grafite con pittogramma Bianco, **bersaglio** per Partenza e **bandiera** per Arrivo; mai le lettere «P» / «A» («P» = parcheggio).
+5. **Tacche**: segnali ElementMarker (ostacolo = triangolo Bianco con bordo Rosso freno; facilitatore
+   = cerchio Verde varco; servizio = quadrato Blu sosta; tutti con alone Bianco 2 px) sopra il tratto,
+   alla distanza in metri dalla partenza (proiezione degli elementi del ponte sulla polilinea),
+   **44 px visibili** nella Linea orizzontale (`--route-line-sign-size` = `--sign-size-line`).
 6. **Etichette** sotto la linea: orari (cifre tabulari) alle fermate, durata dei tratti.
-**Nessun dislivello**: la linea è sempre orizzontale; nessuna quota in centimetri.
+**Nessun dislivello**: la linea è dritta (orizzontale o verticale); nessuna quota in centimetri.
 
 Lunghezza dei tratti proporzionale ai minuti; [derivato] un tratto non scende sotto 44 px di lunghezza perché
-la sua tacca resti selezionabile. Su telefono (una colonna) la linea scorre in orizzontale dentro
-il proprio contenitore senza far scorrere la pagina (oppure si dispone in verticale: decisione di
-costruzione, stesso contratto).
+la sua tacca resti selezionabile. Da 768 px in su la Linea è orizzontale; sotto 768 px è
+verticale (sezione seguente). Stesso elenco, stesso contratto.
+
+## Linea verticale stile metro
+Su telefono (sotto 768 px) e nella colonna delle tappe la stessa Linea si dispone **in verticale**,
+come uno schema della metro. Tre colonne: orari (`--vline-time-col`, 4,25 rem, cifre tabulari,
+allineati a destra) · binario (`--vline-rail-col`, 2,75 rem: filo sottile o spesso con bordo
+Grafite, fermate cerchio Bianco 22 px con contorno Grafite 4 px `--vline-stop-size`,
+`--vline-stop-stroke`; Partenza e Arrivo cerchio Grafite 32 px con pittogramma
+`--vline-terminal-size`) · testo (badge, nome della fermata, segnali 32 px con etichetta).
+**Un solo `<ol>` semantico a ogni larghezza** (correzione 2 della revisione): orizzontale e
+verticale sono due disposizioni CSS dello stesso elenco, mai un SVG visibile più un elenco nascosto.
 
 ## Props
 | Nome | Tipo | Predefinito |
@@ -51,14 +62,14 @@ capitolo con `progress`). Stesso contratto: con movimento ridotto `progress` è 
 È un **elenco ordinato `<ol>`** con nome («Linea del percorso, da … a …» [testo nuovo]). Ogni tratto, fermata
 e tacca è un `<li>` con un pulsante: Tab passa fra i pulsanti in ordine di viaggio; Invio o Spazio
 apre la scheda. Nome di ogni voce come frase: «Ostacolo: bordo marciapiede, a 320 m dalla
-partenza, nel tratto a piedi 1». Il disegno SVG è `aria-hidden`; tutto il contenuto è nel testo
+partenza, nel tratto a piedi 1». Le sole parti grafiche (filo, cerchi) sono `aria-hidden`; tutto il contenuto è nel testo
 delle voci.
 
 ## Contenuti
 Badge ≤ 8 caratteri; nomi delle fermate abbreviati sotto la linea, completi nel nome accessibile.
 
 ## Token
-`--route-line-*`, `--marker-*`.
+`--route-line-*`, `--vline-*`, `--badge-*`, `--sign-*`.
 
 ## Punto aperto
 Più tacche nello stesso tratto possono cadere a meno di 44 px l'una dall'altra (scala in minuti).

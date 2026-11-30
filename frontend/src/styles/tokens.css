@@ -1,12 +1,13 @@
 /*
- * OpenAccessMap: design tokens, versione 1.0.0
+ * OpenAccessMap: design tokens, versione 2.0.0
  * Direzione artistica: «Plastico» (docs/design.md §1.1, §1.5, §3). Documentazione: DESIGN.md.
  * Dati equivalenti: docs/design-tokens.json (formato W3C Design Tokens).
  *
  * Tre livelli:
  *   1. Primitivi   --oam-*        valori grezzi. Li usano SOLO i token semantici.
  *   2. Semantici   --color-*, --font-*, --space-*, --radius-*, --motion-*, ...   ruolo d'uso.
- *   3. Componente  --button-*, --field-*, --route-line-*, --marker-*, --map-*    scelte di un componente.
+ *   3. Componente  --button-*, --field-*, --route-line-*, --vline-*, --badge-*, --map-*, --cover-*    scelte di un componente.
+ *   I segnali degli elementi (--sign-*) sono semantici: colori nel blocco del tema, misure nel blocco forma.
  * Regola: componenti e pagine usano solo semantici o di componente, mai primitivi né valori a mano.
  * I token di componente puntano solo a semantici: un tema scuro futuro (Could C1) ridefinisce
  * soltanto il blocco dei semantici dentro [data-theme="dark"], senza toccare i componenti.
@@ -140,12 +141,17 @@
   --color-route-casing: var(--oam-color-grafite);       /* bordo obbligatorio del filo */
   --color-stop-fill: var(--oam-color-bianco);
   --color-stop-stroke: var(--oam-color-grafite);
-  --color-obstacle: var(--oam-color-rosso-freno);       /* anello */
-  --color-obstacle-shape: var(--oam-color-grafite);     /* triangolo interno */
-  --color-facilitator: var(--oam-color-verde-varco);    /* cerchio */
-  --color-service: var(--oam-color-blu-sosta);          /* quadrato */
-  --color-on-element: var(--oam-color-bianco);          /* pittogramma dentro la forma */
-  --color-element-halo: var(--oam-color-bianco);        /* alone che separa la forma dal fondo mappa */
+  /* Segnali degli elementi (decisione 2026-11-30, docs/decisioni.md): grammatica dei segnali pubblici,
+     nessun cartello ufficiale copiato. Sempre con etichetta in testo. */
+  --sign-obstacle-fill: var(--oam-color-bianco);        /* ostacolo: triangolo Bianco (segnale di pericolo) */
+  --sign-obstacle-border: var(--oam-color-rosso-freno); /* ostacolo: bordo Rosso freno */
+  --sign-obstacle-pictogram: var(--oam-color-grafite);  /* ostacolo: pittogramma Grafite */
+  --sign-facilitator: var(--oam-color-verde-varco);     /* facilitatore: CERCHIO Verde varco (ISO 7010) */
+  --sign-service: var(--oam-color-blu-sosta);           /* servizio: QUADRATO Blu sosta */
+  --sign-pictogram: var(--oam-color-bianco);            /* pittogramma Bianco su cerchio e quadrato */
+  --sign-halo: var(--oam-color-bianco);                 /* alone esterno di tutti i segnali */
+  --sign-terminal-fill: var(--oam-color-grafite);       /* Partenza (bersaglio) e Arrivo (bandiera): cerchio Grafite */
+  --sign-terminal-pictogram: var(--oam-color-bianco);
   --color-line-badge: var(--oam-color-grafite);         /* badge della linea dei mezzi: mai il colore di linea */
   --color-on-line-badge: var(--oam-color-bianco);
 
@@ -221,6 +227,14 @@
   --focus-ring-gap: var(--oam-border-2);
   --target-min: var(--oam-size-44);
   --control-height: var(--oam-size-48);
+
+  /* --- Segnali: misure (decisione 2026-11-30) --- */
+  --sign-size: 32px;                          /* minimo visibile su mappa ed elenchi */
+  --sign-size-line: var(--oam-size-44);       /* nella Linea del percorso orizzontale */
+  --sign-target: var(--oam-size-44);          /* bersaglio minimo */
+  --sign-halo-width: var(--oam-border-2);     /* alone Bianco esterno */
+  --sign-obstacle-border-width: var(--oam-border-3);  /* [derivato] bordo Rosso freno del triangolo a 32 px */
+  --sign-service-radius: 10.4167%;            /* angoli del quadrato = 5/48 del lato */
   /* Nessuna ombra d'interfaccia: non esiste una scala di elevazione (design.md §3.4). */
 
   /* --- Movimento --- */
@@ -290,25 +304,24 @@
   --route-line-stop-stroke: var(--border-width-emphasis);
   --route-line-stop-fill: var(--color-stop-fill);
   --route-line-stop-stroke-color: var(--color-stop-stroke);
-  --route-line-tick-size: 28px;       /* [derivato] forma visibile della tacca */
-  --route-line-tick-target: var(--target-min);
-  --route-line-badge-bg: var(--color-line-badge);
-  --route-line-badge-text: var(--color-on-line-badge);
-  --route-line-badge-radius: var(--radius-control);
+  --route-line-sign-size: var(--sign-size-line);   /* segnali in linea: 44 px visibili */
 
-  /* --- Marker (forme semantiche sulla mappa e nella Linea del percorso) --- */
-  --marker-size: 28px;                /* [derivato] */
-  --marker-target: var(--target-min);
-  --marker-halo-width: var(--border-width-control);   /* [derivato] alone Bianco */
-  --marker-ring-width: var(--focus-ring-width);       /* [derivato] anello Rosso freno dell'ostacolo */
-  --marker-halo: var(--color-element-halo);
-  --marker-pictogram: var(--color-on-element);
-  --marker-obstacle-shape: var(--color-obstacle-shape);
-  --marker-obstacle-ring: var(--color-obstacle);
-  --marker-facilitator: var(--color-facilitator);
-  --marker-service: var(--color-service);
-  --marker-endpoint-bg: var(--color-action);          /* P = Partenza, A = Arrivo, con lettera */
-  --marker-endpoint-text: var(--color-on-action);
+  /* --- Linea verticale stile metro (telefono e colonna tappe) --- */
+  --vline-time-col: 4.25rem;          /* [derivato dal mockup v2] colonna orari */
+  --vline-rail-col: 2.75rem;          /* [derivato dal mockup v2] colonna del binario */
+  --vline-stop-size: 22px;            /* [derivato dal mockup v2] cerchio di fermata */
+  --vline-stop-stroke: var(--border-width-emphasis);
+  --vline-terminal-size: var(--sign-size);  /* Partenza/Arrivo: cerchio Grafite con pittogramma */
+
+  /* --- Badge della linea dei mezzi --- */
+  --badge-height: 28px;               /* [derivato dal mockup v2] */
+  --badge-bg: var(--color-line-badge);
+  --badge-text: var(--color-on-line-badge);
+  --badge-radius: var(--radius-control);
+
+  /* --- Copertina: cartiglio («title block») sul plastico --- */
+  --cover-title-size: clamp(1.9rem, 2.7vw, 2.7rem);  /* [derivato dal mockup v2] titolo nel cartiglio */
+  --title-block-width: min(32rem, 42%);              /* [derivato dal mockup v2] */
 
   /* --- Map --- */
   --map-radius: var(--radius-map);

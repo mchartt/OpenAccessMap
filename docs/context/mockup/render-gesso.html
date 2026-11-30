@@ -16,7 +16,7 @@ map.on('load',()=>{
     else if(l.type==='line'){ if(/water|river|waterway/.test(id)) map.setPaintProperty(id,'line-color','#D3D9D8'); else if(/rail|transit/.test(id)) map.setLayoutProperty(id,'visibility','none'); else if(/casing|outline/.test(id)) map.setPaintProperty(id,'line-color','#DCE0DE'); else if(/boundary|admin/.test(id)) map.setLayoutProperty(id,'visibility','none'); else map.setPaintProperty(id,'line-color','#FFFFFF'); }
     else if(l.type==='fill-extrusion'){ map.setPaintProperty(id,'fill-extrusion-color','#FFFFFF'); map.setPaintProperty(id,'fill-extrusion-vertical-gradient',true); map.setPaintProperty(id,'fill-extrusion-opacity',1); if(mode==='result') map.setLayoutProperty(id,'visibility','none'); }
   }
-  map.setLight({anchor:'map',position:[1.5,200,40],color:'#ffffff',intensity:0.22});
+  map.setLight({anchor:'map',position:[1.3,150,28],color:'#ffffff',intensity:0.34});
   const fc=(arr)=>({type:'FeatureCollection',features:arr});
   map.addSource('walk',{type:'geojson',data:fc(ex.rec.walk.map(c=>({type:'Feature',geometry:{type:'LineString',coordinates:c}})))});
   map.addSource('tr',{type:'geojson',data:fc(ex.rec.transit.map(t=>({type:'Feature',geometry:{type:'LineString',coordinates:t.coords}})))});
@@ -25,16 +25,24 @@ map.on('load',()=>{
   map.addLayer({id:'tr',type:'line',source:'tr',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#E2531B','line-width':10*k}});
   map.addLayer({id:'wk-c',type:'line',source:'walk',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#1C2125','line-width':8*k}});
   map.addLayer({id:'wk',type:'line',source:'walk',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#E2531B','line-width':4*k}});
-  const mk=(html,lnglat)=>{const d=document.createElement('div');d.innerHTML=html;new maplibregl.Marker({element:d}).setLngLat(lnglat).addTo(map);};
-  const stop='<svg width="24" height="24"><circle cx="12" cy="12" r="8" fill="#fff" stroke="#1C2125" stroke-width="4"/></svg>';
-  ex.rec.transit.forEach(t=>{mk(stop,t.coords[0]);mk(stop,t.coords[t.coords.length-1]);});
-  const end=(l)=>`<svg width="34" height="34"><circle cx="17" cy="17" r="15" fill="#1C2125" stroke="#fff" stroke-width="3"/><text x="17" y="23" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="16" fill="#fff">${l}</text></svg>`;
-  mk(end('P'),ex.rec.walk[0][0]); const lw=ex.rec.walk[ex.rec.walk.length-1]; mk(end('A'),lw[lw.length-1]);
-  const obs='<svg width="46" height="46" viewBox="0 0 48 48"><path d="M24 2.5 46.5 44H1.5Z" fill="#fff" stroke="#B8312F" stroke-width="4" stroke-linejoin="round"/><svg x="11" y="17" width="26" height="26" viewBox="0 0 24 24"><path d="M13 11h10v11H13Z" fill="#1C2125"/><path d="M1 22h12" stroke="#1C2125" stroke-width="2" stroke-linecap="round"/><circle cx="7" cy="16.5" r="4.3" fill="none" stroke="#1C2125" stroke-width="2.2"/><circle cx="7" cy="16.5" r="1.2" fill="#1C2125"/></svg></svg>';
-  const pict={Fontana:'<path d="M2 5h10a5 5 0 0 1 5 5v1h-4v-1a1 1 0 0 0-1-1H2Z" fill="#fff"/><path d="M15 13.5c2 2.8 3.4 4.6 3.4 6.3a3.4 3.4 0 0 1-6.8 0c0-1.7 1.4-3.5 3.4-6.3Z" fill="#fff"/>',Bar:'<g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M16 11.5h1.5a2.5 2.5 0 0 1 0 5H15.5"/><path d="M8 3.5c-1 1.2 1 2 0 3.2M12 3.5c-1 1.2 1 2 0 3.2"/></g>'};
-  const svcFor=(n)=>`<svg width="38" height="38" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="5" fill="#2D5BA8" stroke="#fff" stroke-width="3"/><svg x="8" y="8" width="32" height="32" viewBox="0 0 24 24">${pict[n]||''}</svg></svg>`;
-  ex.rec.elements.forEach(e=>mk(e.kind==='obstacle'?obs:svcFor(e.name),[e.lon,e.lat]));
-  if(mode==='cover'){ const w=ex.rec.walk[0]; const c=w[Math.floor(w.length*0.55)]; map.jumpTo({center:[c[0]+0.002,c[1]-0.0012],zoom:16.2,pitch:64,bearing:-62}); }
+  const big = mode==='cover' ? 64 : 40;
+  const OBS='<path d="M24 3.5 45.5 43H2.5Z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><path d="M24 3.5 45.5 43H2.5Z" fill="#fff" stroke="#B8312F" stroke-width="4" stroke-linejoin="round"/><svg x="11" y="17" width="26" height="26" viewBox="0 0 24 24"><path d="M1 19.5h12.2V11.5H23V23H1Z" fill="#1C2125"/><circle cx="7.4" cy="14.6" r="4.3" fill="none" stroke="#1C2125" stroke-width="2.2"/><circle cx="7.4" cy="14.6" r="1.2" fill="#1C2125"/></svg>';
+  const SQ=(inner)=>`<rect x="2.5" y="2.5" width="43" height="43" rx="5" fill="#2D5BA8" stroke="#fff" stroke-width="3"/><svg x="8" y="8" width="32" height="32" viewBox="0 0 24 24">${inner}</svg>`;
+  const PICT={Fontana:'<path d="M2 5h10a5 5 0 0 1 5 5v1h-4v-1a1 1 0 0 0-1-1H2Z" fill="#fff"/><path d="M15 13.5c2 2.8 3.4 4.6 3.4 6.3a3.4 3.4 0 0 1-6.8 0c0-1.7 1.4-3.5 3.4-6.3Z" fill="#fff"/>',Bar:'<g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M16 11.5h1.5a2.5 2.5 0 0 1 0 5H15.5"/><path d="M8 3.5c-1 1.2 1 2 0 3.2M12 3.5c-1 1.2 1 2 0 3.2"/></g>'};
+  const TERM=(inner)=>`<circle cx="24" cy="24" r="22" fill="#1C2125" stroke="#fff" stroke-width="3"/><svg x="10" y="10" width="28" height="28" viewBox="0 0 24 24">${inner}</svg>`;
+  const START='<circle cx="12" cy="12" r="7" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="12" cy="12" r="2.8" fill="#fff"/>';
+  const FLAG='<path d="M6.5 21.5V3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M7.5 3.5h11l-2.5 3.5 2.5 3.5h-11Z" fill="#fff"/>';
+  const items=[];
+  const add=(inner,lnglat,prio,size)=>{const d=document.createElement('div');d.style.zIndex=String(prio);d.innerHTML=`<svg width="${size}" height="${size}" viewBox="0 0 48 48">${inner}</svg>`;const m=new maplibregl.Marker({element:d}).setLngLat(lnglat).addTo(map);items.push({m,lnglat,prio,size,el:d});};
+  const stop='<circle cx="24" cy="24" r="14" fill="#fff" stroke="#1C2125" stroke-width="7"/>';
+  ex.rec.transit.forEach(t=>{add(stop,t.coords[0],1,mode==='cover'?30:22);add(stop,t.coords[t.coords.length-1],1,mode==='cover'?30:22);});
+  ex.rec.elements.forEach(e=>add(e.kind==='obstacle'?OBS:SQ(PICT[e.name]||''),[e.lon,e.lat],e.kind==='obstacle'?4:2,big));
+  add(TERM(START),ex.rec.walk[0][0],5,big*0.8); const lw=ex.rec.walk[ex.rec.walk.length-1]; add(TERM(FLAG),lw[lw.length-1],5,big*0.8);
+  // evita sovrapposizioni: i segnali di priorità minore si spostano con una linea di richiamo
+  const ov=document.createElementNS('http://www.w3.org/2000/svg','svg');ov.setAttribute('style','position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0');map.getContainer().appendChild(ov);
+  window.declutter=()=>{ov.innerHTML='';const placed=[];items.slice().sort((a,b)=>b.prio-a.prio).forEach(it=>{const p=map.project(it.lnglat);let dy=0;for(let tries=0;tries<4;tries++){const hit=placed.some(q=>Math.abs(q.x-p.x)<(q.s+it.size)/2+4&&Math.abs(q.y-(p.y+dy))<(q.s+it.size)/2+4);if(!hit)break;dy-=it.size+10;}
+    it.m.setOffset([0,dy]);placed.push({x:p.x,y:p.y+dy,s:it.size});if(dy){ov.innerHTML+=`<line x1="${p.x}" y1="${p.y}" x2="${p.x}" y2="${p.y+dy+it.size/2}" stroke="#1C2125" stroke-width="2"/><circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#1C2125"/>`;}});};
+  if(mode==='cover'){ const o=ex.rec.elements.find(e=>e.kind==='obstacle'); map.jumpTo({center:[o.lon+0.0016,o.lat+0.0004],zoom:16.9,pitch:68,bearing:58}); }
 });
-map.on('idle',()=>{window.idle=true});
+map.on('idle',()=>{ if(window.declutter) window.declutter(); window.idle=true});
 </script></body></html>

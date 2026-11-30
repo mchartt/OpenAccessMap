@@ -32,7 +32,7 @@ for sel, body in top_blocks(clean):
         tokens[name] = ' '.join(val.split()); order.append(name)
 def tier(n):
     if n.startswith('--oam-'): return 'primitive'
-    if re.match(r'--(button|field|route-line|marker|map|notice|switch|panel)-', n): return 'component'
+    if re.match(r'--(button|field|route-line|vline|badge|cover|title-block|map|notice|switch|panel)-', n): return 'component'
     return 'semantic'
 
 # ---------- colore ----------
@@ -81,9 +81,7 @@ pairs = [
  ('--color-success','--color-surface',T,'Conferma su pannello'),
  ('--color-disabled-text','--color-disabled-surface',T,'Testo disabilitato (esente, comunque leggibile)'),
  ('--color-selection-text','--color-selection-bg',T,'Selezione del testo'),
- ('--color-on-line-badge','--color-line-badge',T,'Badge della linea dei mezzi'),
  ('--map-attribution-text','--map-attribution-bg',T,'Attribuzione OSM/Esri'),
- ('--marker-endpoint-text','--marker-endpoint-bg',T,'Lettera P/A su marcatore'),
  ('--color-border-control','--color-bg',G,'Bordo campo/interruttore su pagina'),
  ('--color-border-control','--color-surface',G,'Bordo campo su pannello'),
  ('--color-border-control-hover','--color-surface',G,'Bordo campo, passaggio'),
@@ -99,19 +97,20 @@ pairs = [
  ('--color-route-casing','--color-bg',G,'Linea del percorso su pagina'),
  ('--color-route-casing','--color-surface',G,'Linea del percorso su pannello'),
  ('--color-stop-stroke','--color-stop-fill',G,'Cerchio di fermata'),
- ('--color-obstacle','--color-element-halo',G,'Anello ostacolo contro alone'),
- ('--color-obstacle','--color-surface',G,'Anello ostacolo su pannello'),
- ('--color-obstacle','--color-bg',G,'Anello ostacolo su pagina'),
- ('--color-obstacle-shape','--color-element-halo',G,'Triangolo Grafite contro alone'),
- ('--color-facilitator','--color-element-halo',G,'Cerchio facilitatore contro alone'),
- ('--color-facilitator','--color-bg',G,'Cerchio facilitatore su pagina'),
- ('--color-service','--color-element-halo',G,'Quadrato servizio contro alone'),
- ('--color-service','--color-bg',G,'Quadrato servizio su pagina'),
- ('--color-on-element','--color-obstacle-shape',G,'Pittogramma nel triangolo'),
- ('--color-on-element','--color-facilitator',G,'Pittogramma nel cerchio'),
- ('--color-on-element','--color-service',G,'Pittogramma nel quadrato'),
- ('--marker-endpoint-bg','--color-map-land',G,'Marcatore P/A su fondo città'),
- ('--marker-endpoint-bg','--color-map-building',G,'Marcatore P/A su edifici'),
+ ('--sign-obstacle-border','--sign-halo',G,'Ostacolo: bordo Rosso freno contro alone Bianco'),
+ ('--sign-obstacle-border','--sign-obstacle-fill',G,'Ostacolo: bordo Rosso freno contro fondo Bianco'),
+ ('--sign-obstacle-pictogram','--sign-obstacle-fill',G,'Ostacolo: pittogramma Grafite su fondo Bianco'),
+ ('--sign-facilitator','--sign-halo',G,'Facilitatore: cerchio Verde varco contro alone'),
+ ('--sign-service','--sign-halo',G,'Servizio: quadrato Blu sosta contro alone'),
+ ('--sign-pictogram','--sign-facilitator',G,'Pittogramma Bianco nel cerchio'),
+ ('--sign-pictogram','--sign-service',G,'Pittogramma Bianco nel quadrato'),
+ ('--sign-halo','--color-route',G,'Alone Bianco sul Filo (segnale nella Linea e sulla mappa)'),
+ ('--sign-halo','--color-route-casing',G,'Alone Bianco sul bordo Grafite del filo'),
+ ('--sign-terminal-pictogram','--sign-terminal-fill',G,'Partenza/Arrivo: pittogramma Bianco nel cerchio Grafite'),
+ ('--sign-terminal-fill','--color-map-land',G,'Partenza/Arrivo su fondo città'),
+ ('--sign-terminal-fill','--color-map-building',G,'Partenza/Arrivo su edifici Cartone'),
+ ('--sign-terminal-fill','--color-route',G,'Partenza/Arrivo sul Filo'),
+ ('--badge-text','--badge-bg',T,'Badge della linea dei mezzi (testo)'),
  ('--color-danger','--color-danger-surface',G,'Bordo sinistro avviso di errore'),
  ('--color-success','--color-surface',G,'Bordo sinistro conferma'),
  ('--switch-thumb-off','--switch-track-off',G,'Interruttore spento'),
@@ -121,12 +120,14 @@ pairs = [
 ]
 # coppie informative: mostrano perché servono alone e bordo (non regole d'uso ammesse)
 info = [
+ ('--sign-halo','--color-map-building',"Alone Bianco su edifici Cartone: il contorno esterno non porta contrasto; lo portano bordo rosso, cerchio e quadrato contro l'alone"),
+ ('--sign-halo','--color-map-land',"Alone Bianco su fondo città (come sopra)"),
  ('--color-route','--color-map-building','Filo senza bordo su Cartone: vietato, da qui il bordo obbligatorio'),
  ('--color-route','--color-map-land','Filo senza bordo su fondo città'),
- ('--color-facilitator','--color-map-building','Cerchio senza alone su Cartone: vietato, da qui l\'alone'),
- ('--color-obstacle','--color-map-building','Anello senza alone su Cartone'),
- ('--color-element-halo','--color-map-building','Alone su Cartone (decorativo: il contrasto lo porta la forma contro l\'alone)'),
- ('--color-obstacle','--color-obstacle-shape','Anello contro triangolo: il confine non porta contrasto'),
+ ('--sign-facilitator','--color-map-building',"Cerchio senza alone su Cartone: vietato, da qui l'alone"),
+ ('--sign-obstacle-border','--color-map-building','Bordo rosso senza alone su Cartone'),
+ ('--sign-facilitator','--sign-service','Verde contro Blu: per questo forme diverse (cerchio e quadrato)'),
+ ('--sign-service','--color-route-casing','Blu sosta contro Grafite: per questo il contorno di selezione sta fuori dall\'alone'),
  ('--color-success','--color-surface-muted','Verde varco su fondo città: testo vietato'),
  ('--color-text-muted','--color-surface-pressed','Testo secondario su Cartone: vietato'),
  ('--color-disabled-border','--color-surface','Bordo disabilitato (esente, 1.4.11)'),
@@ -167,7 +168,7 @@ def w3c(n):
     else: tok['$value']=v; tok['$extensions']={'org.openaccessmap.css':v}  # clamp/calc/percentuali: valore CSS
     if n in derived: tok['$description']='[derivato] non presente in docs/design.md'
     return tok
-doc = {'$description':'OpenAccessMap, sistema «Plastico» 1.0.0. Generato da frontend/src/styles/tokens.css (fonte unica) con ops/design_tokens_check.py --write-json. Riferimenti {livello.nome} = var(--nome). Valori clamp/calc/percentuali senza $type: sono valori CSS in $extensions.',
+doc = {'$description':'OpenAccessMap, sistema «Plastico» 2.0.0. Generato da frontend/src/styles/tokens.css (fonte unica) con ops/design_tokens_check.py --write-json. Riferimenti {livello.nome} = var(--nome). Valori clamp/calc/percentuali senza $type: sono valori CSS in $extensions.',
        'primitive':{}, 'semantic':{}, 'component':{},
        '$extensions':{'org.openaccessmap.reducedMotion':{'semantic.motion-duration-panel':'0ms','semantic.motion-duration-map':'0ms','attivazione':'prefers-reduced-motion: reduce oppure [data-motion="reduce"]; [data-motion="full"] ripristina'}}}
 for n in order: doc[tier(n)][n[2:]] = w3c(n)

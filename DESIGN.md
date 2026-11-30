@@ -1,6 +1,6 @@
 # DESIGN.md: OpenAccessMap, sistema «Plastico»
 
-Versione **1.0.0** (prima emissione, 2026-11-30). Direzione artistica approvata: `docs/design.md`
+Versione **2.0.0** (2026-11-30). 1.0.0: prima emissione. 2.0.0: segnali degli elementi secondo la decisione aggiornata (token `--marker-*` e `--color-obstacle*` sostituiti da `--sign-*`; Partenza/Arrivo senza lettere), token della Linea verticale e del cartiglio, breakpoint unici. Rinominare token rompe il contratto, quindi versione maggiore. Direzione artistica approvata: `docs/design.md`
 §1.1, §1.5 (correzioni della critica, vincolanti) e §3. Questo file descrive il sistema per
 persone e agenti (struttura compatibile con Impeccable e Google Stitch).
 
@@ -26,7 +26,7 @@ freddo da gesso, volumi in cartone, scritte larghe da tavola, un solo colore for
 
 Principi:
 1. **Un solo colore forte, e solo per il percorso** (Filo, arancio segnale). Mai per testo, pulsanti o decorazioni.
-2. **Un ruolo, una forma, un'etichetta.** Ostacolo = triangolo, facilitatore = cerchio, servizio = quadrato; il colore non è mai l'unico portatore di informazione.
+2. **Un ruolo, un segnale, un'etichetta.** Ostacolo = triangolo Bianco con bordo Rosso freno, facilitatore = cerchio Verde varco, servizio = quadrato Blu sosta (grammatica dei segnali pubblici, decisione del 2026-11-30); il colore non è mai l'unico portatore di informazione.
 3. **La profondità viene dalla luce sul plastico e dai bordi**, non da ombre d'interfaccia.
 4. **Nessuna informazione esiste solo nella mappa o solo nel 3D**: tutto è anche in testo e in elenchi.
 5. **Si mostra solo ciò che i dati sostengono**: posizione e tipo degli elementi, mai quote o percentuali inventate.
@@ -83,12 +83,14 @@ esadecimale (verificato dallo script).
 | Bordo decorativo | `--color-border-decor` | Cartone | separa pannelli; mai unico portatore di informazione | esente |
 | Percorso | `--color-route` | Filo | **solo** linee e icone del percorso, mai testo | 4,24 contro il suo bordo Grafite |
 | Bordo del percorso | `--color-route-casing` | Grafite | **obbligatorio**, 2 px per lato | 7,70 su Cartone, 13,18 su Base |
-| Ostacolo (anello) | `--color-obstacle` | Rosso freno | anello attorno al triangolo | 5,97 contro l'alone Bianco |
-| Ostacolo (forma) | `--color-obstacle-shape` | Grafite | triangolo interno | 16,23 contro l'alone |
-| Facilitatore | `--color-facilitator` | Verde varco | cerchio | 5,32 contro l'alone |
-| Servizio | `--color-service` | Blu sosta | quadrato | 6,62 contro l'alone |
-| Pittogramma | `--color-on-element` | Bianco | disegno dentro le forme | 16,23 / 5,32 / 6,62 |
-| Alone degli elementi | `--color-element-halo` | Bianco | separa la forma dal fondo mappa | vedi §8.2 |
+| Ostacolo: fondo | `--sign-obstacle-fill` | Bianco | triangolo | — |
+| Ostacolo: bordo | `--sign-obstacle-border` | Rosso freno | bordo del triangolo | 5,97 contro alone e fondo Bianco |
+| Ostacolo: pittogramma | `--sign-obstacle-pictogram` | Grafite | disegno nel triangolo | 16,23 sul Bianco |
+| Facilitatore | `--sign-facilitator` | Verde varco | cerchio | 5,32 contro l'alone |
+| Servizio | `--sign-service` | Blu sosta | quadrato, angoli 5/48 | 6,62 contro l'alone |
+| Pittogramma su cerchio e quadrato | `--sign-pictogram` | Bianco | disegno nel segnale | 5,32 / 6,62 |
+| Alone dei segnali | `--sign-halo` | Bianco | 2 px esterni a ogni segnale | 3,83 sul Filo, 16,23 sul bordo Grafite; su Cartone 2,11 (non porta contrasto, vedi §7) |
+| Partenza / Arrivo | `--sign-terminal-fill`, `--sign-terminal-pictogram` | Grafite / Bianco | cerchio con bersaglio / bandiera | 16,23; cerchio 7,70 su Cartone, 4,24 sul Filo |
 | Badge linea | `--color-line-badge` / `--color-on-line-badge` | Grafite / Bianco | nome della linea dei mezzi | 16,23:1 |
 | Errore | `--color-danger` | Rosso freno | testo e bordo di errore, sempre con icona e testo | 5,41 Gesso, 5,97 Bianco, 5,09 Rosa freno |
 | Fondo avviso | `--color-danger-surface` | Rosa freno | avvisi ed errori di compito | Grafite 13,84:1 |
@@ -120,6 +122,7 @@ Scala (base 18 px, rapporto ~1,25; `html` resta al 100% per rispettare le prefer
 | Livello | Token | Valore | A 390 px | A 1440 px | Interlinea |
 |---|---|---|---|---|---|
 | Copertina | `--font-size-cover` | `clamp(2.5rem, 6vw, 4.75rem)` | 40 px | 76 px | 1,1 [derivato] |
+| Titolo nel cartiglio della copertina | `--cover-title-size` | `clamp(1.9rem, 2.7vw, 2.7rem)` | 30 px | 39 px | 1,1 [derivato dal mockup v2] |
 | H1 | `--font-size-h1` | `clamp(2rem, 4vw, 3rem)` | 32 px | 48 px | 1,2 [derivato] |
 | H2 | `--font-size-h2` | `clamp(1.5rem, 2.6vw, 2rem)` | 24 px | 32 px | 1,2 [derivato] |
 | H3 | `--font-size-h3` | `1.375rem` | 22 px | 22 px | 1,2 |
@@ -152,8 +155,10 @@ Scala approvata (px): 4, 8, 12, 16, 24, 32, 48, 64, 96.
 Griglia: 12 colonne (`--grid-columns`), gutter 24 px (`--grid-gutter`), testo allineato a sinistra,
 larghezza massima 1440 px (`--layout-max`, derivato). A 390 px una colonna.
 
-Breakpoint di riferimento [derivati: le larghezze di prova di `docs/obiettivi.md` più 1024]. Le
-media query non leggono variabili CSS, quindi si scrivono in `rem`:
+Breakpoint: **gli unici da usare sono 768, 1024 e 1440 px** (larghezze di prova di
+`docs/obiettivi.md` più 1024). Nessun altro valore nelle media query (i 520, 600, 720 e 900 px dei
+mockup vanno ricondotti a questi). Le media query non leggono variabili CSS, quindi si scrivono in
+`rem`, sempre con `min-width`:
 | Nome | Da | Layout |
 |---|---|---|
 | telefono | 0 (prova a 320 e 390 px) | una colonna; Linea del percorso e tappe sotto la mappa |
@@ -216,20 +221,23 @@ lo stesso stato (non le variabili CSS).
 ## 7. Iconografia e immagini
 
 - **Icone d'interfaccia**: Lucide (licenza ISC), tratto 2 px, colore del testo; sempre con etichetta visibile o nome accessibile.
-- **Pittogrammi degli elementi**: disegnati su misura in SVG, stesso tratto, Bianco dentro le **tre forme semantiche**:
+- **Segnali degli elementi** (decisione della persona del 2026-11-30, `docs/decisioni.md`): forme e colori della segnaletica pubblica, comprensibili da tutti; pittogrammi disegnati da noi nello stile dei simboli pubblici (AIGA/DOT, ISO 7001). **Nessun cartello ufficiale copiato, nessun marchio ATM.**
 
-| Tipo | Forma | Colori | Esempi di pittogramma |
-|---|---|---|---|
-| **Ostacolo** | **triangolo Grafite con anello Rosso freno** (mai un triangolo rosso sul filo arancio) | forma `--color-obstacle-shape`, anello `--color-obstacle` | bordo marciapiede, gradino |
-| **Facilitatore** | **cerchio Verde varco** | `--color-facilitator` | scivolo, attraversamento, ascensore |
-| **Servizio** | **quadrato Blu sosta** | `--color-service` | panchina, fontana, bagno, bar |
+| Tipo | Segnale | Fonte della forma | Token | Esempi di pittogramma |
+|---|---|---|---|---|
+| **Ostacolo** | **triangolo con fondo Bianco, bordo Rosso freno, pittogramma Grafite** | segnale stradale di pericolo (Convenzione di Vienna / Codice della strada) | `--sign-obstacle-fill`, `--sign-obstacle-border`, `--sign-obstacle-pictogram` | bordo marciapiede alto, gradino |
+| **Facilitatore** | **cerchio Verde varco, pittogramma Bianco** | verde = condizione sicura (ISO 7010) | `--sign-facilitator`, `--sign-pictogram` | scivolo, attraversamento accessibile, ascensore |
+| **Servizio** | **quadrato Blu sosta, angoli 5/48 del lato, pittogramma Bianco** | blu = indicazione e servizi | `--sign-service`, `--sign-pictogram`, `--sign-service-radius` | panchina, fontana, bagno, bar |
 
-  Ogni forma ha un **alone Bianco di 2 px** (`--marker-halo-width`) che la separa dal fondo; il
-  contrasto della forma si misura contro l'alone. L'anello Rosso freno sta fra il triangolo e
-  l'alone: è il bordo esterno anello/alone (5,97:1) a portare il contrasto, non quello
-  anello/triangolo (2,72:1). Accanto alla forma c'è sempre l'etichetta (nome e categoria) negli
-  elenchi; sulla mappa il nome accessibile.
-- **Partenza e arrivo**: marcatore Grafite con lettera Bianca «P» e «A», non solo colore.
+  Tutti i segnali hanno un **alone Bianco esterno di 2 px** (`--sign-halo`, `--sign-halo-width`).
+  Dimensioni: **32 px visibili** al minimo (`--sign-size`) con bersaglio ≥ 44 px (`--sign-target`);
+  **44 px** nella Linea del percorso orizzontale (`--sign-size-line`). Il contrasto lo portano il
+  bordo Rosso freno, il cerchio e il quadrato contro l'alone (5,97 / 5,32 / 6,62:1); l'alone su
+  Cartone ha solo 2,11:1 e non è il portatore del contrasto, ma senza alone le forme su Cartone
+  scendono a 2,52-2,83:1, quindi è obbligatorio. Facilitatore e servizio hanno forme diverse perché
+  fra Verde varco e Blu sosta c'è solo 1,24:1. Accanto al segnale c'è sempre l'etichetta (nome e
+  categoria) negli elenchi; sulla mappa il nome accessibile.
+- **Partenza e Arrivo**: cerchio Grafite con pittogramma Bianco, **bersaglio** per Partenza e **bandiera** per Arrivo. **Mai le lettere «P» / «A»**: «P» si legge come parcheggio. Non sono mai coperti da altri segnali.
 - **Immagini**: render della città-plastico (MapLibre `fill-extrusion` su OpenFreeMap, stile «gesso», più il livello three.js per omino e filo) e diagrammi SVG. **Niente foto di persone generate, niente foto stock.**
 - **L'omino**: figura geometrica essenziale in Grafite (testa sfera, corpo cilindro), due varianti coerenti: in carrozzina e a piedi con bastone.
 - **Logo**: Linea del percorso in miniatura (tratto sottile, tratto spesso, tratto sottile, due fermate cerchiate) in Filo con bordo Grafite, poi il nome in Archivo largo. File: `docs/context/concept/logo-openaccessmap.svg`. Niente simbolo della sedia a rotelle.
@@ -272,11 +280,12 @@ Diagramma lineare del percorso, come una linea della metro, **in scala sui minut
 Anatomia:
 1. **Tratto a piedi / in carrozzina**: filo sottile, nucleo 6 px Filo con bordo Grafite 2 px per lato (`--route-line-walk-width`, `--route-line-casing-width`).
 2. **Tratto in mezzo**: filo spesso, nucleo 16 px con bordo Grafite 2 px per lato (`--route-line-transit-width`), con il **badge della linea** (Grafite, testo Bianco, raggio 4 px). Mai il colore di linea.
-3. **Fermate**: cerchi Bianchi con contorno Grafite 4 px (raggio 9 px, proporzioni del logo) dove si sale e si scende; partenza e arrivo con lettera.
-4. **Tacche**: ostacoli, facilitatori e servizi con la loro forma semantica, **in ordine** lungo il tratto, alla distanza in metri dalla partenza (proiezione degli elementi del ponte sulla polilinea).
-5. **Nessun dislivello disegnato**, nessuna quota in centimetri: la linea è orizzontale.
+3. **Fermate**: cerchi Bianchi con contorno Grafite 4 px (raggio 9 px, proporzioni del logo) dove si sale e si scende; Partenza e Arrivo con il loro segnale (bersaglio, bandiera).
+4. **Tacche**: segnali di ostacoli, facilitatori e servizi, **44 px visibili** nella Linea orizzontale, **in ordine** lungo il tratto, alla distanza in metri dalla partenza (proiezione degli elementi del ponte sulla polilinea).
+5. **Nessun dislivello disegnato**, nessuna quota in centimetri: la linea è dritta.
+6. **Linea verticale stile metro** sotto 768 px e nella colonna delle tappe: colonne orari (`--vline-time-col`), binario (`--vline-rail-col`) e testo; fermate 22 px (`--vline-stop-size`); Partenza e Arrivo 32 px (`--vline-terminal-size`); badge alti 28 px (`--badge-height`).
 
-Semantica: è un **elenco ordinato `<ol>`**; ogni tratto, fermata e tacca è un elemento
+Semantica: è **un solo elenco ordinato `<ol>` a ogni larghezza** (orizzontale e verticale sono due disposizioni CSS dello stesso elenco, mai un SVG visibile con un elenco nascosto); ogni tratto, fermata e tacca è un elemento
 dell'elenco navigabile da tastiera; ogni tacca apre la sua scheda. Nella copertina resta fissa e si
 riempie capitolo per capitolo; con movimento ridotto è già completa. Il taglio in sezione resta
 solo come illustrazione dichiarata del capitolo 1 (SVG, senza quote). Scheda: `docs/componenti/route-line.md`.
@@ -285,7 +294,7 @@ solo come illustrazione dichiarata del capitolo 1 (SVG, senza quote). Scheda: `d
 - **Stile «gesso»**: fondo città Base, edifici Cartone (`fill-extrusion` in 3D), strade Bianche con bordo Cartone; raggio 0. Acqua, verde urbano e ferrovie non hanno ancora un colore approvato (punto aperto): finché non sono decisi si usano solo i colori di questa tabella.
 - **Filo con casing**: il percorso è sempre Filo con bordo Grafite 2 px per lato (sulla mappa nucleo 4 px a piedi, 10 px in mezzo, derivati). Senza bordo il Filo non regge su Cartone (1,82:1).
 - Tratti a piedi e in mezzo distinti per **spessore** oltre che per colore.
-- **Marcatori**: le tre forme con alone Bianco 2 px; partenza e arrivo con lettera. Bersaglio ≥ 44 px anche se la forma visibile è 28 px.
+- **Segnali**: i tre segnali con alone Bianco 2 px, 32 px visibili, bersaglio ≥ 44 px. In sovrapposizione: priorità ostacoli > facilitatori > servizi, richiamo con linea al punto; Partenza e Arrivo (bersaglio, bandiera) mai coperti.
 - **Attribuzione** sempre visibile: «© OpenStreetMap contributors» (ed Esri con il satellite), testo Grafite chiaro su Bianco (6,12:1).
 - Fondo **Stradale / Satellite** e vista **2D / 3D** come gruppi di due pulsanti fuori dalla mappa.
 - Ripiego folium: iframe con titolo «Mappa del percorso» e avviso che gli elementi sono anche in elenco.
@@ -318,7 +327,11 @@ Dalla revisione contro i default (`docs/design.md` §1.4) e dalla critica (§1.5
 - Sfondo bianco caldo tipo carta con serif ad alto contrasto («lusso editoriale»): qui Gesso grigio freddo e grottesca larga.
 - Profilo altimetrico con quote in cm: il backend non le dà; **nessun numero inventato**, nessun dislivello.
 - Percorso verde: il verde è dei facilitatori; il filo è arancio segnale.
-- Triangolo rosso sul filo arancio: l'ostacolo è triangolo Grafite con anello Rosso freno.
+- Triangolo pieno rosso sul filo arancio: l'ostacolo è triangolo Bianco con bordo Rosso freno e alone Bianco.
+- Facilitatore e servizio con la stessa forma (distinti solo dal colore, 1,24:1): cerchio e quadrato.
+- Lettere «P» / «A» per Partenza e Arrivo («P» = parcheggio): bersaglio e bandiera.
+- Cartelli ufficiali copiati o marchi ATM; fonti sbagliate (il triangolo bianco con bordo rosso è il segnale stradale di pericolo, non ISO 3864).
+- Breakpoint diversi da 768, 1024, 1440 (es. 520, 600, 720, 900 dei mockup).
 - Tratte metro colorate con il colore di linea: basta il badge.
 - Inter o altri font «di default»; larghezze strette di Archivo; Archivo per il testo corrente.
 - Slogan «Milano senza barriere»: si usa la frase del brief, verificabile.
@@ -354,21 +367,23 @@ Valori non presenti in `docs/design.md`, ricavati in modo coerente dalla direzio
 | Livelli z 0-50 con nome | `--z-*` | nessun valore in design.md |
 | Bordo dei controlli 2 px; bordo di enfasi 4 px | `--border-width-control`, `--border-width-emphasis` | 2 px = bordo del filo approvato; 4 px = contorno fermate del logo |
 | Linea del percorso: nucleo 6 / 16 px, bordo 2 px, fermata raggio 9 px | `--route-line-*` | proporzioni del logo (6/10 e 16/20) |
-| Tacca e marcatore 28 px visibili, bersaglio 44 px | `--route-line-tick-size`, `--marker-size` | forma leggibile dentro il bersaglio minimo |
-| Alone Bianco 2 px e anello 3 px dei marcatori | `--marker-halo-width`, `--marker-ring-width` | contrasto su Cartone (§13) |
+| Bordo Rosso freno del triangolo 3 px a 32 px | `--sign-obstacle-border-width` | leggibile a 32 px; da verificare sui pittogrammi rifatti |
+| Linea verticale: colonne 4,25 / 2,75 rem, fermata 22 px; badge 28 px | `--vline-*`, `--badge-height` | valori del mockup v2 portati nei token (correzione 5) |
+| Partenza/Arrivo nella Linea verticale 32 px | `--vline-terminal-size` | = dimensione minima dei segnali (il mockup usava 28 px) |
+| Titolo del cartiglio `clamp(1.9rem, 2.7vw, 2.7rem)`; cartiglio largo `min(32rem, 42%)` | `--cover-title-size`, `--title-block-width` | valori del mockup v2 portati nei token (correzione 5) |
 | Filo sulla mappa: 4 px a piedi, 10 px in mezzo | `--map-route-*-width` | scala ridotta del rapporto della Linea |
 | Altezza minima mappa 20 rem | `--map-min-height` | area fissa al caricamento (ux §7.6) |
 | Interruttore 52 × 28 px | `--switch-*` | dentro un bersaglio di 44 px |
 | Stati disabilitati: fondo Base, testo Grafite chiaro, bordo Cartone | `--color-disabled-*` | colori approvati; testo comunque 4,97:1 |
-| Badge linea e marcatori P/A: Grafite con testo Bianco | `--color-line-badge`, `--marker-endpoint-*` | stessa coppia dell'azione primaria |
+| Badge linea e Partenza/Arrivo: Grafite con Bianco | `--badge-*`, `--sign-terminal-*` | stessa coppia dell'azione primaria |
 | Link: Grafite sottolineato 1 px, 3 px al passaggio, distanza 0,2 em | `base.css` | design.md non definisce i link |
 | Avvisi: errore su Rosa freno; conferma e informazione su Bianco con bordo sinistro Verde varco / Bordo | `--notice-*` | Rosa freno approvato solo come fondo avviso |
 | Mappa: strade Bianche con bordo Cartone | `--color-map-road`, `--map-road-casing` | colori approvati; stile «gesso» da finire (§12) |
 | Gutter 24 px, padding pulsanti 24 px, padding campi 12 px | `--grid-gutter`, `--button-padding-inline`, `--field-padding-inline` | dalla scala approvata |
 | Indicatore d'attesa a tre segmenti della Linea; mini-Linea dello Stepper | schede `calculate-action.md`, `stepper.md` | elemento firma riusato, statico con movimento ridotto |
 | Tratto minimo 44 px nella Linea del percorso | scheda `route-line.md` | bersaglio minimo delle tacche |
-| Tipo di elemento sconosciuto: punto Grafite 12 px + etichetta, nessuna forma semantica | scheda `element-marker.md` | «un ruolo, una forma»: non si presta la forma di un altro ruolo |
-| Passaggio e selezione dei marcatori: contorno Grafite fuori dall'alone | scheda `element-marker.md` | la forma non tocca mai il Grafite (Blu su Grafite 2,45:1) |
+| Tipo di elemento sconosciuto: punto Grafite 12 px + etichetta, nessun segnale | scheda `element-marker.md` | «un ruolo, un segnale»: non si presta il segnale di un altro ruolo |
+| Passaggio e selezione dei segnali: contorno Grafite fuori dall'alone | scheda `element-marker.md` | la forma non tocca mai il Grafite (Blu su Grafite 2,45:1) |
 | Fuoco: alone Bianco anche fuori dall'anello | `base.css` | design.md dice «spazio Bianco 2 px», il mandato «alone»: entrambi applicati, così l'anello si vede anche su Grafite e satellite |
 
 ---
@@ -389,7 +404,7 @@ Calcolo WCAG 2.x (luminanza relativa sRGB) eseguito da `ops/design_tokens_check.
 le catene `var()`, confronta il CSS con `docs/design-tokens.json` e controlla che componenti e
 `base.css` non usino primitivi né colori scritti a mano. Soglie: testo 4,5:1; componenti e
 grafica 3:1 (WCAG 1.4.3 e 1.4.11). Il JSON si confronta anche risolvendo ogni alias fino al
-valore. Esito della prima emissione: **55 coppie, 0 errori**. Rigenerare la tabella con
+valore. Esito della versione 2.0.0: **54 coppie, 0 errori**. Rigenerare la tabella con
 `python3 ops/design_tokens_check.py . --table` (esce con codice 1 se una verifica fallisce).
 
 <!-- contrasti:inizio -->
@@ -413,9 +428,7 @@ valore. Esito della prima emissione: **55 coppie, 0 errori**. Rigenerare la tabe
 | Conferma su pannello | `--color-success` #1E7A4E | `--color-surface` #FFFFFF | 5.32:1 | testo ≥ 4.5 | passa |
 | Testo disabilitato (esente, comunque leggibile) | `--color-disabled-text` #5B6368 | `--color-disabled-surface` #E6E8E6 | 4.97:1 | testo ≥ 4.5 | passa |
 | Selezione del testo | `--color-selection-text` #FFFFFF | `--color-selection-bg` #1C2125 | 16.23:1 | testo ≥ 4.5 | passa |
-| Badge della linea dei mezzi | `--color-on-line-badge` #FFFFFF | `--color-line-badge` #1C2125 | 16.23:1 | testo ≥ 4.5 | passa |
 | Attribuzione OSM/Esri | `--map-attribution-text` #5B6368 | `--map-attribution-bg` #FFFFFF | 6.12:1 | testo ≥ 4.5 | passa |
-| Lettera P/A su marcatore | `--marker-endpoint-text` #FFFFFF | `--marker-endpoint-bg` #1C2125 | 16.23:1 | testo ≥ 4.5 | passa |
 | Bordo campo/interruttore su pagina | `--color-border-control` #7A817E | `--color-bg` #F3F4F2 | 3.61:1 | non testo ≥ 3 | passa |
 | Bordo campo su pannello | `--color-border-control` #7A817E | `--color-surface` #FFFFFF | 3.99:1 | non testo ≥ 3 | passa |
 | Bordo campo, passaggio | `--color-border-control-hover` #5B6368 | `--color-surface` #FFFFFF | 6.12:1 | non testo ≥ 3 | passa |
@@ -431,19 +444,20 @@ valore. Esito della prima emissione: **55 coppie, 0 errori**. Rigenerare la tabe
 | Linea del percorso su pagina | `--color-route-casing` #1C2125 | `--color-bg` #F3F4F2 | 14.71:1 | non testo ≥ 3 | passa |
 | Linea del percorso su pannello | `--color-route-casing` #1C2125 | `--color-surface` #FFFFFF | 16.23:1 | non testo ≥ 3 | passa |
 | Cerchio di fermata | `--color-stop-stroke` #1C2125 | `--color-stop-fill` #FFFFFF | 16.23:1 | non testo ≥ 3 | passa |
-| Anello ostacolo contro alone | `--color-obstacle` #B8312F | `--color-element-halo` #FFFFFF | 5.97:1 | non testo ≥ 3 | passa |
-| Anello ostacolo su pannello | `--color-obstacle` #B8312F | `--color-surface` #FFFFFF | 5.97:1 | non testo ≥ 3 | passa |
-| Anello ostacolo su pagina | `--color-obstacle` #B8312F | `--color-bg` #F3F4F2 | 5.41:1 | non testo ≥ 3 | passa |
-| Triangolo Grafite contro alone | `--color-obstacle-shape` #1C2125 | `--color-element-halo` #FFFFFF | 16.23:1 | non testo ≥ 3 | passa |
-| Cerchio facilitatore contro alone | `--color-facilitator` #1E7A4E | `--color-element-halo` #FFFFFF | 5.32:1 | non testo ≥ 3 | passa |
-| Cerchio facilitatore su pagina | `--color-facilitator` #1E7A4E | `--color-bg` #F3F4F2 | 4.82:1 | non testo ≥ 3 | passa |
-| Quadrato servizio contro alone | `--color-service` #2D5BA8 | `--color-element-halo` #FFFFFF | 6.62:1 | non testo ≥ 3 | passa |
-| Quadrato servizio su pagina | `--color-service` #2D5BA8 | `--color-bg` #F3F4F2 | 6.00:1 | non testo ≥ 3 | passa |
-| Pittogramma nel triangolo | `--color-on-element` #FFFFFF | `--color-obstacle-shape` #1C2125 | 16.23:1 | non testo ≥ 3 | passa |
-| Pittogramma nel cerchio | `--color-on-element` #FFFFFF | `--color-facilitator` #1E7A4E | 5.32:1 | non testo ≥ 3 | passa |
-| Pittogramma nel quadrato | `--color-on-element` #FFFFFF | `--color-service` #2D5BA8 | 6.62:1 | non testo ≥ 3 | passa |
-| Marcatore P/A su fondo città | `--marker-endpoint-bg` #1C2125 | `--color-map-land` #E6E8E6 | 13.18:1 | non testo ≥ 3 | passa |
-| Marcatore P/A su edifici | `--marker-endpoint-bg` #1C2125 | `--color-map-building` #AEB4B1 | 7.70:1 | non testo ≥ 3 | passa |
+| Ostacolo: bordo Rosso freno contro alone Bianco | `--sign-obstacle-border` #B8312F | `--sign-halo` #FFFFFF | 5.97:1 | non testo ≥ 3 | passa |
+| Ostacolo: bordo Rosso freno contro fondo Bianco | `--sign-obstacle-border` #B8312F | `--sign-obstacle-fill` #FFFFFF | 5.97:1 | non testo ≥ 3 | passa |
+| Ostacolo: pittogramma Grafite su fondo Bianco | `--sign-obstacle-pictogram` #1C2125 | `--sign-obstacle-fill` #FFFFFF | 16.23:1 | non testo ≥ 3 | passa |
+| Facilitatore: cerchio Verde varco contro alone | `--sign-facilitator` #1E7A4E | `--sign-halo` #FFFFFF | 5.32:1 | non testo ≥ 3 | passa |
+| Servizio: quadrato Blu sosta contro alone | `--sign-service` #2D5BA8 | `--sign-halo` #FFFFFF | 6.62:1 | non testo ≥ 3 | passa |
+| Pittogramma Bianco nel cerchio | `--sign-pictogram` #FFFFFF | `--sign-facilitator` #1E7A4E | 5.32:1 | non testo ≥ 3 | passa |
+| Pittogramma Bianco nel quadrato | `--sign-pictogram` #FFFFFF | `--sign-service` #2D5BA8 | 6.62:1 | non testo ≥ 3 | passa |
+| Alone Bianco sul Filo (segnale nella Linea e sulla mappa) | `--sign-halo` #FFFFFF | `--color-route` #E2531B | 3.83:1 | non testo ≥ 3 | passa |
+| Alone Bianco sul bordo Grafite del filo | `--sign-halo` #FFFFFF | `--color-route-casing` #1C2125 | 16.23:1 | non testo ≥ 3 | passa |
+| Partenza/Arrivo: pittogramma Bianco nel cerchio Grafite | `--sign-terminal-pictogram` #FFFFFF | `--sign-terminal-fill` #1C2125 | 16.23:1 | non testo ≥ 3 | passa |
+| Partenza/Arrivo su fondo città | `--sign-terminal-fill` #1C2125 | `--color-map-land` #E6E8E6 | 13.18:1 | non testo ≥ 3 | passa |
+| Partenza/Arrivo su edifici Cartone | `--sign-terminal-fill` #1C2125 | `--color-map-building` #AEB4B1 | 7.70:1 | non testo ≥ 3 | passa |
+| Partenza/Arrivo sul Filo | `--sign-terminal-fill` #1C2125 | `--color-route` #E2531B | 4.24:1 | non testo ≥ 3 | passa |
+| Badge della linea dei mezzi (testo) | `--badge-text` #FFFFFF | `--badge-bg` #1C2125 | 16.23:1 | testo ≥ 4.5 | passa |
 | Bordo sinistro avviso di errore | `--color-danger` #B8312F | `--color-danger-surface` #FCE9E3 | 5.09:1 | non testo ≥ 3 | passa |
 | Bordo sinistro conferma | `--color-success` #1E7A4E | `--color-surface` #FFFFFF | 5.32:1 | non testo ≥ 3 | passa |
 | Interruttore spento | `--switch-thumb-off` #5B6368 | `--switch-track-off` #FFFFFF | 6.12:1 | non testo ≥ 3 | passa |
@@ -455,12 +469,14 @@ Coppie informative (non ammesse come uso; spiegano bordo e alone obbligatori):
 
 | Situazione | Primo piano | Fondo | Rapporto |
 |---|---|---|---|
+| Alone Bianco su edifici Cartone: il contorno esterno non porta contrasto; lo portano bordo rosso, cerchio e quadrato contro l'alone | `--sign-halo` #FFFFFF | `--color-map-building` #AEB4B1 | 2.11:1 |
+| Alone Bianco su fondo città (come sopra) | `--sign-halo` #FFFFFF | `--color-map-land` #E6E8E6 | 1.23:1 |
 | Filo senza bordo su Cartone: vietato, da qui il bordo obbligatorio | `--color-route` #E2531B | `--color-map-building` #AEB4B1 | 1.82:1 |
 | Filo senza bordo su fondo città | `--color-route` #E2531B | `--color-map-land` #E6E8E6 | 3.11:1 |
-| Cerchio senza alone su Cartone: vietato, da qui l'alone | `--color-facilitator` #1E7A4E | `--color-map-building` #AEB4B1 | 2.52:1 |
-| Anello senza alone su Cartone | `--color-obstacle` #B8312F | `--color-map-building` #AEB4B1 | 2.83:1 |
-| Alone su Cartone (decorativo: il contrasto lo porta la forma contro l'alone) | `--color-element-halo` #FFFFFF | `--color-map-building` #AEB4B1 | 2.11:1 |
-| Anello contro triangolo: il confine non porta contrasto | `--color-obstacle` #B8312F | `--color-obstacle-shape` #1C2125 | 2.72:1 |
+| Cerchio senza alone su Cartone: vietato, da qui l'alone | `--sign-facilitator` #1E7A4E | `--color-map-building` #AEB4B1 | 2.52:1 |
+| Bordo rosso senza alone su Cartone | `--sign-obstacle-border` #B8312F | `--color-map-building` #AEB4B1 | 2.83:1 |
+| Verde contro Blu: per questo forme diverse (cerchio e quadrato) | `--sign-facilitator` #1E7A4E | `--sign-service` #2D5BA8 | 1.24:1 |
+| Blu sosta contro Grafite: per questo il contorno di selezione sta fuori dall'alone | `--sign-service` #2D5BA8 | `--color-route-casing` #1C2125 | 2.45:1 |
 | Verde varco su fondo città: testo vietato | `--color-success` #1E7A4E | `--color-surface-muted` #E6E8E6 | 4.32:1 |
 | Testo secondario su Cartone: vietato | `--color-text-muted` #5B6368 | `--color-surface-pressed` #AEB4B1 | 2.91:1 |
 | Bordo disabilitato (esente, 1.4.11) | `--color-disabled-border` #AEB4B1 | `--color-surface` #FFFFFF | 2.11:1 |
