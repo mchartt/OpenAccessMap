@@ -21,10 +21,10 @@
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
 
 ## Fase corrente
-Fase 3 (tipologia e UX) in corso.
+Fase 3: cancello superato (revisione in `docs/revisioni/fase3-2026-11-30.md`); in attesa di 3 risposte della persona per chiudere.
 
 ## Prossima azione
-`docs/tipologia.md` (mappa del sito, funzioni, obblighi) poi `docs/ux.md` con `esperto-ux`; cancello esperto-ux.
+Risposte della persona su: sedia a rotelle predefinita con "Nessuna", contenuto di `mobility_problem`, omino della scena. Poi chiudere fase 3 e aprire fase 4 (architettura, ADR, adattatore).
 
 ## Domande aperte
 - Il redesign deve sostituire l'interfaccia servita da Flask o affiancarla? (fase 4)
@@ -43,6 +43,7 @@ Fase 3 (tipologia e UX) in corso.
 Speso finora: 0 €. Servizi usati: OpenRouteService (piano gratuito, chiave della persona).
 
 ## Registro sessioni
+- 2026-11-30: fase 3: tipologia approvata, `docs/ux.md` scritto e revisionato (passa con correzioni applicate); 6 esempi eseguiti e categorie verificate (`docs/memoria/esempi-reali.md`); promesse ridimensionate al comportamento reale del backend.
 - 2026-11-30: fase 2 chiusa, obiettivi approvati (T1 demo ≤ 30 s, T2 percorso ≤ 2 min, SUS ≥ 80), revisione esperto-ux applicata.
 - 2026-11-30: fase 1 chiusa, brief approvato (`docs/brief.md`). Nota: Higgsfield via connettore non genera media.
 - 2026-11-30: fork già esistente verificato e allineato; remote `origin`/`upstream`; branch

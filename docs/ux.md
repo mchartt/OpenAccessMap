@@ -72,7 +72,7 @@ Ordine = ordine di lettura e di focus.
 
 | Pagina | Contenuti in ordine |
 |---|---|
-| **Copertina** | 1. Nome + frase del brief + due azioni "Calcola un percorso" e "Guarda un esempio reale" (visibili senza scorrere, anche senza 3D: M1). 2. Link "Salta l'introduzione". 3. Scena in 4 capitoli (§5). 4. Tre promesse: ostacoli evitati sui tratti a piedi; solo mezzi e stazioni accessibili, ascensori guasti segnalati; percorso sulla tua velocità. 5. Da dove vengono i dati: OpenStreetMap, ATM, OpenTripPlanner, OpenRouteService. 6. Esempi reali in evidenza (accesso diretto ai 6). 7. Il progetto in breve → Il progetto. 8. Piè di pagina. |
+| **Copertina** | 1. Nome + frase del brief + due azioni "Calcola un percorso" e "Guarda un esempio reale" (visibili senza scorrere, anche senza 3D: M1). 2. Link "Salta l'introduzione". 3. Scena in 4 capitoli (§5). 4. Tre promesse: sui tratti a piedi il percorso prova ad aggirare gli ostacoli e mostra quelli che restano; mezzi e fermate non accessibili vengono evitati e le stazioni con ascensori fuori servizio sono segnalate secondo gli ultimi dati ATM; orari e durata sulla tua velocità. 5. Da dove vengono i dati: OpenStreetMap, ATM, OpenTripPlanner, OpenRouteService. 6. Esempi reali in evidenza (accesso diretto ai 6). 7. Il progetto in breve → Il progetto. 8. Piè di pagina. |
 | **Esempi reali** | 1. Titolo + una riga: "Percorsi reali calcolati ora dal sistema, senza account." 2. Sei schede (§2.4). 3. Invito: "Vuoi usare i tuoi indirizzi? Crea un account". |
 | **Accedi** | 1. Titolo. 2. Username, password, "Accedi". 3. "Non hai un account? Registrati". 4. "Senza account puoi guardare un esempio reale". |
 | **Registrati** | 1. Titolo + cosa si ottiene (preferiti salvati nell'account). 2. Username, email, password. 3. Tipo di difficoltà (facoltativo, spiegato). 4. "Crea account". 5. Link informativa privacy. 6. "Hai già un account? Accedi". |
@@ -80,28 +80,27 @@ Ordine = ordine di lettura e di focus.
 | **Pianifica** | 0. Se non vuote: ultime ricerche (S3) in forma compatta in cima, per ripartire in un tocco. 1. Profilo attivo (S5) se esiste. 2. Partenza. 3. Arrivo (ognuno: indirizzo o preferito, salva come preferito). 4. Anteprima mappa con i due indirizzi in testo (M14). 5. Come ti muovi: sedia a rotelle, senza mezzi pubblici, velocità. 6. "Calcola il percorso". 7. Preferiti (elenco). |
 | **Calcolo** (stato) | Stato di attesa sopra il modulo, che resta visibile e non modificabile; dopo 15 s messaggio e "Annulla" (§7.5). |
 | **Risultato** | 1. Riassunto: da → a, durata totale, ora di arrivo [FASE 4: calcolabile da `resultData`]. 2. Avvisi: stazioni con accessibilità non garantita (prima di tutto il resto, se presenti). 3. Riepilogo parametri + "Modifica ricerca" (M15). 4. Mappa 2D ⇄ 3D, fondo mappa (M5, M16, S1). 5. Tappe (M6). 6. Ostacoli, facilitatori, servizi, stazioni (M7). 7. Stampa (S6). In modalità esempio: banner "Esempio reale con parametri fissi" e "Prova con i tuoi indirizzi" al posto di "Modifica ricerca". |
-| **Il progetto** | Cosa fa e cosa non fa, da dove vengono i dati e ogni quanto si aggiornano (stato ascensori ogni ora, dato verificato in `backend.md`), team e Politecnico, limiti noti (solo Milano, un solo itinerario, dati OSM incompleti). |
+| **Il progetto** | Cosa fa e cosa non fa, da dove vengono i dati e ogni quanto si aggiornano (stato ascensori: ogni ora in produzione con lo scheduler del team; l'interfaccia non riceve l'ora dell'ultimo aggiornamento, vedi `backend.md`), team e Politecnico, limiti noti (solo Milano, un solo itinerario, dati OSM incompleti). |
 | **Accessibilità** | Interruttore "Riduci effetti", dichiarazione di accessibilità, limiti noti (es. mappa folium se si usa il ripiego), contatto. |
-| **Privacy e crediti** | Dati raccolti (username, email, password, tipo di difficoltà facoltativo), dati nel dispositivo e come cancellarli, solo cookie di sessione, crediti e licenze. |
+| **Privacy e crediti** | Dati raccolti (username, email, password; tipo di difficoltà facoltativo, che è un **dato relativo alla salute**, categoria particolare GDPR, raccolto solo con consenso esplicito e dedicato), finalità, a chi scrivere per rettifica o cancellazione (oggi non possibili dall'interfaccia), dati nel dispositivo e come cancellarli, solo cookie di sessione, crediti e licenze. |
 
 ### 2.4 I sei esempi reali
 Dati dai parametri di `/debug-route` [VERIFICATO in `app/main.py`]. Tutti con sedia a rotelle =
-sì. I nomi sono una proposta [ASSUNZIONE]: luoghi presi dai commenti del codice e dalle
-etichette di `login.html`, da confermare guardando i risultati reali.
+sì. Regola (`docs/memoria/esempi-reali.md`): l'esito cambia con l'ora, quindi i nomi dicono
+**partenza, arrivo e parametri**, mai l'esito ("con ostacoli", "con i mezzi").
 
-| path_id | Nome proposto | Mezzi pubblici | Velocità mostrata |
+| path_id | Nome | Mezzi pubblici | Velocità mostrata |
 |---|---|---|---|
-| 1 | Da Centrale verso Lima, con i mezzi | sì | 5 km/h |
-| 2 | Da Centrale verso Lima, con i mezzi, passo lento | sì | 1 km/h |
-| 3 | Camminata in centro con ostacoli | no | 5 km/h |
-| 4 | Centro storico tra molti ostacoli | sì | 5 km/h |
-| 5 | Da piazzale Baracca all'Ortomercato, con i mezzi | sì | 5 km/h |
-| 6 | Da piazzale Baracca all'Ortomercato, senza mezzi | no | 5 km/h |
+| 1 | Da Centrale a Lima · mezzi ammessi · 5 km/h | ammessi | 5 km/h |
+| 2 | Da Centrale a Lima · mezzi ammessi · 1 km/h | ammessi | 1 km/h |
+| 3 | Breve tragitto tra Duomo e Cordusio · senza mezzi · 5 km/h | no | 5 km/h |
+| 4 | Da Brera/Cairoli al Duomo · mezzi ammessi · 5 km/h | ammessi | 5 km/h |
+| 5 | Da piazzale Baracca all'Ortomercato · mezzi ammessi · 5 km/h | ammessi | 5 km/h |
+| 6 | Da piazzale Baracca all'Ortomercato · senza mezzi · 5 km/h | no | 5 km/h |
 
-Incongruenza da chiarire: per il percorso 4 il commento del codice dice "chiesa di cristo -
-cairoli con mezzi", l'etichetta di `login.html` dice "centro milano tra tanti ostacoli".
-La velocità si mostra dai valori della tabella, non da quella che il backend restituisce (bug
-noto: m/s mostrati come km/h).
+Toponimi dei punti 3 e 4 ricavati dalle coordinate nel codice; da ricontrollare su mappa in
+fase 4. La velocità si mostra dai valori di questa tabella, non da quella che il backend
+restituisce (bug noto: m/s mostrati come km/h).
 
 ---
 
@@ -120,6 +119,7 @@ noto: m/s mostrati come km/h).
 | Il progetto | Leggere | Credibilità, valutazione | Si trova metodo, fonti, limiti |
 | Accessibilità | Leggere / Operare | Dichiarazione + comando | "Riduci effetti" trovato e usato; contatto trovato |
 | Privacy e crediti | Leggere | Obbligo e fiducia | Si capisce quali dati vanno dove |
+| Account | Operare | Pochi dati, azioni di servizio | Trova Esci e "Cancella i dati di questo dispositivo" |
 | Stati di sistema | Operare | Uscire da un vicolo cieco | Un'azione chiara per proseguire |
 
 Regola di movimento (dal brief): pieno solo nella copertina; nelle pagine Operare solo movimento
@@ -138,6 +138,10 @@ flowchart TD
     B -->|"Guarda un esempio reale"| DEMO["Percorso 4.3"]
     C -->|sì| P["Pianifica"]
     C -->|no| D["Accedi: una riga spiega che serve un account, con link a un esempio"]
+    D -->|"Accedi"| DL{"Risposta"}
+    DL -->|"credenziali errate"| DLE["Username o password non corretti, username conservato"] --> D
+    DL -->|"backend non raggiungibile"| DLN["Accesso non disponibile ora, link a un esempio"] --> D
+    DL -->|ok| P
     D -->|"Registrati"| R["Registrati: username, email, password, tipo di difficoltà facoltativo"]
     D -->|"Guarda un esempio"| DEMO
     R --> V{"Validazione nel browser"}
@@ -205,7 +209,7 @@ flowchart TD
     A["Copertina o pagina Esempi"] --> B["Sceglie uno dei 6 esempi"]
     B --> C["Attesa annunciata, dopo 15 s Annulla"]
     C --> D{"Esito"}
-    D -->|"risultato"| R["Risultato in modalità esempio: parametri fissi mostrati"]
+    D -->|"risultato"| R["Risultato in modalità esempio: parametri di questo esempio mostrati"]
     R --> R2["Prova con i tuoi indirizzi"] --> REG["Registrati o Accedi"]
     R --> R3["Altro esempio"] --> B
     D -->|"connessione rifiutata o chiusa"| X["Demo non disponibile in questo momento"]
@@ -224,7 +228,9 @@ riconosce l'esito dalla presenza del risultato, non dal codice HTTP [FASE 4].
 flowchart TD
     A["Accedi"] --> P["Pianifica"]
     P --> Q{"Da dove riparte?"}
-    Q -->|"Ultima ricerca di questo dispositivo"| U["Modulo compilato con quei punti e parametri"]
+    Q -->|"Ultima ricerca di questo dispositivo"| UQ{"Ce ne sono?"}
+    UQ -->|no| U0["Stato vuoto: qui troverai le ultime 5 ricerche"] --> MAN
+    UQ -->|sì| U["Modulo compilato con quei punti e parametri"]
     Q -->|"Preferiti"| F{"Ha preferiti?"}
     F -->|no| F0["Stato vuoto: spiega come salvarne uno durante una ricerca"] --> MAN["Cerca un indirizzo"]
     F -->|sì| F1["Sceglie Casa come partenza e Scuola come arrivo"]
@@ -259,8 +265,8 @@ Principi:
   "agganciato" ai capitoli.
 - Ogni capitolo è una sezione con un titolo vero (h2) e un testo di 1-2 frasi: lettore di schermo
   e motori leggono il racconto anche senza la scena.
-- La scena mostra luoghi e dati reali quando li ha (un esempio reale, i numeri di
-  `progetto.md`); dove servono dati che oggi non escono strutturati dal backend, è una scena
+- La scena mostra luoghi e dati reali quando li ha (partenza e arrivo di un esempio reale, i
+  numeri di `progetto.md`), ma **mai** tappe, linee o durate di un esempio, che cambiano con l'ora; dove servono dati che oggi non escono strutturati dal backend, è una scena
   illustrativa dichiarata, senza percorsi o numeri inventati [FASE 4].
 - L'omino: figura semplice; se è in carrozzina o a piedi si decide in fase 5 con la persona.
 
@@ -268,7 +274,7 @@ Principi:
 |---|---|---|---|---|---|
 | 1 | **Il problema lo scopri sul posto** | Un gradino senza scivolo o un ascensore della metro fermo si scoprono quando ci sei davanti. | Avanza su un marciapiede e si ferma davanti a un bordo senza scivolo; più avanti, l'ascensore di una stazione è spento. | Solo scorrimento. | Immagine fissa dell'omino fermo davanti al bordo + stesso titolo e testo. |
 | 2 | **Scegli dove vai e come ti muovi** | Partenza, arrivo, sedia a rotelle sì o no, mezzi pubblici sì o no, la tua velocità da 0,5 a 10 km/h. | Due spilli compaiono sulla città (partenza e arrivo); l'omino imposta il passo. | [ASSUNZIONE, facoltativa] due pulsanti "In sedia a rotelle" / "A piedi" cambiano l'omino; la scena non dipende da essi. | Immagine con i due punti e i tre parametri scritti in chiaro. |
-| 3 | **Ostacoli evitati, stazioni verificate** | Sui tratti a piedi il percorso gira intorno agli ostacoli mappati in OpenStreetMap; si usano solo mezzi accessibili e le stazioni con ascensori segnalati guasti nell'ultima ora sono indicate. | La città si separa in strati (strade, mezzi, ostacoli, facilitatori); il percorso si disegna e devia attorno a un ostacolo; la stazione mostra "accessibile". | Solo scorrimento. Le etichette degli strati sono testo vero, non disegnato nel 3D. | Immagine degli strati separati, con le etichette come testo. |
+| 3 | **Ostacoli evitati, stazioni verificate** | Sui tratti a piedi il percorso prova ad aggirare gli ostacoli mappati in OpenStreetMap e mostra quelli che restano; mezzi e fermate non accessibili vengono evitati; le stazioni con ascensori fuori servizio sono segnalate. | La città si separa in strati (strade, mezzi, ostacoli, facilitatori); il percorso si disegna e devia attorno a un ostacolo; la stazione mostra "accessibile". | Solo scorrimento. Le etichette degli strati sono testo vero, non disegnato nel 3D. | Immagine degli strati separati, con le etichette come testo. |
 | 4 | **Arrivi, sui tuoi tempi** | Orari e durata calcolati alla tua velocità. Prova con un esempio reale o con i tuoi indirizzi. | Arriva a destinazione. | Punto d'uscita: le due azioni ripetute ("Calcola un percorso", "Guarda un esempio reale"). | Immagine dell'arrivo + le due azioni. |
 
 Come si salta la scena:
@@ -297,7 +303,7 @@ tempo limite. "Salta" porta a Pianifica con i valori predefiniti del backend.
 
 | Passo | Domanda | Controllo | Valore predefinito | Testo d'aiuto |
 |---|---|---|---|---|
-| 1 | **Ti sposti in sedia a rotelle?** | Due scelte: "Sì" / "No" | Sì (predefinito del backend) | "Con «Sì» usiamo solo mezzi e stazioni accessibili e mostriamo gli ostacoli lungo i tratti a piedi." |
+| 1 | **Ti sposti in sedia a rotelle?** | Due scelte: "Sì" / "No" | Sì (predefinito del backend) | "Con «Sì» evitiamo mezzi e fermate non accessibili e ti mostriamo gli ostacoli lungo i tratti a piedi." |
 | 2 | **Vuoi usare i mezzi pubblici?** | Due scelte: "Sì, anche i mezzi" / "No, solo senza mezzi" | Sì (cioè `on_foot` = no) | "Senza mezzi il percorso è tutto a piedi o in carrozzina." |
 | 3 | **A che velocità ti muovi?** | Regolatore 0,5-10 km/h, passi 0,5, con pulsanti − e + (§7.3) | 5 km/h (predefinito del backend) | "Serve a calcolare orari e durata. Se non la conosci, lascia 5 km/h: puoi cambiarla a ogni ricerca." |
 | 4 | **Ecco le tue impostazioni** | Riepilogo dei tre valori con "Modifica" per ognuno; interruttore "Riduci effetti" | Riduci effetti = come il sistema | "Sono salvate in questo dispositivo. Su un altro dispositivo le ritroverai da impostare." Pulsante finale: "Pianifica un percorso". |
@@ -442,7 +448,7 @@ Fonte: oggi solo dentro l'HTML folium [VERIFICATO]; estrazione [FASE 4].
 - Gruppi con titolo e numero: "Stazioni (2)", "Ostacoli (5)", "Facilitatori (3)", "Servizi
   lungo il percorso (4)".
 - Stazioni prima di tutto: "Sali a … : accessibile" o "Scendi a … : accessibilità non
-  garantita" + "Lo stato degli ascensori viene da ATM e si aggiorna ogni ora."
+  garantita" + "Lo stato degli ascensori viene dagli ultimi dati ATM disponibili."
 - Ogni elemento: nome, categoria (es. "Bordo marciapiede"), descrizione, "Apri in Street View
   (nuova scheda)", "Mostra sulla mappa".
 - Vuoto: "Nessun ostacolo segnalato lungo i tratti a piedi. I dati vengono da OpenStreetMap e
@@ -457,8 +463,9 @@ Fonte: oggi solo dentro l'HTML folium [VERIFICATO]; estrazione [FASE 4].
 - Interruttore con stato a parole ("Riduci effetti: attivo"), nella navigazione e nella pagina
   Accessibilità; si salva nel dispositivo.
 - Predefinito: segue `prefers-reduced-motion`. Se il sistema chiede movimento ridotto,
-  l'interruttore è attivo e bloccato con il motivo "Attivo perché lo chiede il tuo dispositivo"
-  [ASSUNZIONE: proposta, domanda aperta n. 6].
+  l'interruttore parte attivo con il motivo "Attivo perché lo chiede il tuo dispositivo"; si può
+  disattivare solo dalla pagina Accessibilità, con una conferma che avvisa del movimento
+  [decisione delegata, `docs/decisioni.md`].
 - Effetto immediato, senza ricaricare; annuncio "Effetti ridotti".
 
 ### 7.10 Moduli di accesso e registrazione
@@ -468,8 +475,10 @@ Fonte: oggi solo dentro l'HTML folium [VERIFICATO]; estrazione [FASE 4].
   `new-password`), "Tipo di difficoltà (facoltativo)": scelta singola tra Motoria, Visiva,
   Uditiva, Multiple, Altre, Nessuna (le sei voci di M10), più "Preferisco non indicarlo" come
   predefinito [ASSUNZIONE]. Cosa invia ciascuna scelta: domanda aperta n. 4.
-  Testo sotto: "Facoltativo. Oggi non cambia il calcolo del percorso e dopo la registrazione non
-  si può modificare."
+  Testo sotto: "Facoltativo. È un dato sulla tua salute: lo salviamo solo se lo scegli. Oggi
+  non cambia il calcolo del percorso e dopo la registrazione non si può modificare da qui."
+  Se si sceglie un valore diverso da "Preferisco non indicarlo", compare una casella di consenso
+  dedicata, non preselezionata, con link all'informativa; senza consenso il campo non si invia.
 - Validazione quando si lascia un campo e all'invio, mai a ogni tasto. All'invio con errori:
   riepilogo in cima con link ai campi e focus sul riepilogo; errori anche accanto al campo.
 - Stati del pulsante: pronto, invio ("Accesso in corso…" / "Creo l'account…", disabilitato),
@@ -591,8 +600,8 @@ senza scuse ripetute, punti esclamativi o battute. Si promette solo ciò che i d
 | **Ostacolo** | Elemento che può impedire il passaggio (tipo "Barriera" del backend) | barriera architettonica (solo in Il progetto) |
 | **Facilitatore** | Elemento che aiuta a passare (tipo "Facilitatore" del backend) | — |
 | **Servizio** | Elemento utile lungo il percorso, es. bagno, fontana (tipo "Infrastruttura") [ASSUNZIONE: nome da validare col team] | infrastruttura |
-| **Accessibile** | Stazione non segnalata come inaccessibile dai dati ATM | garantito, a norma |
-| **Accessibilità non garantita** | Stazione segnalata inaccessibile o con ascensore guasto nell'ultima ora | inaccessibile, chiusa |
+| **Accessibile** | Stazione non segnalata come inaccessibile negli ultimi dati ATM (non è una garanzia) | garantito, a norma |
+| **Accessibilità non garantita** | Stazione segnalata inaccessibile o con ascensore fuori servizio negli ultimi dati ATM | inaccessibile, chiusa |
 | **Sedia a rotelle** (domanda), **in carrozzina** (tappa) | Parametro `wheelchair` | disabile, ♿ da solo |
 | **Senza mezzi pubblici** | Parametro `on_foot` | solo a piedi (escluderebbe chi usa la carrozzina) |
 | **Velocità** | km/h, con virgola decimale | walk speed, m/s |
@@ -619,12 +628,12 @@ caselle; "Clicca qui".
 | Dopo 15 s | "Ci vuole più del solito: il servizio dei mezzi potrebbe essere in avvio. Puoi aspettare o annullare." |
 | Annullato | "Calcolo annullato. I dati sono ancora nel modulo." |
 | Riepilogo parametri | "In sedia a rotelle · Con i mezzi pubblici · 3,5 km/h · Richiesto alle 15:28" |
-| Stazione | "Scendi a Duomo: accessibilità non garantita. Lo stato degli ascensori viene da ATM e si aggiorna ogni ora." |
+| Stazione | "Scendi a Duomo: accessibilità non garantita. Lo stato degli ascensori viene dagli ultimi dati ATM disponibili." |
 | Preferiti vuoti | "Non hai ancora preferiti. Cerca un indirizzo e spunta «Salva come preferito» prima di calcolare." |
 | Ultime ricerche vuote | "Qui troverai le ultime 5 ricerche fatte da questo dispositivo." |
 | Ostacoli vuoti | "Nessun ostacolo segnalato lungo i tratti a piedi. I dati vengono da OpenStreetMap e possono essere incompleti." |
 | Calcolo senza account | "Per calcolare con i tuoi indirizzi serve un account. Senza account puoi guardare un esempio reale." |
-| Banner esempio | "Esempio reale, calcolato ora. Parametri fissi: in sedia a rotelle, con i mezzi, 5 km/h." |
+| Banner esempio | "Esempio reale, calcolato ora. Parametri fissi: {parametri dell'esempio, da §2.4}", es. "in sedia a rotelle · senza mezzi pubblici · 5 km/h" |
 | Pagina non trovata | "Questa pagina non esiste. Vai a Pianifica o alla copertina." |
 
 Nota sull'ora: `dateTime` della richiesta è in UTC con offset (`+00:00`), mentre gli orari delle
@@ -637,15 +646,18 @@ di Milano (Europe/Rome) e mostra "Richiesto alle HH:MM" (M15), mai l'orario UTC.
 ## 11. Domande aperte e rischi
 
 ### Domande aperte per la persona (e il team)
-1. **Area di Milano**: quale confine usa il frontend per marcare "fuori area"? Proposta: l'estensione dei dati OSM/GTFS del backend (fase 4).
-2. **Nomi dei 6 esempi**: confermi i nomi della §2.4? Il percorso 4 è "Centro storico tra molti ostacoli" o "Chiesa di Cristo - Cairoli con i mezzi"?
-3. **Sedia a rotelle predefinita**: resta "Sì" per tutti (come il backend) anche se alla registrazione si sceglie "Nessuna"?
-4. **Tipo di difficoltà**: a cosa serve per il team, visto che non cambia il calcolo? Va detto nell'informativa. Cosa si invia in `mobility_problem`: "Nessuna" come testo o campo vuoto? "Preferisco non indicarlo" (campo vuoto) va aggiunto come predefinito?
-5. **Account**: è un pannello o una pagina? Contenuti proposti in §2.1.
-6. **Riduci effetti**: se il sistema chiede movimento ridotto, l'utente può riattivare gli effetti dal sito? Proposta: no.
-7. **Dettagli tecnici negli errori**: utili per le segnalazioni o da nascondere del tutto?
-8. **"Servizio" per Infrastruttura** e classificazione delle categorie (panchina, bar, bagno…) tra ostacolo, facilitatore e servizio: va confermata con il team.
-9. **Omino**: figura in carrozzina, a piedi o variabile (capitolo 2)?
+Risolte il 2026-11-30 (vedi `docs/decisioni.md`): nomi degli esempi (§2.4, verificati eseguendoli),
+Account come pagina, "Riduci effetti" (§7.9), dettagli tecnici negli errori (solo "Copia dettagli
+per la segnalazione", senza traceback), "Servizi lungo il percorso" per Infrastruttura (mappatura
+verificata nei dati, `docs/memoria/esempi-reali.md`).
+
+Ancora aperte:
+1. **Area di Milano** per marcare "fuori area": dall'estensione dei dati OSM/GTFS del backend (fase 4, non è una domanda per la persona).
+2. **Sedia a rotelle predefinita** quando alla registrazione si sceglie "Nessuna" (persona).
+3. **Tipo di difficoltà**: scelte, valore predefinito "Preferisco non indicarlo", cosa si invia in `mobility_problem`, a cosa serve per il team (persona; finalità da chiedere al team per l'informativa).
+4. **Omino**: in carrozzina, a piedi o variabile (persona, fase 5).
+5. **Rettifica e cancellazione** dell'account e del dato sulla salute: oggi impossibili dall'interfaccia; a chi scrivere (team).
+6. **"Facilitatore" e "Servizio"**: termini da validare nei test di usabilità (alternativa: "aiuto").
 
 ### Rischi UX
 - **Dati strutturati assenti** (mappa 2D/3D, elenco ostacoli e stazioni): senza adattatore
