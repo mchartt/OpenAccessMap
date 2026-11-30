@@ -21,7 +21,7 @@
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
 
 ## Fase corrente
-Fase 1 (brief) in corso: bozza in `docs/brief.md`, primo giro di domande inviato.
+Fase 1: brief completo in `docs/brief.md`, in attesa di conferma della persona (4 assunzioni).
 
 ## Prossima azione
 Aprire la fase 1 (`intervista-idea` in modalità professionale): brief del redesign a partire da

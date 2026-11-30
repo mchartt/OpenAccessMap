@@ -15,9 +15,14 @@ redesign completo, mantenuto compatibile con un backend che il team continua a s
 ## Il pubblico
 Quattro pubblici alla pari: persone in sedia a rotelle, persone con difficoltà di movimento,
 accompagnatori e caregiver, pubblico generale curioso. Telefono e computer alla pari.
+Regola di priorità: si progetta sul caso più vincolato; lo spettacolo è uno strato che si può ridurre.
 
 ## Il problema che il sito risolve per il visitatore
-*(da chiarire)*
+Chi ha difficoltà di movimento non sa prima se lungo la strada troverà gradini, marciapiedi senza
+scivolo o un ascensore della metro guasto: lo scopre sul posto, quando è troppo tardi.
+OpenAccessMap lo dice prima perché: (1) mostra ed evita gli ostacoli sui tratti a piedi;
+(2) usa solo mezzi e stazioni accessibili e segnala gli ascensori guasti nell'ultima ora;
+(3) calcola il percorso sulla velocità reale della persona.
 
 ## Cosa deve fare il visitatore (l'azione principale)
 **Calcolare un percorso.** Registrazione e onboarding servono a salvare preferenze e luoghi.
@@ -50,11 +55,11 @@ Piacciono: fruitful.com, ghost.ai, revolut.com, contralabs.com/creative-intellig
 | 1.1 Cos'è | chiaro | Pianificatore di percorsi accessibili a Milano; incarico = redesign frontend | repo + messaggio iniziale |
 | 1.2 Nome | chiaro | OpenAccessMap (definitivo? da confermare) | repo |
 | 1.4 Perché ora | chiaro | Progetto universitario assegnato da una docente e valutato: dare un approccio grafico nuovo al lavoro esistente per rendere l'app fruibile al pubblico | risposta giro 1 |
-| Cliente / chi approva | chiaro (parziale) | La docente (valutazione). Accordo del team backend: da chiarire | risposta giro 1 |
-| 2.1 Visitatore principale | parziale | Quattro pubblici alla pari: chi usa la sedia a rotelle, chi ha difficoltà di movimento, accompagnatori/caregiver, pubblico curioso. Criterio di priorità tra loro: da confermare (proposta: progettare sul caso più vincolato) | risposta giro 2 |
+| Cliente / chi approva | chiaro | La docente (valutazione). Rapporto col team: si usa il backend così com'è | risposte giri 1-3 |
+| 2.1 Visitatore principale | parziale | Quattro pubblici alla pari: chi usa la sedia a rotelle, chi ha difficoltà di movimento, accompagnatori/caregiver, pubblico curioso. Criterio: si progetta sul caso più vincolato (motorio/visivo); lo spettacolo è uno strato riducibile o disattivabile | risposta giro 2 + conferma giro 3 |
 | 2.3 Provenienza e dispositivo | parziale | Telefono e computer alla pari; provenienza da chiarire | risposta giro 2 |
-| 3.1 Problema del visitatore | da chiarire | | |
-| 3.2 Perché scegliere OAM | da chiarire | | |
+| 3.1 Problema del visitatore | chiaro | Non sapere prima se lungo la strada ci saranno gradini, marciapiedi senza scivolo o ascensori metro guasti: lo si scopre sul posto, troppo tardi | proposta confermata giro 3 |
+| 3.2 Perché scegliere OAM | chiaro | (1) mostra ed evita gli ostacoli sui tratti a piedi; (2) solo mezzi e stazioni accessibili, ascensori guasti segnalati nell'ultima ora; (3) percorso calcolato sulla velocità reale della persona | proposta confermata giro 3 |
 | 4.1 Azione principale | chiaro | Calcolare un percorso; la registrazione serve a salvare preferenze e luoghi | risposta giro 2 |
 | 5.1 Pagine obbligatorie | chiaro (parziale) | landing/copertina, home, login, registrazione + onboarding, mappa | messaggio iniziale |
 | 5.3 Foto/video propri | da chiarire | | |
@@ -64,6 +69,6 @@ Piacciono: fruitful.com, ghost.ai, revolut.com, contralabs.com/creative-intellig
 | 6.3 Quanto movimento | parziale | 3D + scroll animati richiesti; compatibilità con accessibilità da chiarire | messaggi |
 | 7.1 Budget | chiaro | 0 €: solo strumenti e servizi gratuiti | risposta giro 1 |
 | 7.2 Scadenza | parziale | Gennaio 2027 (giorno esatto da chiarire) | risposta giro 1 |
-| 7.4 Messa online | parziale | Online su hosting gratuito. Dove gira il backend (OTP ~6 GB RAM): da chiarire | risposta giro 2 |
+| 7.4 Messa online | parziale | Online su hosting gratuito. Backend: si usa solo quanto già sviluppato e dichiarato dal team (nessun endpoint nuovo atteso). Hosting del backend online: da valutare in fase 9 con opzioni gratuite; intanto calcolo reale in locale | risposte giri 2-3 |
 | 7.3 Chi mantiene | parziale | la persona (con Claude) per il frontend, il team per il backend | messaggio iniziale |
 | Design pattern | chiaro | obbligatori dove risolvono un problema reale | messaggio fase 1 |
