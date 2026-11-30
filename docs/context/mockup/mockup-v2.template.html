@@ -24,8 +24,10 @@
 .nav{display:flex;align-items:center;gap:var(--space-xs) var(--space-l)}
 .nav a{text-decoration:none;font-weight:var(--font-weight-medium);min-height:var(--target-min);display:inline-flex;align-items:center}
 .nav a:hover{text-decoration:underline}
-.menu-btn{display:none}
-@media (max-width:720px){.nav a:not(.btn){display:none}.menu-btn{display:inline-flex}}
+.btn.menu-btn{display:none}
+@media (max-width:720px){.nav a:not(.btn){display:none}.nav .btn-primary{display:none}.btn.menu-btn{display:inline-flex}}
+.hline .vline{display:none}
+@media (max-width:720px){.hline svg.diagram{display:none}.hline .vline{display:grid}}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--button-gap);min-height:var(--button-height);min-width:var(--button-min-width);padding-inline:var(--button-padding-inline);border-radius:var(--button-radius);font-weight:var(--button-font-weight);text-decoration:none;border:var(--button-border-width) solid transparent;transition:background-color var(--motion-duration-state) var(--motion-easing)}
 .btn-primary{background:var(--button-primary-bg);color:var(--button-primary-text)}
@@ -35,10 +37,10 @@
 
 /* ---- Copertina: plastico a tutta larghezza + cartiglio ---- */
 .stage{position:relative;border-block:var(--border-width-control) solid var(--color-text)}
-.stage img{width:100%;height:clamp(30rem,70vh,46rem);object-fit:cover;object-position:50% 45%}
-.title-block{position:absolute;right:max(var(--space-page-inline),env(safe-area-inset-right,0px));bottom:var(--space-xl);width:min(34rem,44%);background:var(--color-surface);border:var(--border-width-control) solid var(--color-text);display:grid}
+.stage img{width:100%;height:clamp(36rem,80vh,50rem);object-fit:cover;object-position:50% 45%}
+.title-block{position:absolute;right:max(var(--space-page-inline),env(safe-area-inset-right,0px));bottom:var(--space-xl);width:min(32rem,42%);background:var(--color-surface);border:var(--border-width-control) solid var(--color-text);display:grid}
 .title-block .tb-main{padding:var(--space-l);display:grid;gap:var(--space-m)}
-.title-block h1{font-size:clamp(2rem,3.3vw,3.1rem);line-height:var(--line-height-display);text-wrap:balance}
+.title-block h1{font-size:clamp(1.9rem,2.7vw,2.7rem);line-height:var(--line-height-display);text-wrap:balance}
 .title-block .lede{color:var(--color-text-muted)}
 .title-block .actions{display:flex;flex-wrap:wrap;gap:var(--space-s)}
 .tb-data{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0;border-top:var(--border-width-control) solid var(--color-text)}
@@ -150,6 +152,13 @@
   <section class="hline" aria-labelledby="hline-title">
     <div class="hline-head"><h2 id="hline-title">La linea del percorso</h2><a class="skip-intro" href="#come">Salta l'introduzione</a></div>
     {{HLINE}}
+    <ol class="vline" aria-hidden="true">
+      <li class="walk"><span class="t">21:24</span><span class="rail"><span class="terminal">P</span></span><div class="body"><strong>Partenza</strong>
+        <ul class="elements"><li>{{SIGN_WATER}}<div><strong>Fontana</strong></div><span class="dist">38 m</span></li><li>{{SIGN_CURB}}<div><strong>Bordo alto</strong></div><span class="dist">414 m</span></li><li>{{SIGN_CAFE}}<div><strong>Bar</strong></div><span class="dist">743 m</span></li></ul></div></li>
+      <li class="transit"><span class="t">21:39</span><span class="rail"><span class="stop"></span></span><div class="body"><span class="badge">{{ICON_TRAM}}Tram 16</span><strong>C.so Magenta</strong></div></li>
+      <li class="walk"><span class="t">22:10</span><span class="rail"><span class="stop"></span></span><div class="body"><strong>V.le Molise</strong></div></li>
+      <li class="end"><span class="t">22:22</span><span class="rail"><span class="terminal">A</span></span><div class="body"><strong>Arrivo</strong></div></li>
+    </ol>
   </section>
 
   <ol class="chapters" id="come" aria-label="Come funziona">

@@ -30,9 +30,10 @@ map.on('load',()=>{
   ex.rec.transit.forEach(t=>{mk(stop,t.coords[0]);mk(stop,t.coords[t.coords.length-1]);});
   const end=(l)=>`<svg width="34" height="34"><circle cx="17" cy="17" r="15" fill="#1C2125" stroke="#fff" stroke-width="3"/><text x="17" y="23" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="16" fill="#fff">${l}</text></svg>`;
   mk(end('P'),ex.rec.walk[0][0]); const lw=ex.rec.walk[ex.rec.walk.length-1]; mk(end('A'),lw[lw.length-1]);
-  const obs='<svg width="36" height="36"><circle cx="18" cy="18" r="15" fill="#fff" stroke="#B8312F" stroke-width="4"/><path d="M18 9 26 24H10Z" fill="#1C2125"/></svg>';
-  const svc='<svg width="30" height="30"><rect x="4" y="4" width="22" height="22" fill="#2D5BA8" stroke="#fff" stroke-width="3"/><rect x="11" y="11" width="8" height="8" fill="#fff"/></svg>';
-  ex.rec.elements.forEach(e=>mk(e.kind==='obstacle'?obs:svc,[e.lon,e.lat]));
+  const obs='<svg width="46" height="46" viewBox="0 0 48 48"><path d="M24 2.5 46.5 44H1.5Z" fill="#fff" stroke="#B8312F" stroke-width="4" stroke-linejoin="round"/><svg x="11" y="17" width="26" height="26" viewBox="0 0 24 24"><path d="M13 11h10v11H13Z" fill="#1C2125"/><path d="M1 22h12" stroke="#1C2125" stroke-width="2" stroke-linecap="round"/><circle cx="7" cy="16.5" r="4.3" fill="none" stroke="#1C2125" stroke-width="2.2"/><circle cx="7" cy="16.5" r="1.2" fill="#1C2125"/></svg></svg>';
+  const pict={Fontana:'<path d="M2 5h10a5 5 0 0 1 5 5v1h-4v-1a1 1 0 0 0-1-1H2Z" fill="#fff"/><path d="M15 13.5c2 2.8 3.4 4.6 3.4 6.3a3.4 3.4 0 0 1-6.8 0c0-1.7 1.4-3.5 3.4-6.3Z" fill="#fff"/>',Bar:'<g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M16 11.5h1.5a2.5 2.5 0 0 1 0 5H15.5"/><path d="M8 3.5c-1 1.2 1 2 0 3.2M12 3.5c-1 1.2 1 2 0 3.2"/></g>'};
+  const svcFor=(n)=>`<svg width="38" height="38" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="5" fill="#2D5BA8" stroke="#fff" stroke-width="3"/><svg x="8" y="8" width="32" height="32" viewBox="0 0 24 24">${pict[n]||''}</svg></svg>`;
+  ex.rec.elements.forEach(e=>mk(e.kind==='obstacle'?obs:svcFor(e.name),[e.lon,e.lat]));
   if(mode==='cover'){ const w=ex.rec.walk[0]; const c=w[Math.floor(w.length*0.55)]; map.jumpTo({center:[c[0]+0.002,c[1]-0.0012],zoom:16.2,pitch:64,bearing:-62}); }
 });
 map.on('idle',()=>{window.idle=true});
