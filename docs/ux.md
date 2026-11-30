@@ -72,14 +72,14 @@ Ordine = ordine di lettura e di focus.
 
 | Pagina | Contenuti in ordine |
 |---|---|
-| **Copertina** | 1. Nome + frase del brief + due azioni "Calcola un percorso" e "Guarda un esempio reale" (visibili senza scorrere, anche senza 3D: M1). 2. Link "Salta l'introduzione". 3. Scena in 4 capitoli (§5). 4. Tre promesse: sui tratti a piedi il percorso prova ad aggirare gli ostacoli e mostra quelli che restano; mezzi e fermate non accessibili vengono evitati e le stazioni con ascensori fuori servizio sono segnalate secondo gli ultimi dati ATM; orari e durata sulla tua velocità. 5. Da dove vengono i dati: OpenStreetMap, ATM, OpenTripPlanner, OpenRouteService. 6. Esempi reali in evidenza (accesso diretto ai 6). 7. Il progetto in breve → Il progetto. 8. Piè di pagina. |
+| **Copertina** | 1. Nome + frase del brief + due azioni "Calcola un percorso" e "Guarda un esempio reale" (visibili senza scorrere, anche senza 3D: M1). 2. Link "Salta l'introduzione". 3. Scena in 4 capitoli (§5). 4. Tre promesse: sui tratti a piedi il percorso prova ad aggirare gli ostacoli e mostra quelli che restano; mezzi e fermate non accessibili vengono evitati nel calcolo; orari e durata sulla tua velocità. 5. Da dove vengono i dati: OpenStreetMap, ATM, OpenTripPlanner, OpenRouteService. 6. Esempi reali in evidenza (accesso diretto ai 6). 7. Il progetto in breve → Il progetto. 8. Piè di pagina. |
 | **Esempi reali** | 1. Titolo + una riga: "Percorsi reali calcolati ora dal sistema, senza account." 2. Sei schede (§2.4). 3. Invito: "Vuoi usare i tuoi indirizzi? Crea un account". |
 | **Accedi** | 1. Titolo. 2. Username, password, "Accedi". 3. "Non hai un account? Registrati". 4. "Senza account puoi guardare un esempio reale". |
 | **Registrati** | 1. Titolo + cosa si ottiene (preferiti salvati nell'account). 2. Username, email, password. 3. Tipo di difficoltà (facoltativo, spiegato). 4. "Crea account". 5. Link informativa privacy. 6. "Hai già un account? Accedi". |
 | **Benvenuto** | Percorso guidato (§6). |
 | **Pianifica** | 0. Se non vuote: ultime ricerche (S3) in forma compatta in cima, per ripartire in un tocco. 1. Profilo attivo (S5) se esiste. 2. Partenza. 3. Arrivo (ognuno: indirizzo o preferito, salva come preferito). 4. Anteprima mappa con i due indirizzi in testo (M14). 5. Come ti muovi: sedia a rotelle, senza mezzi pubblici, velocità. 6. "Calcola il percorso". 7. Preferiti (elenco). |
 | **Calcolo** (stato) | Stato di attesa sopra il modulo, che resta visibile e non modificabile; dopo 15 s messaggio e "Annulla" (§7.5). |
-| **Risultato** | 1. Riassunto: da → a, durata totale, ora di arrivo [FASE 4: calcolabile da `resultData`]. 2. Avvisi: stazioni con accessibilità non garantita (prima di tutto il resto, se presenti). 3. Riepilogo parametri + "Modifica ricerca" (M15). 4. Mappa 2D ⇄ 3D, fondo mappa (M5, M16, S1). 5. Tappe (M6). 6. Ostacoli, facilitatori, servizi, stazioni (M7). 7. Stampa (S6). In modalità esempio: banner "Esempio reale con parametri fissi" e "Prova con i tuoi indirizzi" al posto di "Modifica ricerca". |
+| **Risultato** | 1. Riassunto: da → a, durata totale, ora di arrivo [FASE 4: calcolabile da `resultData`]. 2. Avvisi: ostacoli che restano sul percorso e, finché il bug n. 6 del backend non è corretto, la nota "Stato degli ascensori non disponibile: le fermate non accessibili sono comunque evitate nel calcolo". 3. Riepilogo parametri + "Modifica ricerca" (M15). 4. Mappa 2D ⇄ 3D, fondo mappa (M5, M16, S1). 5. Tappe (M6). 6. Ostacoli, facilitatori, servizi, stazioni (M7). 7. Stampa (S6). In modalità esempio: banner "Esempio reale con parametri fissi" e "Prova con i tuoi indirizzi" al posto di "Modifica ricerca". |
 | **Il progetto** | Cosa fa e cosa non fa, da dove vengono i dati e ogni quanto si aggiornano (stato ascensori: ogni ora in produzione con lo scheduler del team; l'interfaccia non riceve l'ora dell'ultimo aggiornamento, vedi `backend.md`), team e Politecnico, limiti noti (solo Milano, un solo itinerario, dati OSM incompleti). |
 | **Accessibilità** | Interruttore "Riduci effetti", dichiarazione di accessibilità, limiti noti (es. mappa folium se si usa il ripiego), contatto. |
 | **Privacy e crediti** | Dati raccolti (username, email, password; tipo di difficoltà facoltativo, che è un **dato relativo alla salute**, categoria particolare GDPR, raccolto solo con consenso esplicito e dedicato), finalità, a chi scrivere per rettifica o cancellazione (oggi non possibili dall'interfaccia), dati nel dispositivo e come cancellarli, solo cookie di sessione, crediti e licenze. |
@@ -274,7 +274,7 @@ Principi:
 |---|---|---|---|---|---|
 | 1 | **Il problema lo scopri sul posto** | Un gradino senza scivolo o un ascensore della metro fermo si scoprono quando ci sei davanti. | Avanza su un marciapiede e si ferma davanti a un bordo senza scivolo; più avanti, l'ascensore di una stazione è spento. | Solo scorrimento. | Immagine fissa dell'omino fermo davanti al bordo + stesso titolo e testo. |
 | 2 | **Scegli dove vai e come ti muovi** | Partenza, arrivo, sedia a rotelle sì o no, mezzi pubblici sì o no, la tua velocità da 0,5 a 10 km/h. | Due spilli compaiono sulla città (partenza e arrivo); l'omino imposta il passo. | [ASSUNZIONE, facoltativa] due pulsanti "In sedia a rotelle" / "A piedi" cambiano l'omino; la scena non dipende da essi. | Immagine con i due punti e i tre parametri scritti in chiaro. |
-| 3 | **Ostacoli evitati, stazioni verificate** | Sui tratti a piedi il percorso prova ad aggirare gli ostacoli mappati in OpenStreetMap e mostra quelli che restano; mezzi e fermate non accessibili vengono evitati; le stazioni con ascensori fuori servizio sono segnalate. | La città si separa in strati (strade, mezzi, ostacoli, facilitatori); il percorso si disegna e devia attorno a un ostacolo; la stazione mostra "accessibile". | Solo scorrimento. Le etichette degli strati sono testo vero, non disegnato nel 3D. | Immagine degli strati separati, con le etichette come testo. |
+| 3 | **Gli ostacoli, prima di partire** | Sui tratti a piedi il percorso prova ad aggirare gli ostacoli mappati in OpenStreetMap e ti mostra quelli che restano; mezzi e fermate non accessibili vengono evitati nel calcolo. | La città si separa in strati (strade, mezzi, ostacoli, facilitatori, servizi); il percorso si disegna e devia attorno a un ostacolo; un ostacolo che resta viene mostrato con la sua scheda. | Solo scorrimento. Le etichette degli strati sono testo vero, non disegnato nel 3D. | Immagine degli strati separati, con le etichette come testo. |
 | 4 | **Arrivi, sui tuoi tempi** | Orari e durata calcolati alla tua velocità. Prova con un esempio reale o con i tuoi indirizzi. | Arriva a destinazione. | Punto d'uscita: le due azioni ripetute ("Calcola un percorso", "Guarda un esempio reale"). | Immagine dell'arrivo + le due azioni. |
 
 Come si salta la scena:
@@ -447,8 +447,9 @@ Fonte: estratta dal ponte (ADR-002) [VERIFICATO con spike]. **Stato delle stazio
 
 - Gruppi con titolo e numero: "Stazioni (2)", "Ostacoli (5)", "Facilitatori (3)", "Servizi
   lungo il percorso (4)".
-- Stazioni prima di tutto: "Sali a … : accessibile" o "Scendi a … : accessibilità non
-  garantita" + "Lo stato degli ascensori viene dagli ultimi dati ATM disponibili."
+- Fermate di salita e discesa prima di tutto: "Sali a …", "Scendi a …" con la nota "Stato
+  dell'ascensore non disponibile" (finché il bug n. 6 non è corretto). Quando il backend fornirà
+  uno stato affidabile: "accessibile" o "accessibilità non garantita", con la fonte (dati ATM).
 - Ogni elemento: nome, categoria (es. "Bordo marciapiede"), descrizione, "Apri in Street View
   (nuova scheda)", "Mostra sulla mappa".
 - Vuoto: "Nessun ostacolo segnalato lungo i tratti a piedi. I dati vengono da OpenStreetMap e
@@ -490,7 +491,7 @@ Fonte: estratta dal ponte (ADR-002) [VERIFICATO con spike]. **Stato delle stazio
 |---|---|---|---|
 | Errore di campo | Sotto il campo | collegato con `aria-describedby` | Finché non si corregge |
 | Errore di compito (calcolo, accesso) | Sopra il modulo | `alert`, focus sul messaggio | Finché non si riprova |
-| Avviso (stazione non garantita, preferito non eliminabile) | Nel contesto | testo statico | Permanente |
+| Avviso (stato ascensore non disponibile, preferito non eliminabile) | Nel contesto | testo statico | Permanente |
 | Conferma ("Logout effettuato", preferito salvato) | In cima al contenuto | `status` | Fino al cambio pagina; mai a scomparsa temporizzata |
 | Stato di sistema (backend spento) | Pagina o riquadro | `status` | Finché vale |
 
@@ -600,8 +601,8 @@ senza scuse ripetute, punti esclamativi o battute. Si promette solo ciò che i d
 | **Ostacolo** | Elemento che può impedire il passaggio (tipo "Barriera" del backend) | barriera architettonica (solo in Il progetto) |
 | **Facilitatore** | Elemento che aiuta a passare (tipo "Facilitatore" del backend) | — |
 | **Servizio** | Elemento utile lungo il percorso, es. bagno, fontana (tipo "Infrastruttura") [ASSUNZIONE: nome da validare col team] | infrastruttura |
-| **Accessibile** | Stazione non segnalata come inaccessibile negli ultimi dati ATM (non è una garanzia) | garantito, a norma |
-| **Accessibilità non garantita** | Stazione segnalata inaccessibile o con ascensore fuori servizio negli ultimi dati ATM | inaccessibile, chiusa |
+| **Stato dell'ascensore non disponibile** | Oggi per ogni fermata (bug n. 6 del backend) | accessibile, garantito |
+| **Accessibile / Accessibilità non garantita** | Solo quando il backend fornirà uno stato affidabile per fermata, con la fonte (dati ATM) | a norma, inaccessibile, chiusa |
 | **Sedia a rotelle** (domanda), **in carrozzina** (tappa) | Parametro `wheelchair` | disabile, ♿ da solo |
 | **Senza mezzi pubblici** | Parametro `on_foot` | solo a piedi (escluderebbe chi usa la carrozzina) |
 | **Velocità** | km/h, con virgola decimale | walk speed, m/s |
@@ -628,7 +629,7 @@ caselle; "Clicca qui".
 | Dopo 15 s | "Ci vuole più del solito: il servizio dei mezzi potrebbe essere in avvio. Puoi aspettare o annullare." |
 | Annullato | "Calcolo annullato. I dati sono ancora nel modulo." |
 | Riepilogo parametri | "In sedia a rotelle · Con i mezzi pubblici · 3,5 km/h · Richiesto alle 15:28" |
-| Stazione | "Scendi a Duomo: accessibilità non garantita. Lo stato degli ascensori viene dagli ultimi dati ATM disponibili." |
+| Fermata | "Scendi a Duomo M1 M3. Stato dell'ascensore non disponibile: le fermate non accessibili sono già escluse dove possibile nel calcolo." |
 | Preferiti vuoti | "Non hai ancora preferiti. Cerca un indirizzo e spunta «Salva come preferito» prima di calcolare." |
 | Ultime ricerche vuote | "Qui troverai le ultime 5 ricerche fatte da questo dispositivo." |
 | Ostacoli vuoti | "Nessun ostacolo segnalato lungo i tratti a piedi. I dati vengono da OpenStreetMap e possono essere incompleti." |

@@ -17,9 +17,9 @@ impone `/login`, `/signup`, `/dashboard`, `/debug-route`.
 OpenAccessMap
 ├── Copertina (landing) ......................... pubblico, Esperienza → Persuadere
 │   ├── 1. Scena 3D a scorrimento, 4 capitoli con l'omino (M13)
-│   │      il problema → scegli dove vai e come ti muovi → ostacoli evitati e stazioni verificate → arrivo
+│   │      il problema → scegli dove vai e come ti muovi → gli ostacoli, prima di partire → arrivo
 │   ├── 2. Azioni: "Calcola un percorso" · "Guarda un esempio reale" (M1)
-│   ├── 3. Tre promesse (ostacoli evitati, mezzi e ascensori accessibili, tua velocità)
+│   ├── 3. Tre promesse (ostacoli aggirati dove possibile e mostrati, mezzi e fermate non accessibili evitati, tua velocità)
 │   ├── 4. Da dove vengono i dati (OSM, ATM, OpenTripPlanner, OpenRouteService): credibilità
 │   ├── 5. Esempi reali in evidenza (accesso diretto ai 6 percorsi) (M8)
 │   ├── 6. Il progetto in breve (Politecnico, team, open source) → pagina Il progetto

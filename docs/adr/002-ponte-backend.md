@@ -55,8 +55,11 @@ Pacchetto Python nuovo `bridge/` alla radice del fork (nessun file di `app/` toc
 5. **Isolamento degli errori**: la registrazione in `RecordingMap` è racchiusa in `try/except`
    e chiama sempre `super()`: un errore del ponte non rompe il backend (anche `/classic`, che usa
    la stessa classe sostituita nel processo).
-6. **CSRF**: i POST di `/api/v1` accettano solo `Content-Type: application/json` con intestazione
-   `X-OAM-Client: 1` (un modulo di un altro sito non può inviarli senza CORS).
+6. **CSRF**: i POST di `/api/v1` restano **form-encoded** (le viste originali leggono
+   `request.form`: un corpo JSON le svuoterebbe) e richiedono l'intestazione `X-OAM-Client: 1`,
+   più il controllo di `Origin` quando presente. Un modulo HTML di un altro sito non può impostare
+   intestazioni proprie; un `fetch` da un'altra origine che la aggiunge scatena un preflight CORS
+   che il ponte non approva mai.
 7. **Limiti noti**: lo stato della stazione è calcolato dentro `aggiungiMezzoPubblico` leggendo un
    file e non passa negli argomenti (oltre al bug n. 6): M7 mostra "stato non disponibile". Le
    barriere evitate dai ricalcoli ORS non sono osservabili: S4 non è realizzabile con il ponte.

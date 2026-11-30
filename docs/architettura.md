@@ -295,6 +295,11 @@ percorso, omino), senza effetti aggiuntivi.
 ## 11-bis. Ordine degli incrementi (fase 7)
 Prima il rischio, poi la vista:
 1. **Ponte** + test contro il backend reale + `health` (rischio maggiore, sblocca tutto).
+   Condizioni di chiusura (oggi coerenti ma non ancora dimostrate): due calcoli concorrenti
+   ricevono ciascuno i propri dati; registrazione + accesso automatico nella stessa richiesta del
+   ponte; `/classic` montato con prefisso condivide la sessione; un POST form senza
+   `X-OAM-Client` è rifiutato e uno con l'intestazione raggiunge la vista; invarianti di
+   registrazione verificati sui 6 esempi; test eseguiti anche con Python 3.10.
 2. **Scheletro frontend**: dominio, porte, adattatori, facciata con test Vitest.
 3. **Risultato** via **Esempi** (nessun login): mappa 2D, tappe, elementi → T1 misurabile.
 4. **Pianifica + calcolo** con tutti gli stati (M2, M3, M4, M11, M14, M15).
@@ -312,6 +317,6 @@ Ogni incremento chiude con: test verdi, axe, foto a 390 e 1440, `ops/compat-chec
 | Bug del backend sullo stato delle stazioni | segnalato (`richieste-al-backend.md` n. 6); interfaccia onesta |
 | Python 3.10 nel Docker del team, 3.13 in sviluppo | ponte compatibile 3.10, test con `uv python install 3.10` |
 | Segreto di sessione predefinito del backend (`dev-secret-key-change-me`) | `bridge/wsgi.py` non parte fuori dallo sviluppo senza `FLASK_SECRET_KEY` |
-| CSRF sui POST del ponte (cookie senza `SameSite`) | solo JSON con intestazione `X-OAM-Client` (ADR-002 regola 6) |
+| CSRF sui POST del ponte (cookie senza `SameSite`) | corpo form-encoded + intestazione obbligatoria `X-OAM-Client` + controllo `Origin` (ADR-002 regola 6) |
 | Calcoli concorrenti che si scambiano dati | ricevitore unico dei segnali + `ContextVar`, test di concorrenza (ADR-002 regola 1) |
 | Tempi (gennaio 2027) | incrementi verticali in ordine di rischio; Could e alcune Should sacrificabili |

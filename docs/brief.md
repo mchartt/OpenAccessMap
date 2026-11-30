@@ -103,7 +103,7 @@ registrazione con percorso guidato, mappa con vista 3D del percorso. Prima la UX
 | 2.3 Provenienza | assunzione approvata | Link diretto, presentazione, QR | conferma brief |
 | 2.4 Lingua | chiaro | Italiano | conferma brief |
 | 3.1 Problema | chiaro | Ostacoli e ascensori guasti scoperti solo sul posto | giro 3 |
-| 3.2 Perché OAM | chiaro | Ostacoli evitati; mezzi e fermate non accessibili evitati, ascensori fuori servizio segnalati (ultimi dati ATM); velocità reale (formulazione precisata in fase 3 sul codice) | giro 3 |
+| 3.2 Perché OAM | chiaro | Ostacoli aggirati dove possibile e mostrati; mezzi e fermate non accessibili evitati (stato per fermata non disponibile per il bug n. 6); velocità reale (formulazione precisata nelle fasi 3-4 sul codice) | giro 3 |
 | 4.1 Azione principale | chiaro | Calcolare un percorso | giro 2 |
 | 5.1 Pagine | chiaro | Landing, home, accesso, registrazione + onboarding, mappa 3D | messaggio iniziale |
 | 5.2-5.3 Contenuti e asset | chiaro | Dati reali del backend; video Higgsfield se gratis o generati da noi; immagini nostre; no AI slop | conferma brief |
