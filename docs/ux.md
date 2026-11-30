@@ -653,9 +653,9 @@ verificata nei dati, `docs/memoria/esempi-reali.md`).
 
 Ancora aperte:
 1. **Area di Milano** per marcare "fuori area": dall'estensione dei dati OSM/GTFS del backend (fase 4, non è una domanda per la persona).
-2. **Sedia a rotelle predefinita** quando alla registrazione si sceglie "Nessuna" (persona).
-3. **Tipo di difficoltà**: scelte, valore predefinito "Preferisco non indicarlo", cosa si invia in `mobility_problem`, a cosa serve per il team (persona; finalità da chiedere al team per l'informativa).
-4. **Omino**: in carrozzina, a piedi o variabile (persona, fase 5).
+2. ~~Sedia a rotelle predefinita~~ → No con "Nessuna", Sì altrimenti (decisa 2026-11-30).
+3. Tipo di difficoltà: scelte e predefinito "Preferisco non indicarlo" decisi; **finalità del dato per il team ancora da chiedere** (serve all'informativa).
+4. ~~Omino~~ → cambia nel capitolo 2 secondo come si sceglie di muoversi (decisa 2026-11-30).
 5. **Rettifica e cancellazione** dell'account e del dato sulla salute: oggi impossibili dall'interfaccia; a chi scrivere (team).
 6. **"Facilitatore" e "Servizio"**: termini da validare nei test di usabilità (alternativa: "aiuto").
 

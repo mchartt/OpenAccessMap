@@ -11,8 +11,8 @@
 - [x] 0. Setup strumenti e ambiente (fork, remote, branch, stack locale, tooling sync/compatibilità)
 - [x] 1. Idea chiarita (`intervista-idea`): brief del redesign
 - [x] 2. Obiettivi (`obiettivi-sito`)
-- [~] 3. Tipologia e UX (`tipologia-sito`, `esperto-ux`): mappa pagine, onboarding, percorsi
-- [ ] 4. Architettura e tecnologia (`architettura-sito`): dove vive il frontend, adapter, 3D
+- [x] 3. Tipologia e UX (`tipologia-sito`, `esperto-ux`): mappa pagine, onboarding, percorsi
+- [~] 4. Architettura e tecnologia (`architettura-sito`): dove vive il frontend, adapter, 3D
 - [ ] 5. Design (`design-sito`)
 - [ ] 6. Asset (`crea-asset`)
 - [ ] 7. Costruzione (`costruisci-sito` / `sito-film`)
@@ -21,10 +21,10 @@
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
 
 ## Fase corrente
-Fase 3: cancello superato (revisione in `docs/revisioni/fase3-2026-11-30.md`); in attesa di 3 risposte della persona per chiudere.
+Fase 4 (architettura) in corso.
 
 ## Prossima azione
-Risposte della persona su: sedia a rotelle predefinita con "Nessuna", contenuto di `mobility_problem`, omino della scena. Poi chiudere fase 3 e aprire fase 4 (architettura, ADR, adattatore).
+`docs/architettura.md` + ADR in `docs/adr/`, cancello `revisore-ingegneria`.
 
 ## Domande aperte
 - Il redesign deve sostituire l'interfaccia servita da Flask o affiancarla? (fase 4)

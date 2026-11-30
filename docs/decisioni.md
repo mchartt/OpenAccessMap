@@ -4,6 +4,9 @@ Ogni decisione importante, anche quelle delegate ("decidi tu"). Le più recenti 
 
 | Data | Fase | Decisione | Alternative scartate | Motivo | Chi ha deciso |
 |---|---|---|---|---|---|
+| 2026-11-30 | 3 | Sedia a rotelle predefinita: No se alla registrazione si sceglie "Nessuna", Sì negli altri casi | Sempre Sì come il backend | Rispetta la risposta data; il backend riceve comunque un valore esplicito | Persona |
+| 2026-11-30 | 3 | Tipo di difficoltà: Motoria, Visiva, Uditiva, Multiple, Altre, Nessuna, "Preferisco non indicarlo" (predefinito: campo vuoto, nessun consenso richiesto) | Campo testo libero; nessun predefinito | Dato sulla salute, minimizzazione GDPR | Persona |
+| 2026-11-30 | 3 | Omino della copertina che cambia nel capitolo 2 secondo come si sceglie di muoversi | Solo carrozzina; solo a piedi | Mostra i 4 pubblici e che il percorso si adatta | Persona |
 | 2026-11-30 | 3 | Account = pagina semplice (username, email in sola lettura, impostazioni del dispositivo, Esci), non pannello | Pannello a comparsa | Più accessibile da tastiera e lettore di schermo; poche informazioni modificabili | Claude (delegata) |
 | 2026-11-30 | 3 | Se il sistema chiede movimento ridotto, il sito non riattiva gli effetti da solo; l'utente può farlo in modo esplicito da Accessibilità, con avviso | Bloccare sempre; ignorare la preferenza | Rispetta la scelta di sistema senza togliere controllo | Claude (delegata) |
 | 2026-11-30 | 3 | Errori: niente testo tecnico visibile; "Copia dettagli per la segnalazione" copia il solo messaggio del backend senza traceback | Mostrare il traceback; nascondere tutto | Utile al team per segnalazioni, nessun rumore per l'utente | Claude (delegata) |
