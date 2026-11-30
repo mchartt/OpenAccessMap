@@ -3,6 +3,7 @@
 - **Modalità**: professionale (`sito-professionale`: ADR, requisiti misurabili, test prima del codice, revisori a ogni cancello)
 - **Dove si lavora**: spazio di lavoro cloud Claude, ambiente `openaccessmap`
 - **Repository GitHub**: fork https://github.com/mchartt/OpenAccessMap, branch `feature/frontend-redesign`
+  (sessione cloud del 2026-11-30 sera: lavoro su `claude/gifted-mayer-ewj8sp`, partito da `feature/frontend-redesign`, con PR in bozza verso di essa)
 - **Upstream**: https://github.com/Alberto-Pini-Polimi/OpenAccessMap (sola lettura)
 - **Partito da una ricetta?**: no
 - **Vincolo permanente**: backend non modificabile; compatibilità continua con upstream (vedi `CLAUDE.md`)
@@ -15,18 +16,37 @@
 - [x] 4. Architettura e tecnologia (`architettura-sito`): dove vive il frontend, adapter, 3D
 - [x] 5. Design (`design-sito`)
 - [x] 6. Asset (`crea-asset`)
-- [ ] 7. Costruzione (`costruisci-sito` / `sito-film`)
+- [ ] 7. Costruzione (`costruisci-sito` / `sito-film`) — IN CORSO: incrementi 1-3 fatti su 7
 - [ ] 8. Verifica (`verifica-sito`)
 - [ ] 9. Messa online (`deploy-sito`): da chiarire se previsto
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
 
 ## Fase corrente
-Fase 6 chiusa: asset pronti (`docs/asset.md`, `asset/manifest.json`). Prossima: fase 7, costruzione.
+Fase 7 in corso (`docs/architettura.md` §11-bis):
+- [x] 1. Ponte `bridge/` + test contro il backend reale: 21/21 (anche Python 3.10); tutte le condizioni
+  di chiusura dimostrate (concorrenza, registrazione + accesso automatico, `/classic` con sessione
+  condivisa, guardia `X-OAM-Client`/`Origin`, invarianti sui 6 esempi).
+- [x] 2. Scheletro frontend `frontend/` (Astro 7.4 + React 19 + TS 6, versioni bloccate): dominio con
+  invarianti, porte, adattatori del ponte, facciata; Vitest su fixture registrate dal ponte reale.
+- [x] 3. Risultato via Esempi: `/esempi/`, `/esempi/1..6/` (mappa MapLibre gesso, Linea del percorso,
+  segnali, stati di attesa ed errore, ripiego folium); copertina statica provvisoria; 404.
+- [ ] 4. Pianifica + calcolo con tutti gli stati (M2, M3, M4, M11, M14, M15)
+- [ ] 5. Accesso, registrazione, Benvenuto (M9, M10)
+- [ ] 6. Home dell'app: preferiti, ultime ricerche, profili (S3, S5)
+- [ ] 7. Vista 3D (S1, S2) — prima voce della linea di taglio
+- [ ] in parallelo: copertina con scena 3D e capitoli (M13); menu telefono a pannello; «Riduci effetti»;
+  pagine Il progetto, Accessibilità, Privacy
+Revisioni di metà fase (revisore-ingegneria + critico-design) lanciate dopo l'incremento 3:
+rapporti in `docs/revisioni/fase7-*.md`.
 
 ## Prossima azione
-Fase 7 (`costruisci-sito`, percorso professionale): incremento 1 = ponte Python + test contro il backend reale con le condizioni di chiusura di `docs/architettura.md` §11-bis; poi scheletro Astro + React + TS (font Fontsource, token, sprite).
+Applicare i rilievi bloccanti/materiali delle revisioni di metà fase 7, poi incremento 4 (Pianifica).
+Avvio in sviluppo: `ops/dev-up.sh` (OTP + backend :5000), `ops/bridge-up.sh` (ponte + sito :5100),
+`cd frontend && npm run build` (il ponte serve `frontend/dist`) oppure `npm run dev` (proxy verso :5100).
 
 ## Domande aperte
+- Nomi degli indirizzi delle pagine scelti in italiano (`/esempi/`, `/pianifica/`, `/accedi/`,
+  `/registrati/`, `/benvenuto/`, `/progetto/`, `/accessibilita/`, `/privacy/`): confermare.
 - Il redesign deve sostituire l'interfaccia servita da Flask o affiancarla? (fase 4)
 - Endpoint JSON del percorso: proporlo al team (bozza in `docs/memoria/richieste-al-backend.md`);
   chi lo comunica e quando? (fase 4)
@@ -43,6 +63,10 @@ Fase 7 (`costruisci-sito`, percorso professionale): incremento 1 = ponte Python 
 Speso finora: 0 €. Servizi usati: OpenRouteService (piano gratuito, chiave della persona).
 
 ## Registro sessioni
+- 2026-11-30 (sera, cloud): fase 7 aperta; incrementi 1-3; `superdesign` non utilizzabile (login
+  impossibile senza browser nella sessione cloud): UI scritta direttamente seguendo il mockup v3
+  approvato con il metodo `frontend-design`; ORS gratuito al limite (429) durante i test: gestito come
+  servizio esterno.
 - 2026-11-30: fasi 5 e 6 chiuse: mockup v3 e design system 2.0 approvati; asset prodotti da dati reali e disegnati (0 €), Remotion tagliato come da linea approvata.
 - 2026-11-30: fase 5: Plastico scelto; design system 1.0 → 2.0 (segnali da cartello); critica dei cancelli 5/5b (5 con correzioni, 5b non passava) e correzioni applicate; pittogrammi v2; mockup v1 → v3 su dati reali.
 - 2026-11-30: fase 5 aperta: concept Plastico, Segnaletica, Ora blu; critica indipendente; Plastico rivisto (Linea del percorso, marcatori, Atkinson Hyperlegible, 3D in MapLibre).
