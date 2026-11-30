@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="node_modules/maplibre-gl/dist/maplibre-gl.css">
+<style>html,body,#m{margin:0;height:100%}</style></head><body><div id="m"></div>
+
+<script type="module">
+import * as M from "./node_modules/maplibre-gl/dist/maplibre-gl.mjs"; const maplibregl=M.default||M;
+const map=new maplibregl.Map({container:'m',style:'https://tiles.openfreemap.org/styles/liberty',center:[9.1916,45.4641],zoom:16.4,pitch:62,bearing:-25,canvasContextAttributes:{preserveDrawingBuffer:true}});
+map.on('load',()=>{const layers=map.getStyle().layers.filter(l=>l.type==='fill-extrusion').map(l=>l.id);window.info={layers};
+ map.addSource('r',{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:[[9.1855,45.4655],[9.1890,45.4648],[9.1916,45.4641]]}}});
+ map.addLayer({id:'r',type:'line',source:'r',paint:{'line-color':'#ff2d55','line-width':8}});});
+map.on('idle',()=>{window.idle=true;try{const f=map.queryRenderedFeatures({layers:(window.info||{layers:[]}).layers});window.info.nb=f.length;window.info.h=[...new Set(f.map(x=>x.properties.render_height||x.properties.height))].slice(0,15);}catch(e){window.info.err=e.message}});
+</script></body></html>
