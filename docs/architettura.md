@@ -6,7 +6,7 @@ verificati in `docs/memoria/`. Decisioni significative negli ADR (`docs/adr/`).
 ## 1. Tecnologia in breve
 | Decisione | Scelta | ADR |
 |---|---|---|
-| Frontend | Astro (statico) + isole React + TypeScript; contenuti con schemi zod | 001 (proposta) |
+| Frontend | Astro (statico) + isole React + TypeScript; contenuti con schemi zod | 001 (accettata) |
 | Accesso al backend | Ponte Python nel fork che esegue le viste originali e registra la mappa | 002 |
 | Servizio e indirizzi | Un solo processo e una sola origine: `/api/v1` ponte, `/classic` interfaccia attuale, resto frontend | 003 |
 | Mappe | MapLibre GL + tile OpenFreeMap (2D e 3D); folium del backend come ripiego | 004 |

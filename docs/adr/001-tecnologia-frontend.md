@@ -1,6 +1,6 @@
 # ADR-001: Frontend in Astro con isole React e TypeScript
 
-- **Stato**: proposta (da approvare dalla persona)
+- **Stato**: accettata (persona, 2026-11-30)
 - **Data**: 2026-11-30
 - **Chi decide**: la persona, su proposta di Claude
 
