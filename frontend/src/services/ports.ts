@@ -33,11 +33,21 @@ export interface Auth {
 }
 /** Lettura dal backend; la creazione avviene SOLO durante plan() (vincolo del backend). */
 export interface Favourites {
-  list(): Promise<Result<Favourite[], BackendError>>;
+  list(signal?: AbortSignal): Promise<Result<Favourite[], BackendError>>;
 }
 /** Archivio del dispositivo (preferenze, profili, ultime ricerche, memento). */
 export interface LocalStore<T> {
   get(): T | null;
   set(v: T): void;
   clear(): void;
+}
+
+/** Insieme delle porte che la facciata richiede. Gli adattatori concreti (ponte oggi, endpoint
+ *  JSON del team domani) le implementano; la facciata non conosce nessun adattatore. */
+export interface ServicePorts {
+  routes: RouteSource;
+  examples: Examples;
+  geocoder: Geocoder;
+  auth: Auth;
+  favourites: Favourites;
 }

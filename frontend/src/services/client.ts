@@ -1,11 +1,18 @@
 /** Punto d'ingresso unico dei servizi nel browser (nessun Singleton nascosto: si importa da qui). */
 import { createFacade, type Facade } from "./index";
 import { createBridgeServices } from "./adapters/bridge";
-import { memoryStore } from "./adapters/local/storage";
-import type { RouteRequest } from "@/domain/routeRequest";
+import { browserStore } from "./adapters/local/storage";
+import { routeDraftSchema } from "@/domain/routeRequest";
+
+/** Chiave del memento: in `sessionStorage`, sopravvive al passaggio da /accedi/ (M4) e
+ *  sparisce chiudendo la scheda (gli indirizzi non restano sul dispositivo). */
+export const MEMENTO_KEY = "oam.memento.v1";
 
 let facade: Facade | null = null;
 export function services(): Facade {
-  facade ??= createFacade({ ...createBridgeServices(), memento: memoryStore<RouteRequest>() });
+  facade ??= createFacade({
+    ...createBridgeServices(),
+    memento: browserStore(MEMENTO_KEY, routeDraftSchema, () => window.sessionStorage),
+  });
   return facade;
 }

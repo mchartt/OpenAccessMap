@@ -60,6 +60,41 @@ describe("RouteRequest", () => {
       error: "from_label_empty",
     });
     expect(makeRouteRequest({ ...base, saveTo: "Lavoro" }, MILANO, ["casa"]).ok).toBe(true);
+    expect(makeRouteRequest({ ...base, saveFrom: "Casa", saveTo: " casa" }, MILANO, [])).toEqual({
+      ok: false,
+      error: "labels_equal",
+    });
+  });
+  it("velocità e luoghi invalidi non producono una richiesta", () => {
+    const base = { from: p(45.46, 9.19), to: p(45.47, 9.2) };
+    expect(makeRouteRequest({ ...base, profile: { ...profile, speedKmh: 0 } }, MILANO, [])).toEqual(
+      { ok: false, error: "speed_invalid" },
+    );
+    expect(
+      makeRouteRequest({ ...base, from: { ...base.from, label: " " }, profile }, MILANO, []),
+    ).toEqual({ ok: false, error: "from_invalid" });
+  });
+  it("valori limite dell'area: sul bordo dentro, appena fuori no", () => {
+    const edge = makeRouteRequest(
+      { from: p(MILANO.south, MILANO.west), to: p(45.47, 9.2), profile },
+      MILANO,
+      [],
+    );
+    expect(edge.ok).toBe(true);
+    const out = makeRouteRequest(
+      { from: p(45.47, 9.2), to: p(MILANO.north + 1e-5, 9.2), profile },
+      MILANO,
+      [],
+    );
+    expect(out).toEqual({ ok: false, error: "to_out_of_area" });
+  });
+  it("etichette ripulite dagli spazi nella richiesta validata", () => {
+    const r = makeRouteRequest(
+      { from: p(45.46, 9.19), to: p(45.47, 9.2), profile, saveTo: "  Duomo " },
+      MILANO,
+      [],
+    );
+    expect(r.ok && r.value.saveTo).toBe("Duomo");
   });
 });
 

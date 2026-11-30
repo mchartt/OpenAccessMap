@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { err, ok, type Result } from "./result";
 
 export interface LatLon {
@@ -37,3 +38,11 @@ export function isInArea(p: LatLon, a: Area): boolean {
 
 export const samePoint = (a: LatLon, b: LatLon): boolean =>
   Math.abs(a.lat - b.lat) < 1e-6 && Math.abs(a.lon - b.lon) < 1e-6;
+
+export const placeSchema = z.object({
+  label: z.string().trim().min(1),
+  lat: z.number().min(-90).max(90),
+  lon: z.number().min(-180).max(180),
+  source: z.enum(["search", "favourite"]),
+  favouriteId: z.number().int().exactOptional(),
+});

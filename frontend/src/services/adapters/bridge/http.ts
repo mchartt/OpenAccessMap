@@ -14,42 +14,54 @@ export interface Http {
   ): Promise<Result<unknown, BackendError>>;
 }
 
+const CANCELLED: BackendError = { code: "cancelled", retryable: true };
+const NETWORK: BackendError = { code: "network", retryable: true };
+
+/** Un'interruzione chiesta dal chiamante (annulla) è "cancelled" in qualunque punto avvenga. */
+const interrupted = (signal: AbortSignal | undefined, e?: unknown): boolean =>
+  signal?.aborted === true || (e instanceof DOMException && e.name === "AbortError");
+
+async function readBody(res: Response): Promise<unknown> {
+  try {
+    return await res.json();
+  } catch (e) {
+    if (e instanceof DOMException && e.name === "AbortError") throw e;
+    return null; // corpo vuoto o non JSON
+  }
+}
+
+function toResult(res: Response, body: unknown): Result<unknown, BackendError> {
+  if (res.ok) return ok(body);
+  const raw = (body as { error?: Record<string, unknown> } | null)?.error;
+  if (raw && typeof raw === "object") return err(toBackendError(raw));
+  return err({ code: "unknown", retryable: res.status >= 500 });
+}
+
 /** Trasporto unico verso il ponte: stessa origine, cookie di sessione, intestazione anti-CSRF. */
 export function createHttp(fetchImpl: Fetch): Http {
-  async function send(path: string, init: RequestInit): Promise<Result<unknown, BackendError>> {
-    let res: Response;
+  async function send(
+    path: string,
+    init: RequestInit,
+    signal?: AbortSignal,
+  ): Promise<Result<unknown, BackendError>> {
     try {
-      res = await fetchImpl(path, {
+      const res = await fetchImpl(path, {
         credentials: "same-origin",
         ...init,
-        headers: { ...HEADERS, ...(init.headers ?? {}) },
+        ...(signal ? { signal } : {}),
+        headers: HEADERS,
       });
+      if (res.status === 204) return ok(undefined);
+      const body = await readBody(res);
+      if (signal?.aborted) return err(CANCELLED);
+      return toResult(res, body);
     } catch (e) {
-      if (e instanceof DOMException && e.name === "AbortError")
-        return err({ code: "cancelled", retryable: true });
-      return err({ code: "network", retryable: true });
+      return err(interrupted(signal, e) ? CANCELLED : NETWORK);
     }
-    if (res.status === 204) return ok(undefined);
-    let body: unknown = null;
-    try {
-      body = await res.json();
-    } catch {
-      body = null;
-    }
-    if (res.ok) return ok(body);
-    const raw = (
-      body as { error?: { code?: unknown; retryable?: unknown; warnings?: unknown } } | null
-    )?.error;
-    if (raw) return err(toBackendError(raw));
-    return err({ code: res.status >= 500 ? "unknown" : "unknown", retryable: res.status >= 500 });
   }
   return {
-    get: (path, signal) => send(path, signal ? { method: "GET", signal } : { method: "GET" }),
+    get: (path, signal) => send(path, { method: "GET" }, signal),
     post: (path, form, signal) =>
-      send(path, {
-        method: "POST",
-        body: new URLSearchParams(form ?? {}),
-        ...(signal ? { signal } : {}),
-      }),
+      send(path, { method: "POST", body: new URLSearchParams(form ?? {}) }, signal),
   };
 }

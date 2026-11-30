@@ -11,11 +11,11 @@ export function memoryStore<T>(initial: T | null = null): LocalStore<T> {
 export function browserStore<T>(
   key: string,
   schema: z.ZodType<T>,
-  storage?: Storage,
+  storage: () => Storage = () => window.localStorage,
 ): LocalStore<T> {
   const s = (() => {
     try {
-      return storage ?? window.localStorage;
+      return storage();
     } catch {
       return null;
     }
