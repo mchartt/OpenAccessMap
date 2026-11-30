@@ -1,5 +1,19 @@
 # Pubblicazione (fase 9)
 
+## In produzione: Render, piano gratuito (2026-11-30)
+- **Sito**: https://openaccessmap.onrender.com (servizio `openaccessmap`, `deploy/render/Dockerfile.web`)
+- **Percorsi**: https://openaccessmap-otp.onrender.com (servizio `openaccessmap-otp`, `deploy/render/Dockerfile.otp`)
+- Regione Frankfurt, ripubblicazione automatica dal branch collegato; guida e variabili in
+  `deploy/render/LEGGIMI.md`.
+- Misure (Docker con limite 512 MB, come Render gratuito): OTP 404 MB con 300 MB di heap, sito
+  220 MB; 3 percorsi reali e 3 esempi calcolati, nessuna uscita per memoria.
+- Controlli sul sito pubblicato: tutte le pagine 200; registrazione con JavaScript → Benvenuto;
+  senza JavaScript → POST all'interfaccia originale (difetto trovato e corretto: prima la password
+  finiva nell'indirizzo); `"otp":true` dopo l'avvio.
+- In attesa della persona: `ORS_API_KEY` (senza, i calcoli falliscono con messaggio pulito),
+  `FLASK_SECRET_KEY`, variabili Litestream di Supabase.
+
+## Alternativa documentata: Oracle Cloud Always Free
 | Voce | Scelta |
 |---|---|
 | Dove | VM Oracle Cloud «Always Free» (Ampere A1 ARM, 2 OCPU / 12 GB), Ubuntu 24.04 |

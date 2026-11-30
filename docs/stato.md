@@ -20,7 +20,7 @@
 - [x] 6. Asset (`crea-asset`)
 - [ ] 7. Costruzione (`costruisci-sito` / `sito-film`) — IN CORSO: incrementi 1-5 fatti su 7
 - [ ] 8. Verifica (`verifica-sito`)
-- [ ] 9. Messa online (`deploy-sito`) — IN CORSO: kit Oracle «Always Free» + Litestream→Supabase pronto e provato (`docs/deploy.md`); manca l'installazione sulla VM della persona
+- [ ] 9. Messa online (`deploy-sito`) — ONLINE su Render gratuito: https://openaccessmap.onrender.com; mancano le variabili segrete (ORS, FLASK_SECRET_KEY, Supabase) da inserire nel pannello (`deploy/render/LEGGIMI.md`)
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
 
 ## Fase corrente
@@ -58,9 +58,9 @@ Verifiche: Vitest 91/91, ponte 24/24 contro il backend reale, `astro check`, `ts
 puliti, build ok, `verifica-pagina controlli` 0 errori su /pianifica/, /esempi/, /esempi/5/.
 
 ## Prossima azione
-Fase 9 anticipata su richiesta della persona: la persona crea progetto Supabase e VM Oracle e lancia
-`deploy/oracle/install.sh` (guida `deploy/oracle/LEGGIMI.md`); poi controlli di fumo sull'indirizzo
-pubblico. Completare l'informativa (`frontend/src/content/privacy.ts`, voci `[DA FORNIRE]`).
+Fase 9: sito online su Render gratuito. La persona inserisce nel pannello di Render
+`ORS_API_KEY`, `FLASK_SECRET_KEY` e le 4 variabili Litestream di Supabase (`deploy/render/LEGGIMI.md`);
+poi controlli di fumo completi (calcolo, preferito, ripristino del database dopo un riavvio). Completare l'informativa (`frontend/src/content/privacy.ts`, voci `[DA FORNIRE]`).
 Dopo: incremento 6 (Home dell'app: preferiti, ultime ricerche, profili; S3, S5). Revisioni degli
 incrementi 4-5 applicate (`docs/revisioni/fase7-inc45-*.md`: bloccante di sicurezza B1 corretto);
 restano aperte le metriche elencate in `docs/revisioni/fase7-metriche-frontend.txt`.
