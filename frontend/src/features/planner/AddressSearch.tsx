@@ -22,6 +22,8 @@ export interface AddressSearchProps {
   /** Errore di campo già tradotto in testo (es. fuori area, punti coincidenti). */
   error?: string | undefined;
   inputRef?: React.RefObject<HTMLInputElement | null>;
+  /** Riferimento comune per il fuoco: campo di ricerca o, se il luogo è scelto, «Cambia». */
+  focusRef?: React.RefObject<HTMLElement | null>;
 }
 
 export function AddressSearch(p: AddressSearchProps) {
@@ -40,6 +42,7 @@ export function AddressSearch(p: AddressSearchProps) {
         readOnly={p.readOnly}
         error={p.error}
         onChange={s.reopen}
+        focusRef={p.focusRef as React.Ref<HTMLButtonElement> | undefined}
       />
     );
 
@@ -53,7 +56,10 @@ export function AddressSearch(p: AddressSearchProps) {
       </label>
       <div className="addr-row">
         <input
-          ref={input}
+          ref={(el) => {
+            input.current = el;
+            if (p.focusRef) p.focusRef.current = el;
+          }}
           id={`${id}-i`}
           className="field"
           type="text"

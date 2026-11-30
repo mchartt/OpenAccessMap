@@ -3,9 +3,9 @@ import { useEffect, useRef, useState, type KeyboardEvent, type RefObject } from 
 import { isInArea, type Area, type Place } from "@/domain/place";
 import type { BackendError } from "@/domain/errors";
 import type { Result } from "@/domain/result";
-import { GEOCODE_MIN_CHARS, GEOCODE_MIN_GAP_MS } from "@/services";
+import { GEOCODE_MIN_CHARS } from "@/services";
 import { shortLabel } from "./label";
-import { nextActive, statusText, type Search } from "./combobox";
+import { keyToAction, nextActive, statusText, type Search } from "./combobox";
 
 export interface SearchDeps {
   value: Place | null;
@@ -21,7 +21,6 @@ export function useAddressSearch(d: SearchDeps) {
   const [state, setState] = useState<Search>({ s: "idle" });
   const [active, setActive] = useState(-1);
   const [editing, setEditing] = useState(d.value === null);
-  const last = useRef(0);
   const ctrl = useRef<AbortController | null>(null);
 
   // Un valore arrivato da fuori (preferito, ripristino del modulo) chiude la ricerca.
@@ -39,15 +38,13 @@ export function useAddressSearch(d: SearchDeps) {
   const busy = state.s === "loading";
   const open = places.length > 0;
 
+  /** La distanza di 1 s tra richieste la garantisce la facciata per tutta la pagina. */
   async function run() {
     if (tooShort || busy || d.readOnly) return;
-    const wait = last.current + GEOCODE_MIN_GAP_MS - Date.now();
-    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
     ctrl.current?.abort();
     const c = new AbortController();
     ctrl.current = c;
-    last.current = Date.now();
-    setState({ s: "loading" });
+    setState({ s: "loading" }); // subito: un secondo Invio non parte
     setActive(-1);
     const r = await d.search(text, c.signal);
     if (ctrl.current !== c) return;
@@ -66,22 +63,19 @@ export function useAddressSearch(d: SearchDeps) {
   }
 
   function onKey(e: KeyboardEvent<HTMLInputElement>) {
-    const arrow = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
-    if (arrow) {
-      e.preventDefault();
-      if (open) setActive(nextActive(places, active, arrow, selectable));
-    } else if (e.key === "Enter") {
-      e.preventDefault();
-      if (open && active >= 0) choose(active);
-      else void run();
-    } else if (e.key === "Escape" && open) {
-      e.preventDefault();
-      setState({ s: "idle" });
-    }
+    const action = keyToAction(e.key, open, active);
+    if (!action) return;
+    e.preventDefault();
+    if (action === "next" || action === "prev")
+      setActive(nextActive(places, active, action === "next" ? 1 : -1, selectable));
+    else if (action === "choose") choose(active);
+    else if (action === "search") void run();
+    else setState({ s: "idle" });
   }
 
   function change(v: string) {
     setText(v);
+    ctrl.current?.abort(); // i risultati del testo vecchio non arrivano più
     if (state.s !== "idle") setState({ s: "idle" });
   }
 

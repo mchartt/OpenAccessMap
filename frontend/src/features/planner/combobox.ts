@@ -34,3 +34,14 @@ export function statusText(state: Search, selectable: (p: Place) => boolean): st
       return state.places.some(selectable) ? T.found(state.places.length) : T.allOutOfArea;
   }
 }
+
+export type KeyAction = "next" | "prev" | "choose" | "search" | "close" | null;
+
+/** Tasto nel campo → azione (schema combobox ARIA, ux §7.1). */
+export function keyToAction(key: string, open: boolean, active: number): KeyAction {
+  if (key === "ArrowDown") return open ? "next" : null;
+  if (key === "ArrowUp") return open ? "prev" : null;
+  if (key === "Enter") return open && active >= 0 ? "choose" : "search";
+  if (key === "Escape") return open ? "close" : null;
+  return null;
+}

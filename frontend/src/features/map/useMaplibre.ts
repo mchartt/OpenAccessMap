@@ -38,6 +38,8 @@ export interface MapOptions {
   onLoad: (ml: MapLib, map: MlMap) => void;
 }
 
+/** Se lo stile non arriva entro questo tempo (nessun errore, nessun load) si ripiega. */
+const LOAD_TIMEOUT_MS = 15_000;
 const MILANO: Bounds = [9.111, 45.436, 9.255, 45.508];
 
 export function useMaplibre(
@@ -77,6 +79,11 @@ export function useMaplibre(
           pitchWithRotate: false,
         });
         map.current = m;
+        const giveUp = setTimeout(
+          () => !loaded && !disposed && setStatus("failed"),
+          LOAD_TIMEOUT_MS,
+        );
+        m.once("remove", () => clearTimeout(giveUp));
         if (o.interactive ?? true)
           m.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
         m.on("error", (e) => {

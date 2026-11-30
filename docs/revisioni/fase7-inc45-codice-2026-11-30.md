@@ -27,3 +27,24 @@ Reggono: TravelProfileControls, fanOut di Planner/PointFields, label.ts, state.t
 
 ## Arbitraggio
 Tutti i rilievi accettati. B1 corretto per primo con test d'attacco (tab, a capo, barre codificate).
+
+## Esito delle correzioni
+- B1 corretto: `safeNext` con `new URL` e confronto d'origine; test con tab, a capo e barre
+  codificate; provato nel browser: `?dopo=/%09/example.org/…` porta a `/pianifica/`.
+- M1 corretto: programmatore unico nella facciata (≥ 1 s per pagina, ritentativi compresi,
+  annullabile), «Cerco…» subito, scrivere annulla la ricerca in corso; test con timer finti.
+- M2 corretto: resta solo "sedia a rotelle sì/no", solo se l'account esiste, letto e cancellato.
+- M3 corretto: `headerSession.ts` usa la facciata; se l'uscita fallisce lo dice; `signOut` svuota
+  il memento (test).
+- M4 corretto: il fuoco va a «Cambia» del punto in errore o al regolatore della velocità.
+- M5 corretto: chiavi in `services/adapters/local/keys.ts`, profilo dalla facciata
+  (`deviceProfile()`), `clampSpeed` in `domain/speed.ts`.
+- M6 corretto: `SessionNotice` e `PlanErrorNotice`, tabella azione → controllo, «Riprova».
+- Minori corretti: `refreshed` azzerato, preferito → `makePlace`, `NO_RETURN` senza barra,
+  `?dopo` sul link Accedi di `email_taken`, timeout di 15 s sul caricamento della mappa, sessione
+  letta una volta per pagina (cache nella facciata).
+- Aperti: memento letto durante l'hydration (oggi innocuo: il modulo appare dopo il controllo
+  della sessione); metriche elencate in `fase7-metriche-frontend.txt`.
+Verifiche dopo le correzioni: Vitest 137/137, `astro check` 0, eslint 0, build ok; flussi reali
+di Pianifica, stati d'errore e account a 1440 e 390 px ripassati; axe 0 violazioni;
+`verifica-pagina controlli` 0 errori su 6 pagine.

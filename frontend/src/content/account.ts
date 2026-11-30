@@ -56,6 +56,7 @@ export const ACCOUNT_TEXT = {
   consentLink: "Leggi l'informativa",
   consentMissing: "Senza consenso il tipo di difficoltà non viene salvato (l'account sì).",
   signOut: "Esci",
+  signOutFailed: "Non sono riuscito a farti uscire: la sessione è ancora attiva. Riprova tra poco.",
   signedAs: (u: string) => `Collegato come ${u}`,
 } as const;
 

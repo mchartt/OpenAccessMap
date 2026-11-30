@@ -14,6 +14,7 @@ export function TravelProfileControls(p: {
   /** Con un profilo già salvato (Benvenuto o ricerca precedente) si parte dal riepilogo. */
   collapsed?: boolean;
   summary?: string;
+  speedRef?: React.Ref<HTMLInputElement>;
   onWheelchair: (on: boolean) => void;
   onTransit: (on: boolean) => void;
   onSpeed: (v: number) => void;
@@ -104,6 +105,7 @@ export function TravelProfileControls(p: {
             −
           </button>
           <input
+            ref={p.speedRef}
             id={`${id}-sp`}
             type="range"
             min={SPEED_MIN}

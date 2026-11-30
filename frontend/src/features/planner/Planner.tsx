@@ -7,7 +7,7 @@ import { PLANNER_TEXT as T } from "@/content/planner";
 import { RESULT_TEXT as R } from "@/content/result";
 import { PreviewMap } from "@/features/map/PreviewMap";
 import { CalculateAction } from "./CalculateAction";
-import { PlannerNotice } from "./PlannerNotice";
+import { PlanErrorNotice, SessionNotice } from "./PlannerNotice";
 import { PlannerResult } from "./PlannerResult";
 import { PointFields } from "./PointFields";
 import { TravelProfileControls } from "./TravelProfileControls";
@@ -27,7 +27,7 @@ export default function Planner() {
     return (
       <div className="page">
         <h1 id="plan-title">{T.title}</h1>
-        <PlannerNotice session={session} />
+        <SessionNotice session={session} />
       </div>
     );
 
@@ -40,7 +40,7 @@ export default function Planner() {
         <p className="lede">{T.lede}</p>
       </header>
       {remote.state.s === "error" && (
-        <PlannerNotice
+        <PlanErrorNotice
           error={remote.state.error}
           onRetry={() => void pl.calculate()}
           onEdit={(side) => pl.refs[side ?? "from"].current?.focus()}
@@ -78,6 +78,7 @@ export default function Planner() {
             value={form.profile}
             readOnly={loading}
             collapsed={pl.hasProfile}
+            speedRef={pl.refs.speed}
             summary={R.params({
               wheelchair: form.profile.wheelchair,
               publicTransport: form.profile.publicTransport,

@@ -5,7 +5,7 @@
  */
 import type { Area, Place } from "@/domain/place";
 import { DEFAULT_PROFILE, type TravelProfileDraft } from "@/domain/profile";
-import { SPEED_MAX, SPEED_MIN, SPEED_STEP } from "@/domain/speed";
+import { clampSpeed } from "@/domain/speed";
 import {
   makeRouteRequest,
   type RouteDraft,
@@ -58,11 +58,6 @@ export function initialForm(
     };
   return { from: EMPTY, to: EMPTY, profile: device ?? DEFAULT_PROFILE, savedNotice: [] };
 }
-
-export const clampSpeed = (v: number): number => {
-  const stepped = Math.round((Number.isFinite(v) ? v : SPEED_MIN) / SPEED_STEP) * SPEED_STEP;
-  return Math.min(SPEED_MAX, Math.max(SPEED_MIN, stepped));
-};
 
 function patch(f: PlannerForm, side: Side, e: Partial<Endpoint>): PlannerForm {
   return { ...f, [side]: { ...f[side], ...e } };

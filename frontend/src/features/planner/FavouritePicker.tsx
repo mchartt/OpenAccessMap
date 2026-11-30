@@ -5,17 +5,21 @@
  */
 import { useId } from "react";
 import type { Favourite } from "@/domain/user";
-import type { Place } from "@/domain/place";
+import { makePlace, type Place } from "@/domain/place";
 import { PLANNER_TEXT as T } from "@/content/planner";
 import type { Endpoint, Side } from "./state";
 
-export const favouriteToPlace = (f: Favourite): Place => ({
-  label: f.label,
-  lat: f.lat,
-  lon: f.lon,
-  source: "favourite",
-  favouriteId: f.id,
-});
+/** Preferito → luogo passando dal costruttore del dominio (revisione inc. 4-5, minore). */
+export function favouriteToPlace(f: Favourite): Place | null {
+  const p = makePlace({
+    label: f.label,
+    lat: f.lat,
+    lon: f.lon,
+    source: "favourite",
+    favouriteId: f.id,
+  });
+  return p.ok ? p.value : null;
+}
 
 export function FavouriteSelect(p: {
   side: Side;

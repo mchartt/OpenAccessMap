@@ -65,6 +65,15 @@ const logoSvg = logo
           {SITE.menu}
         </button>
         <nav class="nav" id="nav-principale" aria-label="Principale">
+          {mode !== "cover" && (
+            <a
+              class="nav-plan"
+              href={SITE.planLink.href}
+              aria-current={current === "pianifica" ? "page" : undefined}
+            >
+              {SITE.planLink.label}
+            </a>
+          )}
           {SITE.nav.map((n) => (
             <a href={n.href} aria-current={current === n.id ? "page" : undefined}>
               {n.label}
@@ -81,17 +90,9 @@ const logoSvg = logo
             {SITE.signOut}
             <span class="nav-user"></span>
           </button>
-          {mode === "cover" ? (
+          {mode === "cover" && (
             <a class="btn btn-primary" href={SITE.primaryAction.href}>
               {SITE.primaryAction.label}
-            </a>
-          ) : (
-            <a
-              class="nav-plan"
-              href={SITE.planLink.href}
-              aria-current={current === "pianifica" ? "page" : undefined}
-            >
-              {SITE.planLink.label}
             </a>
           )}
         </nav>
@@ -123,34 +124,16 @@ const logoSvg = logo
         sync();
       }
     </script>
+    <p
+      id="signout-error"
+      class="notice notice-error signout-error gutter"
+      role="alert"
+      tabindex="-1"
+      hidden
+    ></p>
     <script>
-      // Uscita raggiungibile da ogni pagina (M9): con una sessione attiva "Accedi" diventa "Esci".
-      // I link "Registrati"/"Accedi" nelle pagine dell'account conservano ?dopo=.
-      const signIn = document.querySelector<HTMLAnchorElement>('[data-auth="signin"]');
-      const signOut = document.querySelector<HTMLButtonElement>('[data-auth="signout"]');
-      const H = { "X-OAM-Client": "1" };
-      fetch("/api/v1/session", { headers: H, credentials: "same-origin" })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d: { user?: { username: string } | null } | null) => {
-          if (!d?.user || !signIn || !signOut) return;
-          signIn.hidden = true;
-          signOut.hidden = false;
-          const who = signOut.querySelector(".nav-user");
-          if (who) who.textContent = ` (${d.user.username})`;
-        })
-        .catch(() => undefined);
-      signOut?.addEventListener("click", () => {
-        void fetch("/api/v1/logout", {
-          method: "POST",
-          headers: H,
-          credentials: "same-origin",
-        }).finally(() => location.assign("/"));
-      });
-      const next = new URLSearchParams(location.search).get("dopo");
-      if (next)
-        document.querySelectorAll<HTMLAnchorElement>("a[data-keep-next]").forEach((a) => {
-          a.href = `${a.pathname}?dopo=${encodeURIComponent(next)}`;
-        });
+      import { initHeaderSession } from "@/features/account/headerSession";
+      initHeaderSession();
     </script>
     <main id="contenuto" tabindex="-1">
       <slot />

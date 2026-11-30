@@ -260,3 +260,52 @@ describe("memento del modulo (sessionStorage)", () => {
     expect(mem<number>(1).get()).toBe(1);
   });
 });
+
+describe("geocoder: una richiesta al secondo per tutta la pagina (revisione inc. 4-5, M1)", () => {
+  it("due ricerche contemporanee (Partenza e Arrivo) partono a distanza ≥ 1 s", async () => {
+    vi.useFakeTimers();
+    try {
+      const at: number[] = [];
+      const services = createBridgeServices((async () => {
+        at.push(Date.now());
+        return new Response("[]", { status: 200 });
+      }) as typeof fetch);
+      const facade = createFacade({ ...services, memento: memoryStore() });
+      const a = facade.searchPlaces("via roma");
+      const b = facade.searchPlaces("via milano");
+      await vi.advanceTimersByTimeAsync(2500);
+      await Promise.all([a, b]);
+      expect(at).toHaveLength(2);
+      expect(at[1]! - at[0]!).toBeGreaterThanOrEqual(1000);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+  it("una ricerca annullata mentre aspetta il suo turno non parte", async () => {
+    vi.useFakeTimers();
+    try {
+      let n = 0;
+      const services = createBridgeServices((async () => {
+        n++;
+        return new Response("[]", { status: 200 });
+      }) as typeof fetch);
+      const facade = createFacade({ ...services, memento: memoryStore() });
+      await facade.searchPlaces("via roma");
+      const ctrl = new AbortController();
+      const p = facade.searchPlaces("via milano", ctrl.signal);
+      ctrl.abort();
+      await vi.advanceTimersByTimeAsync(1500);
+      expect(await p).toMatchObject({ ok: false, error: { code: "cancelled" } });
+      expect(n).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+  it("signOut svuota il memento del modulo (computer condiviso)", async () => {
+    const memento = memoryStore<RouteDraft>(DRAFT);
+    const services = createBridgeServices((async () => new Response(null, { status: 204 })) as typeof fetch);
+    const facade = createFacade({ ...services, memento });
+    expect((await facade.signOut()).ok).toBe(true);
+    expect(memento.get()).toBeNull();
+  });
+});

@@ -24,7 +24,7 @@ export function PointFields(p: {
   readOnly: boolean;
   search: (text: string, signal: AbortSignal) => Promise<Result<Place[], BackendError>>;
   dispatch: (a: PlannerAction) => void;
-  inputRef: React.RefObject<HTMLInputElement | null>;
+  inputRef: React.RefObject<HTMLElement | null>;
   nameRef: React.RefObject<HTMLInputElement | null>;
 }) {
   const { side, endpoint, dispatch } = p;
@@ -40,7 +40,7 @@ export function PointFields(p: {
         search={p.search}
         area={SERVICE_AREA}
         readOnly={p.readOnly}
-        inputRef={p.inputRef}
+        focusRef={p.inputRef}
         error={isNameError(p.error) ? undefined : text}
       />
       <FavouriteSelect

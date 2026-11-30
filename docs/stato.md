@@ -58,8 +58,9 @@ Verifiche: Vitest 91/91, ponte 24/24 contro il backend reale, `astro check`, `ts
 puliti, build ok, `verifica-pagina controlli` 0 errori su /pianifica/, /esempi/, /esempi/5/.
 
 ## Prossima azione
-Applicare i rilievi delle revisioni sugli incrementi 4-5 (`docs/revisioni/fase7-inc45-*.md`), poi
-incremento 6 (Home dell'app: preferiti, ultime ricerche, profili; S3, S5).
+Incremento 6 (Home dell'app: preferiti, ultime ricerche, profili; S3, S5). Revisioni degli
+incrementi 4-5 applicate (`docs/revisioni/fase7-inc45-*.md`: bloccante di sicurezza B1 corretto);
+restano aperte le metriche elencate in `docs/revisioni/fase7-metriche-frontend.txt`.
 Avvio in sviluppo: `ops/dev-up.sh` (OTP + backend :5000), `ops/bridge-up.sh` (ponte + sito :5100),
 `cd frontend && npm run build` (il ponte serve `frontend/dist`) oppure `npm run dev` (proxy verso :5100).
 

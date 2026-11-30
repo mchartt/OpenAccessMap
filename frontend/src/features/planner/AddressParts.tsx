@@ -10,6 +10,8 @@ export function ChosenAddress(p: {
   readOnly: boolean;
   error?: string | undefined;
   onChange: () => void;
+  /** Il fuoco su un errore di questo punto arriva al pulsante «Cambia» (revisione M4). */
+  focusRef?: React.Ref<HTMLButtonElement> | undefined;
 }) {
   return (
     <div className="addr addr-chosen">
@@ -21,7 +23,13 @@ export function ChosenAddress(p: {
         <span aria-hidden="true">{shortLabel(p.value.label)}</span>
       </p>
       {!p.readOnly && (
-        <button type="button" className="btn btn-secondary btn-small" onClick={p.onChange}>
+        <button
+          ref={p.focusRef}
+          type="button"
+          className="btn btn-secondary btn-small"
+          aria-describedby={p.error ? `${p.id}-e` : undefined}
+          onClick={p.onChange}
+        >
           {T.change}
           <span className="visually-hidden"> {p.name.toLowerCase()}</span>
         </button>

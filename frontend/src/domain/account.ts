@@ -51,7 +51,8 @@ const NO_RETURN = /^\/(accedi|registrati|benvenuto)(\/|$)/;
  */
 export function safeNext(raw: string | null | undefined, origin?: string): string {
   if (!raw || !raw.startsWith("/")) return DEFAULT_NEXT;
-  const base = origin ?? (typeof location === "undefined" ? "https://oam.invalid" : location.origin);
+  const base =
+    origin ?? (typeof location === "undefined" ? "https://oam.invalid" : location.origin);
   let u: URL;
   try {
     u = new URL(raw, base);

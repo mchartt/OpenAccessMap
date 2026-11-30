@@ -5,50 +5,39 @@ import { safeNext, validateSignIn } from "@/domain/account";
 import { services } from "@/services/client";
 import { ACCOUNT_TEXT as T } from "@/content/account";
 import { ErrorSummary, TextField } from "./TextField";
+import { focusSummary, useAccountForm } from "./useAccountForm";
+import { KEYS, takeOnce } from "@/services/adapters/local/keys";
 import { signInErrorView } from "./errors";
-
-export const CREATED_KEY = "oam.account.created";
 
 export default function SignInForm() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [touched, setTouched] = useState({ username: false, password: false });
-  const [submitted, setSubmitted] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const f = useAccountForm<"username" | "password">();
   const [message, setMessage] = useState<string | undefined>();
   const [info, setInfo] = useState<string | undefined>();
 
   useEffect(() => {
-    try {
-      const u = sessionStorage.getItem(CREATED_KEY);
-      if (u) {
-        setUsername(u);
-        setInfo(T.created);
-        sessionStorage.removeItem(CREATED_KEY);
-      }
-    } catch {
-      /* archivio bloccato */
+    const u = takeOnce(KEYS.createdUser);
+    if (u) {
+      setUsername(u);
+      setInfo(T.created);
     }
   }, []);
 
   const problems = validateSignIn({ username, password });
-  const show = (f: "username" | "password") => (submitted || touched[f]) && problems[f];
+  const show = (k: "username" | "password") => f.visible(k, problems[k]);
   const text = { username: "Scrivi lo username.", password: "Scrivi la password." };
 
   async function submit(e: SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (busy) return;
-    setSubmitted(true);
+    if (!f.begin()) return;
     setMessage(undefined);
     if (Object.keys(problems).length) return focusSummary();
-    setBusy(true);
+    f.sending();
     const r = await services().signIn({ username: username.trim(), password });
     if (r.ok) return location.assign(safeNext(new URLSearchParams(location.search).get("dopo")));
-    setBusy(false);
-    // Password svuotata per sicurezza: non va segnalata come "mancante" finché non si riprova.
-    setPassword("");
-    setSubmitted(false);
-    setTouched({ username: false, password: false });
+    setPassword(""); // per sicurezza; non segnalata "mancante" finché non si reinvia
+    f.serverFailed();
     setMessage(signInErrorView(r.error).summary);
     focusSummary();
   }
@@ -64,10 +53,10 @@ export default function SignInForm() {
         title={T.summaryTitle}
         message={message}
         items={
-          submitted
+          f.submitted
             ? (["username", "password"] as const)
-                .filter((f) => problems[f])
-                .map((f) => ({ id: `in-${f}`, text: text[f] }))
+                .filter((k) => problems[k])
+                .map((k) => ({ id: `in-${k}`, text: text[k] }))
             : []
         }
       />
@@ -79,7 +68,7 @@ export default function SignInForm() {
         value={username}
         required
         onChange={(e) => setUsername(e.target.value)}
-        onBlur={() => setTouched((t) => ({ ...t, username: true }))}
+        onBlur={f.touch("username")}
         error={show("username") ? text.username : undefined}
       />
       <TextField
@@ -91,16 +80,12 @@ export default function SignInForm() {
         value={password}
         required
         onChange={(e) => setPassword(e.target.value)}
-        onBlur={() => setTouched((t) => ({ ...t, password: true }))}
+        onBlur={f.touch("password")}
         error={show("password") ? text.password : undefined}
       />
-      <button type="submit" className="btn btn-primary btn-large" aria-disabled={busy}>
-        {busy ? T.busySignIn : T.submitSignIn}
+      <button type="submit" className="btn btn-primary btn-large" aria-disabled={f.busy}>
+        {f.busy ? T.busySignIn : T.submitSignIn}
       </button>
     </form>
   );
-}
-
-export function focusSummary() {
-  queueMicrotask(() => document.getElementById("form-errors")?.focus());
 }

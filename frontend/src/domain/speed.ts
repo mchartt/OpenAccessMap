@@ -19,3 +19,9 @@ export function stepSpeed(v: number, direction: 1 | -1): SpeedKmh {
   const next = Math.round((v + direction * SPEED_STEP) / SPEED_STEP) * SPEED_STEP;
   return Math.min(SPEED_MAX, Math.max(SPEED_MIN, next)) as SpeedKmh;
 }
+
+/** Valore qualunque → velocità valida più vicina (passi da 0,5, fermi ai limiti). */
+export function clampSpeed(v: number): SpeedKmh {
+  const stepped = Math.round((Number.isFinite(v) ? v : SPEED_MIN) / SPEED_STEP) * SPEED_STEP;
+  return Math.min(SPEED_MAX, Math.max(SPEED_MIN, stepped)) as SpeedKmh;
+}

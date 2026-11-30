@@ -143,3 +143,19 @@ describe("combobox degli indirizzi", () => {
     expect(statusText({ s: "error" }, ok)).toBe("Ricerca non disponibile, riprova tra poco");
   });
 });
+
+describe("tasti del combobox", () => {
+  it.each([
+    ["ArrowDown", true, 0, "next"],
+    ["ArrowDown", false, -1, null],
+    ["Enter", true, 2, "choose"],
+    ["Enter", true, -1, "search"],
+    ["Enter", false, -1, "search"],
+    ["Escape", true, 0, "close"],
+    ["Escape", false, 0, null],
+    ["a", true, 0, null],
+  ])("%s (aperto %s, attiva %s) → %s", async (key, open, active, out) => {
+    const { keyToAction } = await import("@/features/planner/combobox");
+    expect(keyToAction(key as string, open as boolean, active as number)).toBe(out);
+  });
+});

@@ -6,6 +6,7 @@
  */
 import { useState, type SyntheticEvent } from "react";
 import {
+  wheelchairDefault,
   mobilityToSend,
   safeNext,
   validateSignUp,
@@ -16,38 +17,34 @@ import { services } from "@/services/client";
 import { ACCOUNT_TEXT as T } from "@/content/account";
 import { ErrorSummary, TextField } from "./TextField";
 import { signUpErrorView, type FormErrorView } from "./errors";
-import { CREATED_KEY, focusSummary } from "./SignInForm";
+import { focusSummary, useAccountForm } from "./useAccountForm";
+import { KEYS, putOnce } from "@/services/adapters/local/keys";
 import { MobilityFields } from "./MobilityFields";
 
-export const CHOICE_KEY = "oam.account.mobility";
 const FIELDS: readonly SignUpField[] = ["username", "email", "password"];
 
 export default function SignUpForm() {
   const [v, setV] = useState({ username: "", email: "", password: "" });
   const [choice, setChoice] = useState<MobilityChoice>("");
   const [consent, setConsent] = useState(false);
-  const [touched, setTouched] = useState<Partial<Record<SignUpField, boolean>>>({});
-  const [submitted, setSubmitted] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const f = useAccountForm<SignUpField>();
   const [server, setServer] = useState<FormErrorView>({});
 
   const problems = validateSignUp(v);
-  const errorOf = (f: SignUpField) =>
-    server.field?.[f] ??
-    ((submitted || touched[f]) && problems[f] ? T.problems[f][problems[f]] : undefined);
+  const errorOf = (k: SignUpField) =>
+    server.field?.[k] ?? (f.visible(k, problems[k]) ? T.problems[k][problems[k]!] : undefined);
   const next = () => safeNext(new URLSearchParams(location.search).get("dopo"));
-  const set = (f: SignUpField) => (e: React.ChangeEvent<HTMLInputElement>) => {
-    setV((o) => ({ ...o, [f]: e.target.value }));
-    if (server.field?.[f]) setServer((s) => ({ ...s, field: { ...s.field, [f]: undefined } }));
+  const set = (k: SignUpField) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    setV((o) => ({ ...o, [k]: e.target.value }));
+    if (server.field?.[k]) setServer((s) => ({ ...s, field: { ...s.field, [k]: undefined } }));
   };
 
   async function submit(e: SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (busy) return;
-    setSubmitted(true);
+    if (!f.begin()) return;
     setServer({});
     if (Object.keys(problems).length) return focusSummary();
-    setBusy(true);
+    f.sending();
     const mobilityProblem = mobilityToSend(choice, consent);
     const r = await services().signUp({
       username: v.username.trim(),
@@ -55,30 +52,30 @@ export default function SignUpForm() {
       password: v.password,
       ...(mobilityProblem ? { mobilityProblem } : {}),
     });
-    remember(CHOICE_KEY, choice);
+    // Del tipo di difficoltà resta solo "sedia a rotelle sì/no", e solo se l'account esiste.
+    if (r.ok || r.error.code === "auto_login_failed")
+      putOnce(KEYS.wheelchairHint, wheelchairDefault(choice) ? "1" : "0");
     if (r.ok) return location.assign(`/benvenuto/?dopo=${encodeURIComponent(next())}`);
     if (r.error.code === "auto_login_failed") {
-      remember(CREATED_KEY, v.username.trim());
+      putOnce(KEYS.createdUser, v.username.trim());
       return location.assign(`/accedi/?dopo=${encodeURIComponent(next())}`);
     }
-    setBusy(false);
     setV((o) => ({ ...o, password: "" }));
-    setSubmitted(false);
-    setTouched({});
+    f.serverFailed();
     setServer(signUpErrorView(r.error));
     focusSummary();
   }
 
-  const items = FIELDS.flatMap((f) => {
-    const t = errorOf(f);
-    return t && (submitted || server.field?.[f]) ? [{ id: `up-${f}`, text: t }] : [];
+  const items = FIELDS.flatMap((k) => {
+    const t = errorOf(k);
+    return t && (f.submitted || server.field?.[k]) ? [{ id: `up-${k}`, text: t }] : [];
   });
   return (
     <form className="account-form" onSubmit={(e) => void submit(e)} noValidate>
       <ErrorSummary title={T.summaryTitle} message={server.summary} items={items}>
         {server.suggestSignIn && (
           <p>
-            <a href="/accedi/">{T.signInTitle}</a>
+            <a href={`/accedi/?dopo=${encodeURIComponent(next())}`}>{T.signInTitle}</a>
           </p>
         )}
       </ErrorSummary>
@@ -91,7 +88,7 @@ export default function SignUpForm() {
         maxLength={60}
         value={v.username}
         onChange={set("username")}
-        onBlur={() => setTouched((t) => ({ ...t, username: true }))}
+        onBlur={f.touch("username")}
         error={errorOf("username")}
       />
       <TextField
@@ -102,7 +99,7 @@ export default function SignUpForm() {
         autoComplete="email"
         value={v.email}
         onChange={set("email")}
-        onBlur={() => setTouched((t) => ({ ...t, email: true }))}
+        onBlur={f.touch("email")}
         error={errorOf("email")}
       />
       <TextField
@@ -114,7 +111,7 @@ export default function SignUpForm() {
         autoComplete="new-password"
         value={v.password}
         onChange={set("password")}
-        onBlur={() => setTouched((t) => ({ ...t, password: true }))}
+        onBlur={f.touch("password")}
         error={errorOf("password")}
       />
       <MobilityFields
@@ -123,17 +120,9 @@ export default function SignUpForm() {
         onChoice={setChoice}
         onConsent={setConsent}
       />
-      <button type="submit" className="btn btn-primary btn-large" aria-disabled={busy}>
-        {busy ? T.busySignUp : T.submitSignUp}
+      <button type="submit" className="btn btn-primary btn-large" aria-disabled={f.busy}>
+        {f.busy ? T.busySignUp : T.submitSignUp}
       </button>
     </form>
   );
-}
-
-function remember(key: string, value: string) {
-  try {
-    sessionStorage.setItem(key, value);
-  } catch {
-    /* archivio bloccato: si perde solo una comodità */
-  }
 }

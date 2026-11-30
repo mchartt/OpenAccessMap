@@ -4,33 +4,24 @@
  * «Salta» va a Pianifica con i predefiniti del backend.
  */
 import { useEffect, useRef, useState } from "react";
-import { safeNext, wheelchairDefault, type MobilityChoice } from "@/domain/account";
-import {
-  DEFAULT_PROFILE,
-  travelProfileDraftSchema,
-  type TravelProfileDraft,
-} from "@/domain/profile";
+import { safeNext } from "@/domain/account";
+import { DEFAULT_PROFILE, type TravelProfileDraft } from "@/domain/profile";
+import { clampSpeed } from "@/domain/speed";
 import { formatSpeed } from "@/domain/format";
-import { browserStore } from "@/services/adapters/local/storage";
+import { services } from "@/services/client";
+import { KEYS, takeOnce } from "@/services/adapters/local/keys";
 import { WELCOME_TEXT as W } from "@/content/account";
 import { PLANNER_TEXT as P } from "@/content/planner";
 import { RESULT_TEXT as R } from "@/content/result";
-import { clampSpeed } from "@/features/planner/state";
-import { PROFILE_KEY } from "@/features/planner/usePlanner";
-import { CHOICE_KEY } from "./SignUpForm";
 import { WelcomeStep } from "./WelcomeStep";
 import { motionReduced, setReduced, systemRequestsReduce } from "./motion";
 
 const LAST = W.steps.length - 1;
 
+/** Predefinito della sedia a rotelle dalla registrazione (solo sì/no, mai il dato sulla salute). */
 function initialProfile(): TravelProfileDraft {
-  let choice: MobilityChoice = "";
-  try {
-    choice = (sessionStorage.getItem(CHOICE_KEY) ?? "") as MobilityChoice;
-  } catch {
-    /* archivio bloccato */
-  }
-  return { ...DEFAULT_PROFILE, wheelchair: wheelchairDefault(choice) };
+  const hint = takeOnce(KEYS.wheelchairHint);
+  return hint === null ? DEFAULT_PROFILE : { ...DEFAULT_PROFILE, wheelchair: hint === "1" };
 }
 
 export default function Welcome() {
@@ -55,7 +46,7 @@ export default function Welcome() {
   }, [step]);
 
   function finish() {
-    browserStore(PROFILE_KEY, travelProfileDraftSchema).set(profile);
+    services().deviceProfile().set(profile);
     location.assign(next());
   }
 

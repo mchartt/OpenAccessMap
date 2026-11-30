@@ -1,16 +1,13 @@
 /** Stato e azioni di Pianifica: modulo (riduttore), calcolo (useRemote), vista modulo/risultato. */
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import type { Route } from "@/domain/route";
-import { travelProfileDraftSchema } from "@/domain/profile";
 import type { Favourite } from "@/domain/user";
 import { services } from "@/services/client";
-import { browserStore } from "@/services/adapters/local/storage";
 import { SERVICE_AREA } from "@/content/serviceArea";
 import { useRemote } from "@/features/remote/useRemote";
 import { initialForm, plannerReducer, validate, type Side } from "./state";
 
-export const PROFILE_KEY = "oam.profile.v1";
-const profileStore = () => browserStore(PROFILE_KEY, travelProfileDraftSchema);
+const profileStore = () => services().deviceProfile();
 const NAME_ERRORS = new Set(["label_empty", "label_taken", "labels_equal"]);
 
 export function usePlanner(
@@ -27,8 +24,9 @@ export function usePlanner(
   const [view, setView] = useState<"form" | "result">("form");
   const remote = useRemote<Route>();
   const refs = {
-    from: useRef<HTMLInputElement>(null),
-    to: useRef<HTMLInputElement>(null),
+    from: useRef<HTMLElement>(null),
+    to: useRef<HTMLElement>(null),
+    speed: useRef<HTMLInputElement>(null),
     fromName: useRef<HTMLInputElement>(null),
     toName: useRef<HTMLInputElement>(null),
   };
@@ -57,6 +55,7 @@ export function usePlanner(
 
   function focusFirstProblem() {
     if (check.ok) return;
+    if (check.speed) return refs.speed.current?.focus();
     const side = check.missing ?? (Object.keys(check.field ?? {})[0] as Side | undefined);
     if (!side) return;
     const e = check.field?.[side];
