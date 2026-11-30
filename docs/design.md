@@ -263,6 +263,18 @@ quattro pubblici.
 - `prefers-reduced-motion` o "Riduci effetti": nessuna animazione di camera, nessuno `scrub`;
   capitoli statici equivalenti; la Linea del percorso è già completa.
 
+## 5. Mockup
+Tavole: copertina (versione statica) e risultato in modalità esempio, a 1440 e 390 px, costruite
+con i token reali (`frontend/src/styles/tokens.css`, `base.css`) e con **dati e geometria reali**
+dell'esempio 5 registrati dal backend il 2026-11-30 (`docs/context/mockup/esempio5-registrato.json`),
+resi in MapLibre con lo stile "gesso" (`docs/context/mockup/render-gesso.html`: tile OpenFreeMap
+ricolorate, etichette nascoste in copertina, edifici bianchi a luce morbida, filo con bordo Grafite).
+Generatore: `python3 docs/context/mockup/build_mockup.py <esempio.json> <cartella render>` →
+`mockup.html` (non versionato: 1,3 MB di immagini incorporate). Artifact privato:
+https://claude.ai/artifact/Gyw7o9ohcCW9M2ycZAg2RY
+Da notare: l'omino (livello three.js) non è nei render; i nomi delle fermate del backend arrivano in
+minuscolo e vengono messi in maiuscola iniziale dal frontend (regola di formattazione, non dato inventato).
+
 ## Approvazioni
 | Data | Cosa | Esito |
 |---|---|---|

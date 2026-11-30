@@ -1,0 +1,210 @@
+<title>Mockup OpenAccessMap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..800&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
+<style>
+/* Mockup della fase 5: copertina e risultato. Usa i token reali di frontend/src/styles/tokens.css e base.css (inclusi qui sotto). */
+{{TOKENS}}
+{{BASE}}
+
+/* ---- Cornice della tavola (fuori dal prodotto) ---- */
+.board-label{font-size:var(--font-size-small);color:var(--color-text-muted);padding-block:var(--space-l) var(--space-xs);border-top:var(--border-width-decor) solid var(--color-border-decor);margin-top:var(--space-3xl)}
+.page{padding-left:max(var(--space-page-inline),env(safe-area-inset-left,0px));padding-right:max(var(--space-page-inline),env(safe-area-inset-right,0px));max-width:var(--layout-max);margin-inline:auto}
+
+/* ---- Intestazione ---- */
+.site-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-m);min-height:var(--header-height);padding-block:var(--space-s)}
+.site-header .logo{display:inline-flex;align-items:center;text-decoration:none}
+.site-header .logo svg{height:30px;width:auto}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-xs) var(--space-l)}
+.nav a{text-decoration:none;font-weight:var(--font-weight-medium);min-height:var(--target-min);display:inline-flex;align-items:center}
+.nav a:hover{text-decoration:underline}
+.menu-btn{display:none}
+@media (max-width:600px){.nav a:not(.btn){display:none}.menu-btn{display:inline-flex}}
+
+/* ---- Pulsanti ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--button-gap);min-height:var(--button-height);min-width:var(--button-min-width);padding-inline:var(--button-padding-inline);border-radius:var(--button-radius);font-weight:var(--button-font-weight);text-decoration:none;border:var(--button-border-width) solid transparent;transition:background-color var(--motion-duration-state) var(--motion-easing)}
+.btn-primary{background:var(--button-primary-bg);color:var(--button-primary-text)}
+.btn-primary:hover{background:var(--button-primary-bg-hover)}
+.btn-secondary{background:var(--button-secondary-bg);color:var(--button-secondary-text);border-color:var(--button-secondary-border)}
+.btn-secondary:hover{background:var(--button-secondary-bg-hover)}
+.btn-row{display:flex;flex-wrap:wrap;gap:var(--space-s)}
+
+/* ---- Copertina ---- */
+.cover{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--space-xl);align-items:end;padding-block:var(--space-l) var(--space-2xl)}
+.cover .text-cover{font-size:clamp(2.25rem,4.4vw,4rem)}
+.cover-copy{display:grid;gap:var(--space-l);align-content:start}
+.cover-copy p{font-size:var(--font-size-h3);line-height:var(--line-height-text);color:var(--color-text-muted)}
+.cover-figure{margin:0;border:var(--border-width-decor) solid var(--color-border-decor);border-radius:var(--radius-map);overflow:hidden;background:var(--color-surface-muted)}
+.cover-figure img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.skip-intro{font-size:var(--font-size-small)}
+
+/* capitoli in versione statica + Linea del percorso fissa */
+.chapters{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-2xl);padding-block:var(--space-2xl)}
+.chapter-list{display:grid;gap:var(--space-2xl);padding:0;list-style:none}
+.chapter-list li{display:grid;gap:var(--space-xs);max-width:none}
+.chapter-list .n{font-family:var(--font-display);font-stretch:var(--font-stretch-display);font-weight:var(--font-weight-display);font-size:var(--font-size-h2);color:var(--color-text-muted)}
+.chapter-list p{color:var(--color-text)}
+.sticky-line{position:sticky;top:calc(var(--header-height) + var(--space-m));align-self:start;background:var(--panel-bg);border:var(--border-width-decor) solid var(--panel-border);border-radius:var(--panel-radius);padding:var(--panel-padding);display:grid;gap:var(--space-s)}
+.sticky-line h3{font-size:var(--font-size-h3)}
+
+.promises{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-xl);padding-block:var(--space-2xl);border-top:var(--border-width-decor) solid var(--color-border-decor)}
+.promises h3{margin-bottom:var(--space-xs)}
+.sources{padding-block:var(--space-xl);display:grid;gap:var(--space-s)}
+.examples{padding-block:var(--space-xl) var(--space-3xl);display:grid;gap:var(--space-m)}
+.example-list{list-style:none;padding:0;display:grid;border-top:var(--border-width-decor) solid var(--color-border-decor)}
+.example-list li{max-width:none;border-bottom:var(--border-width-decor) solid var(--color-border-decor)}
+.example-list a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-m);align-items:center;min-height:var(--control-height);padding-block:var(--space-s);text-decoration:none}
+.example-list a:hover .ex-name{text-decoration:underline}
+.ex-name{font-weight:var(--font-weight-bold)}
+.ex-params{color:var(--color-text-muted)}
+
+/* ---- Linea del percorso ---- */
+.route-line svg{width:100%;height:auto;overflow:visible}
+.route-line ol{list-style:none;padding:0;display:grid;gap:var(--space-2xs);margin-top:var(--space-s)}
+.route-line ol li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:var(--space-s);align-items:center;max-width:none;min-height:var(--target-min)}
+.route-line .km{color:var(--color-text-muted)}
+
+/* ---- Risultato ---- */
+.app-header{border-bottom:var(--border-width-decor) solid var(--color-border-decor);background:var(--color-surface)}
+.result-head{display:grid;gap:var(--space-s);padding-block:var(--space-l)}
+.notice{display:grid;grid-template-columns:24px minmax(0,1fr);gap:var(--space-s);padding:var(--notice-padding);border-radius:var(--notice-radius);border-left:var(--notice-border-width) solid var(--notice-info-border);background:var(--notice-info-bg)}
+.notice p{max-width:none}
+.summary{display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-xl);align-items:baseline}
+.summary .big{font-family:var(--font-display);font-stretch:var(--font-stretch-display);font-weight:var(--font-weight-display);font-size:var(--font-size-h2)}
+.params{display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-l);align-items:center;color:var(--color-text-muted)}
+.result-grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--space-l);padding-block:var(--space-m) var(--space-3xl)}
+.map-wrap{display:grid;gap:var(--space-s)}
+.map-tools{display:flex;flex-wrap:wrap;gap:var(--space-s);justify-content:space-between}
+.seg{display:inline-flex;border:var(--border-width-control) solid var(--color-border-control);border-radius:var(--radius-control);overflow:hidden}
+.seg button{min-height:var(--target-min);padding-inline:var(--space-m);background:var(--color-surface);border:0;font-weight:var(--font-weight-medium)}
+.seg button[aria-pressed="true"]{background:var(--color-action);color:var(--color-on-action)}
+.map{margin:0;border:var(--border-width-decor) solid var(--color-border-decor);border-radius:var(--map-radius);background:var(--map-land);min-height:var(--map-min-height)}
+.map img{width:100%;height:auto}
+.panel{background:var(--panel-bg);border:var(--border-width-decor) solid var(--panel-border);border-radius:var(--panel-radius);padding:var(--panel-padding);display:grid;gap:var(--space-m);align-content:start}
+.legs{list-style:none;padding:0;display:grid;gap:var(--space-m)}
+.legs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-s);max-width:none}
+.legs .time{font-weight:var(--font-weight-bold)}
+.badge{display:inline-flex;align-items:center;min-height:28px;padding-inline:var(--space-xs);border-radius:var(--route-line-badge-radius);background:var(--route-line-badge-bg);color:var(--route-line-badge-text);font-weight:var(--font-weight-bold);font-size:var(--font-size-small)}
+.elements{list-style:none;padding:0;display:grid;gap:var(--space-m)}
+.elements li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:var(--space-s);max-width:none}
+.elements .kind{color:var(--color-text-muted);font-size:var(--font-size-small)}
+
+@media (max-width: 900px){
+  .cover,.chapters,.result-grid{grid-template-columns:1fr}
+  .cover-figure{order:-1}
+  .promises{grid-template-columns:1fr}
+  .sticky-line{position:static}
+}
+</style>
+
+<div class="page">
+<p class="board-label">Tavola 1: Copertina (modalità Esperienza → Persuadere). Versione statica: la scena 3D si aggiunge sopra senza spostare il contenuto.</p>
+
+<a class="skip-link" href="#contenuto">Salta al contenuto</a>
+<header class="site-header">
+  <a class="logo" href="#" aria-label="OpenAccessMap, copertina">{{LOGO}}</a>
+  <nav class="nav" aria-label="Principale">
+    <a href="#">Il progetto</a><a href="#">Esempi</a><a href="#">Accessibilità</a><a href="#">Accedi</a>
+    <a class="btn btn-primary" href="#">Calcola un percorso</a>
+    <button class="btn btn-secondary menu-btn" type="button" aria-expanded="false">Menu</button>
+  </nav>
+</header>
+
+<main id="contenuto">
+<section class="cover" aria-labelledby="cover-title">
+  <div class="cover-copy">
+    <h1 id="cover-title" class="text-cover">Vedi prima di uscire il percorso che puoi fare davvero.</h1>
+    <p>Ostacoli sui tratti a piedi, mezzi e fermate accessibili, orari sulla tua velocità. A Milano.</p>
+    <div class="btn-row"><a class="btn btn-primary" href="#">Calcola un percorso</a><a class="btn btn-secondary" href="#">Guarda un esempio reale</a></div>
+    <a class="skip-intro" href="#promesse">Salta l'introduzione</a>
+  </div>
+  <figure class="cover-figure">
+    <picture>
+      <source media="(max-width: 600px)" srcset="{{COVER390}}">
+      <img src="{{COVER1440}}" alt="Plastico bianco di Milano visto dall'alto tra corso Magenta e il Castello Sforzesco, attraversato dal filo arancio di un percorso con un ostacolo e due servizi segnati." width="1440" height="900">
+    </picture>
+  </figure>
+</section>
+
+<section class="chapters" aria-label="Come funziona, in quattro capitoli">
+  <ol class="chapter-list">
+    <li><span class="n" aria-hidden="true">1</span><h2>Il problema lo scopri sul posto</h2><p>Un gradino senza scivolo o un ascensore della metro fermo si scoprono quando ci sei davanti.</p></li>
+    <li><span class="n" aria-hidden="true">2</span><h2>Scegli dove vai e come ti muovi</h2><p>Partenza, arrivo, sedia a rotelle sì o no, mezzi pubblici sì o no, la tua velocità da 0,5 a 10 km/h.</p></li>
+    <li><span class="n" aria-hidden="true">3</span><h2>Gli ostacoli, prima di partire</h2><p>Sui tratti a piedi il percorso prova ad aggirare gli ostacoli mappati in OpenStreetMap e ti mostra quelli che restano. Mezzi e fermate non accessibili vengono evitati nel calcolo.</p></li>
+    <li><span class="n" aria-hidden="true">4</span><h2>Arrivi, sui tuoi tempi</h2><p>Orari e durata calcolati alla tua velocità. Prova con un esempio reale o con i tuoi indirizzi.</p></li>
+  </ol>
+  <aside class="sticky-line route-line" aria-labelledby="line-cover">
+    <h3 id="line-cover">La linea del percorso</h3>
+    {{ROUTELINE}}
+    <p class="text-small text-muted">Esempio reale: da piazzale Baracca all'Ortomercato, calcolato il 30 novembre 2026 alle 21:24. Nella scena questa linea resta ferma e si riempie capitolo dopo capitolo.</p>
+  </aside>
+</section>
+
+<section class="promises" id="promesse" aria-label="Cosa fa OpenAccessMap">
+  <div><h3>Ostacoli in vista</h3><p>Sui tratti a piedi il percorso prova ad aggirarli e ti mostra quelli che restano, con la foto della strada.</p></div>
+  <div><h3>Mezzi e fermate accessibili</h3><p>Il calcolo evita mezzi e fermate segnati come non accessibili.</p></div>
+  <div><h3>I tuoi tempi</h3><p>Orari e durata sulla velocità che scegli, da 0,5 a 10 km/h.</p></div>
+</section>
+
+<section class="sources" aria-labelledby="fonti">
+  <h2 id="fonti">Da dove vengono i dati</h2>
+  <p>Strade, bordi, scivoli, panchine e bagni da OpenStreetMap. Orari dei mezzi dai dati ATM. Percorsi calcolati da OpenTripPlanner e OpenRouteService.</p>
+</section>
+
+<section class="examples" aria-labelledby="esempi">
+  <h2 id="esempi">Esempi reali, senza account</h2>
+  <ul class="example-list">
+    <li><a href="#"><span class="ex-name">Da Centrale a Lima</span><span class="ex-params">mezzi ammessi, 5 km/h</span></a></li>
+    <li><a href="#"><span class="ex-name">Da Centrale a Lima, passo lento</span><span class="ex-params">mezzi ammessi, 1 km/h</span></a></li>
+    <li><a href="#"><span class="ex-name">Breve tragitto tra Duomo e Cordusio</span><span class="ex-params">senza mezzi, 5 km/h</span></a></li>
+    <li><a href="#"><span class="ex-name">Da piazzale Baracca all'Ortomercato</span><span class="ex-params">mezzi ammessi, 5 km/h</span></a></li>
+  </ul>
+</section>
+</main>
+
+<p class="board-label">Tavola 2: Risultato in modalità esempio (modalità Operare). Dati e geometria reali del backend, resi con lo stile «gesso».</p>
+</div>
+
+<header class="app-header"><div class="page site-header">
+  <a class="logo" href="#" aria-label="OpenAccessMap">{{LOGO}}</a>
+  <nav class="nav" aria-label="Applicazione"><a href="#">Pianifica</a><a href="#">Esempi</a><a href="#">Accessibilità</a><a href="#">Accedi</a><button class="btn btn-secondary menu-btn" type="button" aria-expanded="false">Menu</button></nav>
+</div></header>
+
+<div class="page">
+<section class="result-head" aria-labelledby="res-title">
+  <h1 id="res-title">Da piazzale Baracca all'Ortomercato</h1>
+  <div class="summary"><span class="big text-tabular">58 min</span><span class="text-tabular">partenza 21:24, arrivo 22:22</span><span>1 ostacolo, 2 servizi</span></div>
+  <div class="params"><span>Esempio reale, calcolato ora. Parametri fissi: in sedia a rotelle, con i mezzi pubblici, 5 km/h.</span><a class="btn btn-secondary" href="#">Prova con i tuoi indirizzi</a></div>
+  <div class="notice" role="note"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><p>Stato degli ascensori non disponibile per le fermate. Le fermate segnate come non accessibili sono comunque evitate nel calcolo.</p></div>
+</section>
+
+<div class="result-grid">
+  <div class="map-wrap">
+    <div class="map-tools">
+      <div class="seg" role="group" aria-label="Vista"><button type="button" aria-pressed="true">Mappa</button><button type="button" aria-pressed="false">3D</button></div>
+      <div class="seg" role="group" aria-label="Fondo mappa"><button type="button" aria-pressed="true">Stradale</button><button type="button" aria-pressed="false">Satellite</button></div>
+    </div>
+    <figure class="map">
+      <picture><source media="(max-width: 600px)" srcset="{{RES390}}"><img src="{{RES900}}" alt="Mappa del percorso: partenza vicino a piazzale Baracca, tratto a piedi verso corso Magenta con un bordo alto, tram 16 fino a viale Molise, ultimo tratto a piedi fino all'Ortomercato." width="900" height="620"></picture>
+    </figure>
+    <section class="panel route-line" aria-labelledby="line-res"><h2 id="line-res" class="text-h3">La linea del percorso</h2>{{ROUTELINE}}</section>
+  </div>
+
+  <div style="display:grid;gap:var(--space-l);align-content:start">
+    <section class="panel" aria-labelledby="tappe"><h2 id="tappe" class="text-h3">Tappe</h2>
+      <ol class="legs">
+        <li><span class="time text-tabular">21:24</span><div><strong>In carrozzina, 15 min, 1,1 km</strong><br>Fino a C.so Magenta Via Nirone</div></li>
+        <li><span class="time text-tabular">21:39</span><div><span class="badge">Tram 16</span> <strong>31 min, 5,2 km</strong><br>Sali a C.so Magenta Via Nirone, scendi a V.le Molise. Stato dell'ascensore non disponibile.</div></li>
+        <li><span class="time text-tabular">22:10</span><div><strong>In carrozzina, 12 min, 1,0 km</strong><br>Fino all'arrivo</div></li>
+      </ol>
+    </section>
+    <section class="panel" aria-labelledby="elementi"><h2 id="elementi" class="text-h3">Lungo i tratti a piedi</h2>
+      <ul class="elements">
+        <li>{{ICON_OBS}}<div><strong>Bordo marciapiede</strong><span class="kind"> · ostacolo</span><br>Marciapiede con bordo alto, difficile da superare. A 414 m dalla partenza. <a href="#">Apri in Street View</a></div></li>
+        <li>{{ICON_SVC}}<div><strong>Fontana</strong><span class="kind"> · servizio</span><br>Per bere o riempire la borraccia. A 38 m. <a href="#">Apri in Street View</a></div></li>
+        <li>{{ICON_SVC}}<div><strong>Bar</strong><span class="kind"> · servizio</span><br>Bar accessibile in sedia a rotelle. A 743 m. <a href="#">Apri in Street View</a></div></li>
+      </ul>
+      <p class="text-small text-muted">I dati vengono da OpenStreetMap e possono essere incompleti.</p>
+    </section>
+  </div>
+</div>
+</div>

@@ -21,10 +21,10 @@
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
 
 ## Fase corrente
-Fase 5: Plastico scelto; direzione artistica scritta (`docs/design.md` §3) e logo; design system in costruzione (`architetto-design-system`).
+Fase 5: direzione Plastico, token e base scritti, mockup di copertina e risultato pubblicati; `architetto-design-system` completa DESIGN.md, design-tokens.json e schede dei componenti (ripreso dopo il limite di utilizzo).
 
 ## Prossima azione
-Ricevere il design system, mockup di copertina e risultato a 1440 e 390 con i token, critica `critico-design` (cancelli 5 e 5b), approvazione della persona.
+Al termine dell'agente: critica `critico-design` di sistema e mockup (cancelli 5 e 5b), correzioni, approvazione della persona del mockup (https://claude.ai/artifact/Gyw7o9ohcCW9M2ycZAg2RY).
 
 ## Domande aperte
 - Il redesign deve sostituire l'interfaccia servita da Flask o affiancarla? (fase 4)

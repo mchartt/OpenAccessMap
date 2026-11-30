@@ -1,0 +1,927 @@
+{
+  "$description": "OpenAccessMap, sistema «Plastico» 1.0.0. Generato da frontend/src/styles/tokens.css (fonte unica). Riferimenti {livello.nome} = var(--nome).",
+  "primitive": {
+    "oam-color-gesso": {
+      "$value": "#F3F4F2",
+      "$type": "color",
+      "$extensions": {
+        "org.openaccessmap.css": "oklch(96.58% 0.0028 128.49)"
+      }
+    },
+    "oam-color-bianco": {
+      "$value": "#FFFFFF",
+      "$type": "color",
+      "$extensions": {
+        "org.openaccessmap.css": "oklch(100% 0 0)"
+      }
+    },
+    "oam-color-grafite": {
+      "$value": "#1C2125",
+      "$type": "color",
+      "$extensions": {
+        "org.openaccessmap.css": "oklch(24.44% 0.0106 242.15)"
+      }
+    },
+    "oam-color-grafite-medio": {
+      "$value": "#3A4145",
+      "$type": "color",
+      "$extensions": {
+        "org.openaccessmap.css": "oklch(37.03% 0.0116 232.7)"
+      },
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "oam-color-grafite-chiaro": {
+      "$value": "#5B6368",
+      "$type": "color",
+      "$extensions": {
+        "org.openaccessmap.css": "oklch(49.45% 0.0128 235.04)"
+      }
+    },
+    "oam-color-bordo": {
+      "$value": "#7A817E",
+      "$type": "color",
+      "$extensions": {
+        "org.openaccessmap.css": "oklch(59.64% 0.0094 168.55)"
+      }
+    },
+    "oam-color-cartone": {
+      "$value": "#AEB4B1",
+      "$type": "color",
+      "$extensions": {
+        "org.openaccessmap.css": "oklch(76.43% 0.0079 164.87)"
+      }
+    },
+    "oam-color-base": {
+      "$value": "#E6E8E6",
+      "$type": "color",
+      "$extensions": {
+        "org.openaccessmap.css": "oklch(92.89% 0.0034 145.55)"
+      }
+    },
+    "oam-color-filo": {
+      "$value": "#E2531B",
+      "$type": "color",
+      "$extensions": {
+        "org.openaccessmap.css": "oklch(62.79% 0.1888 38.87)"
+      }
+    },
+    "oam-color-rosso-freno": {
+      "$value": "#B8312F",
+      "$type": "color",
+      "$extensions": {
+        "org.openaccessmap.css": "oklch(52.19% 0.1723 26.17)"
+      }
+    },
+    "oam-color-verde-varco": {
+      "$value": "#1E7A4E",
+      "$type": "color",
+      "$extensions": {
+        "org.openaccessmap.css": "oklch(51.54% 0.1096 157.45)"
+      }
+    },
+    "oam-color-blu-sosta": {
+      "$value": "#2D5BA8",
+      "$type": "color",
+      "$extensions": {
+        "org.openaccessmap.css": "oklch(48.08% 0.1338 260.09)"
+      }
+    },
+    "oam-color-rosa-freno": {
+      "$value": "#FCE9E3",
+      "$type": "color",
+      "$extensions": {
+        "org.openaccessmap.css": "oklch(94.76% 0.0223 38.33)"
+      }
+    },
+    "oam-font-archivo": {
+      "$value": [
+        "Archivo",
+        "Archivo Expanded",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$type": "fontFamily"
+    },
+    "oam-font-atkinson": {
+      "$value": [
+        "Atkinson Hyperlegible Next",
+        "Atkinson Hyperlegible",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$type": "fontFamily"
+    },
+    "oam-font-stretch-wide": {
+      "$value": "125%",
+      "$extensions": {
+        "org.openaccessmap.css": "125%"
+      }
+    },
+    "oam-font-weight-400": {
+      "$value": 400,
+      "$type": "fontWeight"
+    },
+    "oam-font-weight-600": {
+      "$value": 600,
+      "$type": "fontWeight"
+    },
+    "oam-font-weight-700": {
+      "$value": 700,
+      "$type": "fontWeight"
+    },
+    "oam-font-weight-800": {
+      "$value": 800,
+      "$type": "fontWeight"
+    },
+    "oam-font-size-cover": {
+      "$value": "clamp(2.5rem, 6vw, 4.75rem)",
+      "$extensions": {
+        "org.openaccessmap.css": "clamp(2.5rem, 6vw, 4.75rem)"
+      }
+    },
+    "oam-font-size-h1": {
+      "$value": "clamp(2rem, 4vw, 3rem)",
+      "$extensions": {
+        "org.openaccessmap.css": "clamp(2rem, 4vw, 3rem)"
+      }
+    },
+    "oam-font-size-h2": {
+      "$value": "clamp(1.5rem, 2.6vw, 2rem)",
+      "$extensions": {
+        "org.openaccessmap.css": "clamp(1.5rem, 2.6vw, 2rem)"
+      }
+    },
+    "oam-font-size-h3": {
+      "$value": "1.375rem",
+      "$type": "dimension"
+    },
+    "oam-font-size-body": {
+      "$value": "1.125rem",
+      "$type": "dimension"
+    },
+    "oam-font-size-small": {
+      "$value": "1rem",
+      "$type": "dimension"
+    },
+    "oam-line-height-display": {
+      "$value": 1.1,
+      "$type": "number",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "oam-line-height-heading": {
+      "$value": 1.2,
+      "$type": "number",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "oam-line-height-text": {
+      "$value": 1.55,
+      "$type": "number"
+    },
+    "oam-space-1": {
+      "$value": "4px",
+      "$type": "dimension"
+    },
+    "oam-space-2": {
+      "$value": "8px",
+      "$type": "dimension"
+    },
+    "oam-space-3": {
+      "$value": "12px",
+      "$type": "dimension"
+    },
+    "oam-space-4": {
+      "$value": "16px",
+      "$type": "dimension"
+    },
+    "oam-space-6": {
+      "$value": "24px",
+      "$type": "dimension"
+    },
+    "oam-space-8": {
+      "$value": "32px",
+      "$type": "dimension"
+    },
+    "oam-space-12": {
+      "$value": "48px",
+      "$type": "dimension"
+    },
+    "oam-space-16": {
+      "$value": "64px",
+      "$type": "dimension"
+    },
+    "oam-space-24": {
+      "$value": "96px",
+      "$type": "dimension"
+    },
+    "oam-radius-0": {
+      "$value": "0px",
+      "$type": "dimension"
+    },
+    "oam-radius-4": {
+      "$value": "4px",
+      "$type": "dimension"
+    },
+    "oam-radius-8": {
+      "$value": "8px",
+      "$type": "dimension"
+    },
+    "oam-border-1": {
+      "$value": "1px",
+      "$type": "dimension"
+    },
+    "oam-border-2": {
+      "$value": "2px",
+      "$type": "dimension"
+    },
+    "oam-border-3": {
+      "$value": "3px",
+      "$type": "dimension"
+    },
+    "oam-border-4": {
+      "$value": "4px",
+      "$type": "dimension"
+    },
+    "oam-size-44": {
+      "$value": "44px",
+      "$type": "dimension"
+    },
+    "oam-size-48": {
+      "$value": "48px",
+      "$type": "dimension"
+    },
+    "oam-duration-160": {
+      "$value": "160ms",
+      "$type": "duration"
+    },
+    "oam-duration-240": {
+      "$value": "240ms",
+      "$type": "duration"
+    },
+    "oam-duration-600": {
+      "$value": "600ms",
+      "$type": "duration"
+    },
+    "oam-easing-standard": {
+      "$value": [
+        0.2,
+        0.7,
+        0.2,
+        1.0
+      ],
+      "$type": "cubicBezier"
+    },
+    "oam-z-0": {
+      "$value": "0px",
+      "$type": "dimension"
+    },
+    "oam-z-10": {
+      "$value": 10,
+      "$type": "number"
+    },
+    "oam-z-20": {
+      "$value": 20,
+      "$type": "number"
+    },
+    "oam-z-30": {
+      "$value": 30,
+      "$type": "number"
+    },
+    "oam-z-40": {
+      "$value": 40,
+      "$type": "number"
+    },
+    "oam-z-50": {
+      "$value": 50,
+      "$type": "number"
+    }
+  },
+  "semantic": {
+    "color-bg": {
+      "$value": "{primitive.oam-color-gesso}"
+    },
+    "color-surface": {
+      "$value": "{primitive.oam-color-bianco}"
+    },
+    "color-surface-muted": {
+      "$value": "{primitive.oam-color-base}"
+    },
+    "color-surface-pressed": {
+      "$value": "{primitive.oam-color-cartone}"
+    },
+    "color-text": {
+      "$value": "{primitive.oam-color-grafite}"
+    },
+    "color-text-muted": {
+      "$value": "{primitive.oam-color-grafite-chiaro}"
+    },
+    "color-text-inverse": {
+      "$value": "{primitive.oam-color-bianco}"
+    },
+    "color-link": {
+      "$value": "{primitive.oam-color-grafite}"
+    },
+    "color-border-control": {
+      "$value": "{primitive.oam-color-bordo}"
+    },
+    "color-border-control-hover": {
+      "$value": "{primitive.oam-color-grafite-chiaro}"
+    },
+    "color-border-decor": {
+      "$value": "{primitive.oam-color-cartone}"
+    },
+    "color-action": {
+      "$value": "{primitive.oam-color-grafite}"
+    },
+    "color-action-hover": {
+      "$value": "{primitive.oam-color-grafite-medio}"
+    },
+    "color-action-active": {
+      "$value": "{primitive.oam-color-grafite-chiaro}"
+    },
+    "color-on-action": {
+      "$value": "{primitive.oam-color-bianco}"
+    },
+    "color-disabled-surface": {
+      "$value": "{primitive.oam-color-base}"
+    },
+    "color-disabled-text": {
+      "$value": "{primitive.oam-color-grafite-chiaro}"
+    },
+    "color-disabled-border": {
+      "$value": "{primitive.oam-color-cartone}"
+    },
+    "color-route": {
+      "$value": "{primitive.oam-color-filo}"
+    },
+    "color-route-casing": {
+      "$value": "{primitive.oam-color-grafite}"
+    },
+    "color-stop-fill": {
+      "$value": "{primitive.oam-color-bianco}"
+    },
+    "color-stop-stroke": {
+      "$value": "{primitive.oam-color-grafite}"
+    },
+    "color-obstacle": {
+      "$value": "{primitive.oam-color-rosso-freno}"
+    },
+    "color-obstacle-shape": {
+      "$value": "{primitive.oam-color-grafite}"
+    },
+    "color-facilitator": {
+      "$value": "{primitive.oam-color-verde-varco}"
+    },
+    "color-service": {
+      "$value": "{primitive.oam-color-blu-sosta}"
+    },
+    "color-on-element": {
+      "$value": "{primitive.oam-color-bianco}"
+    },
+    "color-element-halo": {
+      "$value": "{primitive.oam-color-bianco}"
+    },
+    "color-line-badge": {
+      "$value": "{primitive.oam-color-grafite}"
+    },
+    "color-on-line-badge": {
+      "$value": "{primitive.oam-color-bianco}"
+    },
+    "color-danger": {
+      "$value": "{primitive.oam-color-rosso-freno}"
+    },
+    "color-danger-surface": {
+      "$value": "{primitive.oam-color-rosa-freno}"
+    },
+    "color-success": {
+      "$value": "{primitive.oam-color-verde-varco}"
+    },
+    "color-focus": {
+      "$value": "{primitive.oam-color-grafite}"
+    },
+    "color-focus-halo": {
+      "$value": "{primitive.oam-color-bianco}"
+    },
+    "color-selection-bg": {
+      "$value": "{primitive.oam-color-grafite}"
+    },
+    "color-selection-text": {
+      "$value": "{primitive.oam-color-bianco}"
+    },
+    "color-caret": {
+      "$value": "{primitive.oam-color-grafite}"
+    },
+    "color-accent-control": {
+      "$value": "{primitive.oam-color-grafite}"
+    },
+    "color-scrollbar-thumb": {
+      "$value": "{primitive.oam-color-bordo}"
+    },
+    "color-scrollbar-track": {
+      "$value": "{primitive.oam-color-base}"
+    },
+    "color-map-land": {
+      "$value": "{primitive.oam-color-base}"
+    },
+    "color-map-building": {
+      "$value": "{primitive.oam-color-cartone}"
+    },
+    "color-map-road": {
+      "$value": "{primitive.oam-color-bianco}"
+    },
+    "font-display": {
+      "$value": "{primitive.oam-font-archivo}"
+    },
+    "font-text": {
+      "$value": "{primitive.oam-font-atkinson}"
+    },
+    "font-stretch-display": {
+      "$value": "{primitive.oam-font-stretch-wide}"
+    },
+    "font-weight-regular": {
+      "$value": "{primitive.oam-font-weight-400}"
+    },
+    "font-weight-medium": {
+      "$value": "{primitive.oam-font-weight-600}"
+    },
+    "font-weight-bold": {
+      "$value": "{primitive.oam-font-weight-700}"
+    },
+    "font-weight-display": {
+      "$value": "{primitive.oam-font-weight-800}"
+    },
+    "font-size-cover": {
+      "$value": "{primitive.oam-font-size-cover}"
+    },
+    "font-size-h1": {
+      "$value": "{primitive.oam-font-size-h1}"
+    },
+    "font-size-h2": {
+      "$value": "{primitive.oam-font-size-h2}"
+    },
+    "font-size-h3": {
+      "$value": "{primitive.oam-font-size-h3}"
+    },
+    "font-size-body": {
+      "$value": "{primitive.oam-font-size-body}"
+    },
+    "font-size-small": {
+      "$value": "{primitive.oam-font-size-small}"
+    },
+    "line-height-display": {
+      "$value": "{primitive.oam-line-height-display}"
+    },
+    "line-height-heading": {
+      "$value": "{primitive.oam-line-height-heading}"
+    },
+    "line-height-text": {
+      "$value": "{primitive.oam-line-height-text}"
+    },
+    "measure": {
+      "$value": "66ch",
+      "$extensions": {
+        "org.openaccessmap.css": "66ch"
+      }
+    },
+    "space-2xs": {
+      "$value": "{primitive.oam-space-1}"
+    },
+    "space-xs": {
+      "$value": "{primitive.oam-space-2}"
+    },
+    "space-s": {
+      "$value": "{primitive.oam-space-3}"
+    },
+    "space-m": {
+      "$value": "{primitive.oam-space-4}"
+    },
+    "space-l": {
+      "$value": "{primitive.oam-space-6}"
+    },
+    "space-xl": {
+      "$value": "{primitive.oam-space-8}"
+    },
+    "space-2xl": {
+      "$value": "{primitive.oam-space-12}"
+    },
+    "space-3xl": {
+      "$value": "{primitive.oam-space-16}"
+    },
+    "space-4xl": {
+      "$value": "{primitive.oam-space-24}"
+    },
+    "space-section": {
+      "$value": "clamp(var(--oam-space-12), 8vw, var(--oam-space-24))",
+      "$extensions": {
+        "org.openaccessmap.css": "clamp(var(--oam-space-12), 8vw, var(--oam-space-24))"
+      },
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "space-page-inline": {
+      "$value": "clamp(var(--oam-space-4), 4vw, var(--oam-space-12))",
+      "$extensions": {
+        "org.openaccessmap.css": "clamp(var(--oam-space-4), 4vw, var(--oam-space-12))"
+      },
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "grid-columns": {
+      "$value": 12,
+      "$type": "number"
+    },
+    "grid-gutter": {
+      "$value": "{primitive.oam-space-6}"
+    },
+    "layout-max": {
+      "$value": "90rem",
+      "$type": "dimension",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "header-height": {
+      "$value": "{primitive.oam-space-16}",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "radius-control": {
+      "$value": "{primitive.oam-radius-4}"
+    },
+    "radius-panel": {
+      "$value": "{primitive.oam-radius-8}"
+    },
+    "radius-map": {
+      "$value": "{primitive.oam-radius-0}"
+    },
+    "border-width-decor": {
+      "$value": "{primitive.oam-border-1}"
+    },
+    "border-width-control": {
+      "$value": "{primitive.oam-border-2}",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "border-width-emphasis": {
+      "$value": "{primitive.oam-border-4}",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "focus-ring-width": {
+      "$value": "{primitive.oam-border-3}"
+    },
+    "focus-ring-gap": {
+      "$value": "{primitive.oam-border-2}"
+    },
+    "target-min": {
+      "$value": "{primitive.oam-size-44}"
+    },
+    "control-height": {
+      "$value": "{primitive.oam-size-48}"
+    },
+    "motion-duration-state": {
+      "$value": "{primitive.oam-duration-160}"
+    },
+    "motion-duration-panel": {
+      "$value": "{primitive.oam-duration-240}"
+    },
+    "motion-duration-map": {
+      "$value": "{primitive.oam-duration-600}"
+    },
+    "motion-easing": {
+      "$value": "{primitive.oam-easing-standard}"
+    },
+    "z-base": {
+      "$value": "{primitive.oam-z-0}"
+    },
+    "z-map-controls": {
+      "$value": "{primitive.oam-z-10}"
+    },
+    "z-sticky": {
+      "$value": "{primitive.oam-z-20}"
+    },
+    "z-header": {
+      "$value": "{primitive.oam-z-30}"
+    },
+    "z-dialog": {
+      "$value": "{primitive.oam-z-40}"
+    },
+    "z-skip-link": {
+      "$value": "{primitive.oam-z-50}"
+    }
+  },
+  "component": {
+    "button-height": {
+      "$value": "{semantic.control-height}"
+    },
+    "button-min-width": {
+      "$value": "{semantic.target-min}"
+    },
+    "button-padding-inline": {
+      "$value": "{semantic.space-l}"
+    },
+    "button-gap": {
+      "$value": "{semantic.space-xs}"
+    },
+    "button-radius": {
+      "$value": "{semantic.radius-control}"
+    },
+    "button-border-width": {
+      "$value": "{semantic.border-width-control}"
+    },
+    "button-font-weight": {
+      "$value": "{semantic.font-weight-bold}"
+    },
+    "button-primary-bg": {
+      "$value": "{semantic.color-action}"
+    },
+    "button-primary-bg-hover": {
+      "$value": "{semantic.color-action-hover}"
+    },
+    "button-primary-bg-active": {
+      "$value": "{semantic.color-action-active}"
+    },
+    "button-primary-text": {
+      "$value": "{semantic.color-on-action}"
+    },
+    "button-secondary-bg": {
+      "$value": "{semantic.color-surface}"
+    },
+    "button-secondary-bg-hover": {
+      "$value": "{semantic.color-surface-muted}"
+    },
+    "button-secondary-bg-active": {
+      "$value": "{semantic.color-surface-pressed}"
+    },
+    "button-secondary-text": {
+      "$value": "{semantic.color-text}"
+    },
+    "button-secondary-border": {
+      "$value": "{semantic.color-border-control}"
+    },
+    "button-quiet-text": {
+      "$value": "{semantic.color-link}"
+    },
+    "button-quiet-bg-hover": {
+      "$value": "{semantic.color-surface-muted}"
+    },
+    "button-disabled-bg": {
+      "$value": "{semantic.color-disabled-surface}"
+    },
+    "button-disabled-text": {
+      "$value": "{semantic.color-disabled-text}"
+    },
+    "button-disabled-border": {
+      "$value": "{semantic.color-disabled-border}"
+    },
+    "field-height": {
+      "$value": "{semantic.control-height}"
+    },
+    "field-padding-inline": {
+      "$value": "{semantic.space-s}"
+    },
+    "field-radius": {
+      "$value": "{semantic.radius-control}"
+    },
+    "field-border-width": {
+      "$value": "{semantic.border-width-control}"
+    },
+    "field-bg": {
+      "$value": "{semantic.color-surface}"
+    },
+    "field-text": {
+      "$value": "{semantic.color-text}"
+    },
+    "field-border": {
+      "$value": "{semantic.color-border-control}"
+    },
+    "field-border-hover": {
+      "$value": "{semantic.color-border-control-hover}"
+    },
+    "field-border-error": {
+      "$value": "{semantic.color-danger}"
+    },
+    "field-help-text": {
+      "$value": "{semantic.color-text-muted}"
+    },
+    "field-error-text": {
+      "$value": "{semantic.color-danger}"
+    },
+    "field-readonly-bg": {
+      "$value": "{semantic.color-surface-muted}"
+    },
+    "field-label-weight": {
+      "$value": "{semantic.font-weight-medium}"
+    },
+    "route-line-walk-width": {
+      "$value": "6px",
+      "$type": "dimension",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "route-line-transit-width": {
+      "$value": "16px",
+      "$type": "dimension",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "route-line-casing-width": {
+      "$value": "{semantic.border-width-control}"
+    },
+    "route-line-color": {
+      "$value": "{semantic.color-route}"
+    },
+    "route-line-casing": {
+      "$value": "{semantic.color-route-casing}"
+    },
+    "route-line-stop-radius": {
+      "$value": "9px",
+      "$type": "dimension",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "route-line-stop-stroke": {
+      "$value": "{semantic.border-width-emphasis}"
+    },
+    "route-line-stop-fill": {
+      "$value": "{semantic.color-stop-fill}"
+    },
+    "route-line-stop-stroke-color": {
+      "$value": "{semantic.color-stop-stroke}"
+    },
+    "route-line-tick-size": {
+      "$value": "28px",
+      "$type": "dimension",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "route-line-tick-target": {
+      "$value": "{semantic.target-min}"
+    },
+    "route-line-badge-bg": {
+      "$value": "{semantic.color-line-badge}"
+    },
+    "route-line-badge-text": {
+      "$value": "{semantic.color-on-line-badge}"
+    },
+    "route-line-badge-radius": {
+      "$value": "{semantic.radius-control}"
+    },
+    "marker-size": {
+      "$value": "28px",
+      "$type": "dimension",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "marker-target": {
+      "$value": "{semantic.target-min}"
+    },
+    "marker-halo-width": {
+      "$value": "{semantic.border-width-control}",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "marker-ring-width": {
+      "$value": "{semantic.focus-ring-width}",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "marker-halo": {
+      "$value": "{semantic.color-element-halo}"
+    },
+    "marker-pictogram": {
+      "$value": "{semantic.color-on-element}"
+    },
+    "marker-obstacle-shape": {
+      "$value": "{semantic.color-obstacle-shape}"
+    },
+    "marker-obstacle-ring": {
+      "$value": "{semantic.color-obstacle}"
+    },
+    "marker-facilitator": {
+      "$value": "{semantic.color-facilitator}"
+    },
+    "marker-service": {
+      "$value": "{semantic.color-service}"
+    },
+    "marker-endpoint-bg": {
+      "$value": "{semantic.color-action}"
+    },
+    "marker-endpoint-text": {
+      "$value": "{semantic.color-on-action}"
+    },
+    "map-radius": {
+      "$value": "{semantic.radius-map}"
+    },
+    "map-land": {
+      "$value": "{semantic.color-map-land}"
+    },
+    "map-building": {
+      "$value": "{semantic.color-map-building}"
+    },
+    "map-road": {
+      "$value": "{semantic.color-map-road}"
+    },
+    "map-road-casing": {
+      "$value": "{semantic.color-border-decor}"
+    },
+    "map-route-walk-width": {
+      "$value": "4px",
+      "$type": "dimension",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "map-route-transit-width": {
+      "$value": "10px",
+      "$type": "dimension",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "map-route-casing-width": {
+      "$value": "{semantic.border-width-control}"
+    },
+    "map-route-color": {
+      "$value": "{semantic.color-route}"
+    },
+    "map-route-casing": {
+      "$value": "{semantic.color-route-casing}"
+    },
+    "map-attribution-bg": {
+      "$value": "{semantic.color-surface}"
+    },
+    "map-attribution-text": {
+      "$value": "{semantic.color-text-muted}"
+    },
+    "map-control-size": {
+      "$value": "{semantic.target-min}"
+    },
+    "map-min-height": {
+      "$value": "20rem",
+      "$type": "dimension",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "map-transition": {
+      "$value": "{semantic.motion-duration-map}"
+    },
+    "notice-border-width": {
+      "$value": "{semantic.border-width-emphasis}"
+    },
+    "notice-radius": {
+      "$value": "{semantic.radius-panel}"
+    },
+    "notice-padding": {
+      "$value": "{semantic.space-m}"
+    },
+    "notice-text": {
+      "$value": "{semantic.color-text}"
+    },
+    "notice-danger-bg": {
+      "$value": "{semantic.color-danger-surface}"
+    },
+    "notice-danger-border": {
+      "$value": "{semantic.color-danger}"
+    },
+    "notice-success-bg": {
+      "$value": "{semantic.color-surface}"
+    },
+    "notice-success-border": {
+      "$value": "{semantic.color-success}"
+    },
+    "notice-info-bg": {
+      "$value": "{semantic.color-surface}"
+    },
+    "notice-info-border": {
+      "$value": "{semantic.color-border-control}"
+    },
+    "switch-width": {
+      "$value": "52px",
+      "$type": "dimension",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "switch-height": {
+      "$value": "28px",
+      "$type": "dimension",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "switch-radius": {
+      "$value": "{semantic.radius-control}"
+    },
+    "switch-track-off": {
+      "$value": "{semantic.color-surface}"
+    },
+    "switch-track-on": {
+      "$value": "{semantic.color-action}"
+    },
+    "switch-border": {
+      "$value": "{semantic.color-border-control}"
+    },
+    "switch-thumb-off": {
+      "$value": "{semantic.color-text-muted}"
+    },
+    "switch-thumb-on": {
+      "$value": "{semantic.color-on-action}"
+    },
+    "panel-bg": {
+      "$value": "{semantic.color-surface}"
+    },
+    "panel-border": {
+      "$value": "{semantic.color-border-decor}"
+    },
+    "panel-radius": {
+      "$value": "{semantic.radius-panel}"
+    },
+    "panel-padding": {
+      "$value": "{semantic.space-l}"
+    }
+  },
+  "$extensions": {
+    "org.openaccessmap.reducedMotion": {
+      "semantic.motion-duration-panel": "0ms",
+      "semantic.motion-duration-map": "0ms",
+      "attivazione": "prefers-reduced-motion: reduce oppure [data-motion=\"reduce\"]; [data-motion=\"full\"] ripristina"
+    }
+  }
+}
