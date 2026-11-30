@@ -1,0 +1,81 @@
+# Aggiunte per la pubblicazione su una VM (Oracle Cloud Always Free), da usare INSIEME al
+# docker-compose.yml del team, che resta intatto:
+#   docker compose -f docker-compose.yml -f deploy/oracle/docker-compose.oracle.yml up -d --build
+# Servizi aggiunti:
+#   litestream-restore  ripristina il database da Supabase Storage PRIMA che il backend lo apra
+#   litestream          copia in continuo ogni modifica del database su Supabase Storage
+#   web                 ponte + frontend (porta interna 8000)
+#   caddy               HTTPS automatico (Let's Encrypt) su $OAM_DOMAIN, porte 80 e 443
+services:
+  litestream-restore:
+    image: litestream/litestream:0.3.13
+    restart: "no"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        if [ -f /data/database.db ]; then echo "database presente: nessun ripristino";
+        else litestream restore -config /etc/litestream.yml -if-replica-exists /data/database.db; fi
+    env_file: [.env]
+    volumes:
+      - /opt/openaccessmap/data:/data
+      - ./deploy/oracle/litestream.yml:/etc/litestream.yml:ro
+
+  litestream:
+    image: litestream/litestream:0.3.13
+    restart: unless-stopped
+    command: ["replicate", "-config", "/etc/litestream.yml"]
+    env_file: [.env]
+    depends_on:
+      litestream-restore:
+        condition: service_completed_successfully
+    volumes:
+      - /opt/openaccessmap/data:/data
+      - ./deploy/oracle/litestream.yml:/etc/litestream.yml:ro
+
+  python-app:
+    # servizio del team: parte solo dopo il ripristino, così non crea un database vuoto al suo posto
+    depends_on:
+      litestream-restore:
+        condition: service_completed_successfully
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/oracle/Dockerfile.web
+    container_name: openaccessmap-bridge
+    restart: unless-stopped
+    depends_on:
+      litestream-restore:
+        condition: service_completed_successfully
+      otp:
+        condition: service_started
+    environment:
+      - ORS_API_KEY=${ORS_API_KEY}
+      - OTP_URL=http://otp:8080/otp/transmodel/v3
+      - FLASK_SECRET_KEY=${FLASK_SECRET_KEY:?FLASK_SECRET_KEY obbligatorio}
+      - DATABASE_PATH=/app/data/database.db
+      - OAM_PUBLIC_ORIGINS=${OAM_DOMAIN}
+    volumes:
+      - /opt/openaccessmap/data:/app/data
+    networks:
+      - default
+
+  caddy:
+    image: caddy:2.10.2
+    restart: unless-stopped
+    depends_on: [web]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - OAM_DOMAIN=${OAM_DOMAIN:?OAM_DOMAIN obbligatorio}
+    volumes:
+      - ./deploy/oracle/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - default
+
+volumes:
+  caddy_data:
+  caddy_config:

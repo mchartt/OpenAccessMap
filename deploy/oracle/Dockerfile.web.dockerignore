@@ -1,0 +1,14 @@
+# Contesto dell'immagine del ponte: solo ciò che serve (frontend sorgente, logo, app, bridge).
+**
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/astro.config.mjs
+!frontend/tsconfig.json
+!frontend/public/**
+!frontend/src/**
+!asset/originali/logo/**
+!app/**
+!bridge/**
+**/__pycache__
+**/*.pyc
+bridge/tests

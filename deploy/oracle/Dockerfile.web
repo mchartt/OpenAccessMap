@@ -1,0 +1,22 @@
+# Ponte (/api/v1 + /classic) e frontend costruito, in un solo processo (ADR-003).
+# Il backend del team (app/) è copiato così com'è: nessuna modifica.
+FROM node:22-slim AS frontend
+WORKDIR /src/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY frontend/ ./
+# Base.astro importa il logo da asset/originali (fuori da frontend/)
+COPY asset/originali/logo/ /src/asset/originali/logo/
+RUN npm run build
+
+FROM python:3.10-slim
+WORKDIR /app
+COPY app/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt waitress==3.0.2
+COPY app/ /app/app/
+COPY bridge/ /app/bridge/
+COPY --from=frontend /src/frontend/dist /app/frontend/dist
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OAM_HOST=0.0.0.0 OAM_PORT=8000 OAM_ENV=production
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health',timeout=4)"
+CMD ["python", "-m", "bridge.wsgi"]

@@ -20,7 +20,7 @@
 - [x] 6. Asset (`crea-asset`)
 - [ ] 7. Costruzione (`costruisci-sito` / `sito-film`) — IN CORSO: incrementi 1-5 fatti su 7
 - [ ] 8. Verifica (`verifica-sito`)
-- [ ] 9. Messa online (`deploy-sito`): da chiarire se previsto
+- [ ] 9. Messa online (`deploy-sito`) — IN CORSO: kit Oracle «Always Free» + Litestream→Supabase pronto e provato (`docs/deploy.md`); manca l'installazione sulla VM della persona
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
 
 ## Fase corrente
@@ -58,7 +58,10 @@ Verifiche: Vitest 91/91, ponte 24/24 contro il backend reale, `astro check`, `ts
 puliti, build ok, `verifica-pagina controlli` 0 errori su /pianifica/, /esempi/, /esempi/5/.
 
 ## Prossima azione
-Incremento 6 (Home dell'app: preferiti, ultime ricerche, profili; S3, S5). Revisioni degli
+Fase 9 anticipata su richiesta della persona: la persona crea progetto Supabase e VM Oracle e lancia
+`deploy/oracle/install.sh` (guida `deploy/oracle/LEGGIMI.md`); poi controlli di fumo sull'indirizzo
+pubblico. Completare l'informativa (`frontend/src/content/privacy.ts`, voci `[DA FORNIRE]`).
+Dopo: incremento 6 (Home dell'app: preferiti, ultime ricerche, profili; S3, S5). Revisioni degli
 incrementi 4-5 applicate (`docs/revisioni/fase7-inc45-*.md`: bloccante di sicurezza B1 corretto);
 restano aperte le metriche elencate in `docs/revisioni/fase7-metriche-frontend.txt`.
 Avvio in sviluppo: `ops/dev-up.sh` (OTP + backend :5000), `ops/bridge-up.sh` (ponte + sito :5100),
@@ -85,6 +88,10 @@ Avvio in sviluppo: `ops/dev-up.sh` (OTP + backend :5000), `ops/bridge-up.sh` (po
 Speso finora: 0 €. Servizi usati: OpenRouteService (piano gratuito, chiave della persona).
 
 ## Registro sessioni
+- 2026-11-30 (notte, cloud, 2): PR #1 unita; Render scartato (gratuito 512 MB < ~1,2 GB di OTP);
+  scelta della persona: Oracle Always Free + Litestream su Supabase; kit `deploy/oracle/` provato
+  qui con Docker (build, HTTPS, flusso reale, ripristino del database); informativa privacy in
+  bozza e campo salute di nuovo attivo.
 - 2026-11-30 (notte, cloud): revisioni di metà fase 7 rilanciate (i rapporti della sessione
   precedente non erano salvati) e applicate; nuovo ambiente cloud "OpenAccessMap" con segreto ORS
   (il precedente non era più disponibile); incremento 4 Pianifica completo e provato col backend
