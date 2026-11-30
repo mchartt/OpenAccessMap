@@ -1,0 +1,11 @@
+{
+  "recordedAt": "2026-11-30T20:31:50+00:00",
+  "note": "POST /api/v1/signup con username già usato",
+  "status": 409,
+  "body": {
+    "error": {
+      "code": "username_taken",
+      "retryable": false
+    }
+  }
+}

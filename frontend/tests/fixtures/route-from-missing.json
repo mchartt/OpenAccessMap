@@ -1,0 +1,12 @@
+{
+  "recordedAt": "2026-11-30T20:31:50+00:00",
+  "note": "POST /api/v1/route senza partenza",
+  "status": 422,
+  "body": {
+    "error": {
+      "code": "from_missing",
+      "retryable": false,
+      "warnings": []
+    }
+  }
+}

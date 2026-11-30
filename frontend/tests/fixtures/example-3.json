@@ -1,0 +1,152 @@
+{
+  "recordedAt": "2026-11-30T20:31:47+00:00",
+  "note": "GET /api/v1/examples/3",
+  "status": 200,
+  "body": {
+    "classicHtml": "<!DOCTYPE html>\n<html>\n<head>\n    \n    <meta http-equiv=\"content-type\" content=\"text/html; charset=UTF-8\" />\n    <script src=\"https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js\"></script>\n    <script src=\"https://code.jquery.com/jquery-3.7.1.min.js\"></script>\n    <script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js\"></script>\n    <script src=\"https://cd",
+    "degraded": false,
+    "elements": [
+      {
+        "description": "Marciapiede con bordo alto, difficile da superare.",
+        "facilitatorFor": [],
+        "id": "840368f2-6b16-43b7-baa0-3c592e58d983",
+        "kind": "obstacle",
+        "lat": 45.4643562,
+        "legIndex": 0,
+        "lon": 9.1843495,
+        "name": "Bordo Marciapiede",
+        "obstacleFor": ["Motoria"],
+        "serviceFor": []
+      },
+      {
+        "description": "Marciapiede con bordo alto, difficile da superare.",
+        "facilitatorFor": [],
+        "id": "7f821453-b119-4e13-bfb1-95e34584a8f4",
+        "kind": "obstacle",
+        "lat": 45.4648003,
+        "legIndex": 0,
+        "lon": 9.1820381,
+        "name": "Bordo Marciapiede",
+        "obstacleFor": ["Motoria"],
+        "serviceFor": []
+      },
+      {
+        "description": "Panchina per sedersi e riposare.",
+        "facilitatorFor": [],
+        "id": "4c15a34d-030e-454c-97db-8eb1bcec353e",
+        "kind": "service",
+        "lat": 45.4637684,
+        "legIndex": 0,
+        "lon": 9.1859259,
+        "name": "Panchina",
+        "obstacleFor": [],
+        "serviceFor": ["Motoria", "Visiva", "Uditiva"]
+      },
+      {
+        "description": "Panchina per sedersi e riposare.",
+        "facilitatorFor": [],
+        "id": "c075d821-ef26-43e2-9d94-38334b0b52a1",
+        "kind": "service",
+        "lat": 45.4637317,
+        "legIndex": 0,
+        "lon": 9.1859822,
+        "name": "Panchina",
+        "obstacleFor": [],
+        "serviceFor": ["Motoria", "Visiva", "Uditiva"]
+      },
+      {
+        "description": "Panchina per sedersi e riposare.",
+        "facilitatorFor": [],
+        "id": "9627e78d-49fc-4e80-8776-d4bfacbad07c",
+        "kind": "service",
+        "lat": 45.4636094,
+        "legIndex": 0,
+        "lon": 9.1861699,
+        "name": "Panchina",
+        "obstacleFor": [],
+        "serviceFor": ["Motoria", "Visiva", "Uditiva"]
+      },
+      {
+        "description": "Panchina per sedersi e riposare.",
+        "facilitatorFor": [],
+        "id": "6587c42f-facb-484d-a514-ae697c3700f1",
+        "kind": "service",
+        "lat": 45.4635692,
+        "legIndex": 0,
+        "lon": 9.1862316,
+        "name": "Panchina",
+        "obstacleFor": [],
+        "serviceFor": ["Motoria", "Visiva", "Uditiva"]
+      }
+    ],
+    "exampleId": 3,
+    "legs": [
+      {
+        "distanceM": 441,
+        "durationS": 346,
+        "endTime": "21:37",
+        "from": "Origin",
+        "geometry": [
+          [45.46357, 9.18281],
+          [45.46356, 9.18282],
+          [45.46356, 9.1828],
+          [45.46361, 9.18277],
+          [45.46349, 9.18237],
+          [45.46348, 9.18235],
+          [45.46355, 9.18229],
+          [45.46394, 9.18203],
+          [45.46415, 9.18195],
+          [45.46461, 9.18193],
+          [45.46475, 9.18191],
+          [45.46481, 9.18203],
+          [45.46481, 9.18205],
+          [45.46434, 9.18284],
+          [45.46425, 9.18304],
+          [45.46425, 9.18317],
+          [45.46431, 9.18374],
+          [45.46439, 9.18434],
+          [45.4644, 9.18443],
+          [45.46429, 9.18446],
+          [45.46417, 9.18457],
+          [45.46406, 9.18464],
+          [45.46373, 9.18535],
+          [45.46365, 9.18545],
+          [45.46388, 9.18583],
+          [45.46371, 9.18611],
+          [45.46353, 9.18638],
+          [45.46348, 9.18632],
+          [45.46321, 9.18598],
+          [45.4632, 9.18599],
+          [45.46319, 9.18599],
+          [45.46318, 9.18602],
+          [45.46317, 9.186],
+          [45.46315, 9.18599],
+          [45.46262, 9.18677],
+          [45.46261, 9.18678],
+          [45.46257, 9.18675],
+          [45.4622, 9.1863],
+          [45.46218, 9.18627]
+        ],
+        "kind": "walk",
+        "startTime": "21:31",
+        "to": "Destination"
+      }
+    ],
+    "query": {
+      "from": {
+        "lat": 45.4636319,
+        "lon": 9.1830183
+      },
+      "publicTransport": false,
+      "requestedAtUtc": "2026-11-30T20:31:47+00:00",
+      "speedKmh": 5.0,
+      "to": {
+        "lat": 45.462278,
+        "lon": 9.1861004
+      },
+      "wheelchair": true
+    },
+    "schema": 1,
+    "warnings": []
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "recordedAt": "2026-11-30T20:31:49+00:00",
+  "note": "GET /api/v1/examples/9",
+  "status": 404,
+  "body": {
+    "error": {
+      "code": "example_not_found",
+      "retryable": false
+    }
+  }
+}

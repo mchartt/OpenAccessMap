@@ -11,6 +11,7 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"
 RT="${OAM_RUNTIME:-$(dirname "$REPO")/oam-runtime}"
 cd "$REPO"
 FAIL=0
+export PYTHONDONTWRITEBYTECODE=1  # i .pyc del backend sono tracciati da git: non riscriverli
 
 echo "== 1. Contratto statico"
 python3 ops/contract_snapshot.py --diff docs/contract/backend-contract.json || {
@@ -24,6 +25,14 @@ ops/dev-up.sh || exit 1
 
 echo "== 3. Test HTTP del contratto (backend reale)"
 "$RT/venv/bin/python" tests/compat/backend_contract_test.py || FAIL=1
+
+echo "== 3b. Test del ponte /api/v1 (backend reale)"
+"$RT/venv/bin/python" -m unittest bridge.tests.test_errors bridge.tests.test_bridge_real 2>&1 | grep -E "^(Ran|OK|FAILED|FAIL:|ERROR:)" ; [ "${PIPESTATUS[0]}" -eq 0 ] || FAIL=1
+
+if [ -d frontend/node_modules ]; then
+  echo "== 3c. Frontend: tipi, lint, test unitari"
+  ( cd frontend && npx tsc --noEmit && npx eslint . && npx vitest run --reporter=dot ) || FAIL=1
+fi
 
 if [ -f tests/compat/ui_journey.cjs ]; then
   echo "== 4. Percorso UI (Playwright)"
