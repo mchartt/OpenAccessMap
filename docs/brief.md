@@ -1,74 +1,124 @@
 # Brief: OpenAccessMap (redesign del frontend)
 
-> Bozza in costruzione (fase 1). Ogni riga viene da una risposta della persona o da un'assunzione
-> approvata; il resto è "da chiarire" nel Registro della chiarezza in fondo.
-> Fatti sul prodotto esistente: `docs/memoria/progetto.md` e `docs/memoria/contesto-design.md`.
+> Ogni riga viene da una risposta della persona o da un'assunzione da lei approvata (vedi Registro
+> della chiarezza in fondo). Fatti sul prodotto esistente: `docs/memoria/progetto.md`,
+> `docs/memoria/contesto-design.md`.
 
 ## In una frase
-*(da scrivere a fine fase)*
+**OpenAccessMap fa vedere prima di uscire, a chi si muove con difficoltà a Milano e a chi lo
+accompagna, il percorso davvero percorribile: ostacoli, mezzi e ascensori accessibili, sui suoi
+tempi.**
 
 ## L'attività o il progetto
-OpenAccessMap: pianificatore di percorsi accessibili per Milano (OTP + ORS + dati OSM e scraper
-ATM), sviluppato da un team del Politecnico. Questo incarico riguarda **solo il frontend**:
-redesign completo, mantenuto compatibile con un backend che il team continua a sviluppare.
+OpenAccessMap è un pianificatore di percorsi accessibili per Milano, sviluppato da un team del
+Politecnico (OpenTripPlanner per i mezzi, OpenRouteService per i tratti a piedi, ostacoli da
+OpenStreetMap, stato degli ascensori metro dallo scraper ATM). Questo incarico è un **progetto
+universitario valutato da una docente**: dare un approccio grafico e di esperienza nuovo al lavoro
+già fatto, per rendere l'applicazione fruibile al pubblico. Riguarda **solo il frontend**, che
+deve restare compatibile con il backend che il team continua a sviluppare.
 
 ## Il pubblico
-Quattro pubblici alla pari: persone in sedia a rotelle, persone con difficoltà di movimento,
-accompagnatori e caregiver, pubblico generale curioso. Telefono e computer alla pari.
-Regola di priorità: si progetta sul caso più vincolato; lo spettacolo è uno strato che si può ridurre.
+Quattro pubblici alla pari:
+1. persone in sedia a rotelle;
+2. persone con difficoltà di movimento (anziani, stampelle, passeggini, disabilità temporanee);
+3. accompagnatori e caregiver che pianificano per altri;
+4. pubblico generale curioso (inclusa la docente che valuta).
+
+Telefono e computer con la stessa cura. **Regola di priorità**: si progetta sul caso più
+vincolato (motorio e visivo); lo spettacolo è uno strato che si può ridurre o disattivare.
 
 ## Il problema che il sito risolve per il visitatore
 Chi ha difficoltà di movimento non sa prima se lungo la strada troverà gradini, marciapiedi senza
 scivolo o un ascensore della metro guasto: lo scopre sul posto, quando è troppo tardi.
-OpenAccessMap lo dice prima perché: (1) mostra ed evita gli ostacoli sui tratti a piedi;
-(2) usa solo mezzi e stazioni accessibili e segnala gli ascensori guasti nell'ultima ora;
-(3) calcola il percorso sulla velocità reale della persona.
+Perché OpenAccessMap e non una mappa qualsiasi:
+1. mostra ed evita gli ostacoli sui tratti a piedi;
+2. usa solo mezzi e stazioni accessibili e segnala gli ascensori guasti nell'ultima ora;
+3. calcola il percorso sulla velocità reale della persona.
 
 ## Cosa deve fare il visitatore (l'azione principale)
-**Calcolare un percorso.** Registrazione e onboarding servono a salvare preferenze e luoghi.
+**Calcolare un percorso.** Registrazione e percorso guidato (onboarding) servono a salvare
+preferenze e luoghi; i percorsi dimostrativi permettono di provarlo senza account.
+
+## Pagine richieste
+Landing/copertina che presenta il progetto (3D, omino che si muove nella scena), home, accesso,
+registrazione con percorso guidato, mappa con vista 3D del percorso. Prima la UX, poi la UI.
 
 ## Contenuti disponibili e mancanti
-Disponibili: dati reali del backend (percorsi, mezzi, 15.115 elementi OSM, stato stazioni),
-6 percorsi dimostrativi, icone SVG, screenshot del README. Mancanti: *(da chiarire)*.
+- Disponibili: dati reali del backend (percorsi, mezzi, 15.115 elementi OSM, stato stazioni),
+  6 percorsi dimostrativi, 5 icone SVG.
+- Testi dell'interfaccia: li scriviamo noi, revisione della persona.
+- Foto e video propri: nessuno. Le immagini nascono dal codice (3D, illustrazione) o da risorse
+  gratuite con licenza registrata.
 
 ## Stile e sensazione
-Richiesti: landing come "copertina" con effetti 3D e un omino che si muove; mappa con render 3D;
-animazioni allo scroll come nei riferimenti. Priorità: prima UX, poi UI.
+- Eccezionale, molto bello, moderno, ultra fruibile.
+- **Animazioni fluide, inaspettate, mai viste**; scroll come un film; effetti 3D.
+- Movimento **cinematografico a strati**: pieno nella landing, solo funzionale nelle pagine
+  operative (ricerca, mappa); con "riduci movimento" del sistema tutto diventa statico e
+  completamente usabile.
 
 ## Riferimenti
-Piacciono: fruitful.com, ghost.ai, revolut.com, contralabs.com/creative-intelligence-report-2026
-(perché: da chiarire). Analisi in `docs/memoria/riferimenti-design.md`.
+- Piacciono, per gli effetti, le animazioni inattese, lo scroll tipo film e il 3D:
+  ghost.ai (oggetto 3D che si scompone a strati), contralabs (scene cinematografiche, sentiero di
+  luce come metafora), fruitful (chiarezza della singola azione, elemento fisso con passi),
+  revolut (non analizzabile da noi).
+- Analisi completa: `docs/memoria/riferimenti-design.md`.
 
 ## Vincoli
-- Progetto universitario valutato da una docente; scadenza gennaio 2027.
-- Budget 0 €: solo strumenti gratuiti (niente video o immagini generate a pagamento, hosting gratuito).
+- Valutazione universitaria; scadenza **gennaio 2027**.
+- Budget **0 €**: solo strumenti e servizi gratuiti (niente video o immagini generate a
+  pagamento; hosting gratuito).
+- Online su hosting gratuito. Il backend si usa così com'è (nessun endpoint nuovo atteso);
+  dove ospitarlo online si decide in fase 9, intanto il calcolo reale gira in locale.
 - Backend non modificabile; compatibilità permanente con upstream.
 - Architettura ingegnerizzata ed estendibile con design pattern (Refactoring.Guru).
-- Altri vincoli: *(da chiarire)*.
+- Accessibilità almeno WCAG 2.2 AA (il prodotto è sull'accessibilità).
 
 ## Fuori dallo scopo
-- Modifiche al backend (logica di routing, dati, DB).
+- Modifiche al backend (routing, dati, DB, nuove rotte nei suoi file).
+- Contributi comunitari di ostacoli (previsti dal team in futuro: l'interfaccia resta pronta ad
+  accoglierli, non li costruiamo ora).
+- Video o immagini generate a pagamento.
+
+## Assunzioni da confermare
+1. Nome **OpenAccessMap** confermato, logo nuovo disegnato da noi in SVG (oggi la barra dice
+   "Path Planner").
+2. Interfaccia in **italiano**, con testi separati dal codice per aggiungere l'inglese senza
+   rifare i componenti.
+3. La docente e il pubblico arrivano tramite link diretto (presentazione, QR, condivisione).
+4. Il redesign **sostituisce** l'interfaccia attuale per l'utente, conservando tutte le funzioni
+   (comprese le 6 demo senza account).
 
 ## Registro della chiarezza
 | Voce | Stato | Valore | Fonte |
 |---|---|---|---|
 | 1.1 Cos'è | chiaro | Pianificatore di percorsi accessibili a Milano; incarico = redesign frontend | repo + messaggio iniziale |
-| 1.2 Nome | chiaro | OpenAccessMap (definitivo? da confermare) | repo |
-| 1.4 Perché ora | chiaro | Progetto universitario assegnato da una docente e valutato: dare un approccio grafico nuovo al lavoro esistente per rendere l'app fruibile al pubblico | risposta giro 1 |
-| Cliente / chi approva | chiaro | La docente (valutazione). Rapporto col team: si usa il backend così com'è | risposte giri 1-3 |
-| 2.1 Visitatore principale | parziale | Quattro pubblici alla pari: chi usa la sedia a rotelle, chi ha difficoltà di movimento, accompagnatori/caregiver, pubblico curioso. Criterio: si progetta sul caso più vincolato (motorio/visivo); lo spettacolo è uno strato riducibile o disattivabile | risposta giro 2 + conferma giro 3 |
-| 2.3 Provenienza e dispositivo | parziale | Telefono e computer alla pari; provenienza da chiarire | risposta giro 2 |
-| 3.1 Problema del visitatore | chiaro | Non sapere prima se lungo la strada ci saranno gradini, marciapiedi senza scivolo o ascensori metro guasti: lo si scopre sul posto, troppo tardi | proposta confermata giro 3 |
-| 3.2 Perché scegliere OAM | chiaro | (1) mostra ed evita gli ostacoli sui tratti a piedi; (2) solo mezzi e stazioni accessibili, ascensori guasti segnalati nell'ultima ora; (3) percorso calcolato sulla velocità reale della persona | proposta confermata giro 3 |
-| 4.1 Azione principale | chiaro | Calcolare un percorso; la registrazione serve a salvare preferenze e luoghi | risposta giro 2 |
-| 5.1 Pagine obbligatorie | chiaro (parziale) | landing/copertina, home, login, registrazione + onboarding, mappa | messaggio iniziale |
-| 5.3 Foto/video propri | da chiarire | | |
-| 5.4 Logo/colori esistenti | da chiarire | oggi nessun logo; nome in navbar "Path Planner" | screenshot |
-| 6.1 Tre aggettivi | parziale | "eccezionale, ultra fruibile, molto bello"; animazioni fluide, moderno (da tradurre in scelte concrete) | risposta giro 1 |
-| 6.2 Riferimenti e perché | parziale | 4 siti indicati, motivi da chiarire | messaggio iniziale |
-| 6.3 Quanto movimento | parziale | 3D + scroll animati richiesti; compatibilità con accessibilità da chiarire | messaggi |
-| 7.1 Budget | chiaro | 0 €: solo strumenti e servizi gratuiti | risposta giro 1 |
-| 7.2 Scadenza | parziale | Gennaio 2027 (giorno esatto da chiarire) | risposta giro 1 |
-| 7.4 Messa online | parziale | Online su hosting gratuito. Backend: si usa solo quanto già sviluppato e dichiarato dal team (nessun endpoint nuovo atteso). Hosting del backend online: da valutare in fase 9 con opzioni gratuite; intanto calcolo reale in locale | risposte giri 2-3 |
-| 7.3 Chi mantiene | parziale | la persona (con Claude) per il frontend, il team per il backend | messaggio iniziale |
-| Design pattern | chiaro | obbligatori dove risolvono un problema reale | messaggio fase 1 |
+| 1.2 Nome | assunzione da confermare | OpenAccessMap + logo nuovo | proposta giro 4 |
+| 1.4 Perché ora | chiaro | Progetto universitario valutato da una docente: nuovo approccio grafico per rendere l'app fruibile al pubblico | giro 1 |
+| Cliente / chi approva | chiaro | La docente; backend usato così com'è | giri 1-3 |
+| 2.1 Visitatore principale | chiaro | Quattro pubblici alla pari, regola: caso più vincolato | giri 2-3 |
+| 2.3 Dispositivo | chiaro | Telefono e computer alla pari | giro 2 |
+| 2.3 Provenienza | assunzione da confermare | Link diretto, presentazione, QR | proposta |
+| 2.4 Lingua | assunzione da confermare | Italiano, pronto per inglese | proposta giro 4 |
+| 3.1 Problema | chiaro | Ostacoli e ascensori guasti scoperti solo sul posto | giro 3 |
+| 3.2 Perché OAM | chiaro | Ostacoli evitati; mezzi/ascensori accessibili; velocità reale | giro 3 |
+| 4.1 Azione principale | chiaro | Calcolare un percorso | giro 2 |
+| 5.1 Pagine | chiaro | Landing, home, accesso, registrazione + onboarding, mappa 3D | messaggio iniziale |
+| 5.2-5.3 Contenuti e foto | assunzione da confermare | Dati reali del backend; nessuna foto/video propri; testi scritti da noi | deduzione da budget 0 € e repo |
+| 5.4 Logo/colori | assunzione da confermare | Nessuno esistente, si crea in fase Design | screenshot |
+| 6.1 Aggettivi | chiaro | Eccezionale, ultra fruibile, molto bello, moderno, animazioni fluide | giro 1 |
+| 6.2 Riferimenti | chiaro | Effetti, animazioni inattese mai viste, scroll tipo film, 3D | giro 4 |
+| 6.3 Movimento | chiaro | Cinematografico a strati, riducibile | giro 4 + regola A |
+| 7.1 Budget | chiaro | 0 € | giro 1 |
+| 7.2 Scadenza | chiaro | Gennaio 2027 (giorno esatto facoltativo) | giro 1 |
+| 7.3 Chi mantiene | chiaro | La persona (con Claude) il frontend; il team il backend | messaggio iniziale |
+| 7.4 Online | chiaro | Hosting gratuito; backend online da valutare in fase 9 | giri 2-3 |
+| Design pattern | chiaro | Dove risolvono un problema reale | messaggio fase 1 |
+
+### Contraddizioni controllate
+- "Ultra fruibile" contro "animazioni inaspettate, scroll tipo film": risolta dalla regola dei
+  pubblici (strato riducibile, movimento funzionale nelle pagine operative).
+- "Online gratis" contro backend pesante (OTP ~6 GB): rinviata a fase 9 con un rischio dichiarato;
+  il frontend resta pubblicabile da subito.
+- Budget 0 € contro stile cinematografico: risolta, il film si fa in puro codice (WebGL e
+  animazioni allo scroll), senza video generati.
