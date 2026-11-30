@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>OpenAccessMap</title>
+<rect width="64" height="64" rx="12" fill="#1C2125"/>
+<path d="M13 46H29L47 22" fill="none" stroke="#E2531B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="13" cy="46" r="7" fill="#FFFFFF" stroke="#1C2125" stroke-width="3"/><circle cx="47" cy="22" r="7" fill="#FFFFFF" stroke="#1C2125" stroke-width="3"/>
+</svg>

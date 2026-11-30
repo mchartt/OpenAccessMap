@@ -1,0 +1,40 @@
+/** Testi della pagina Risultato (voce: `docs/ux.md` §9). Solo testi, nessuna logica. */
+export const RESULT_TEXT = {
+  wheelchair: "in carrozzina",
+  onFoot: "a piedi",
+  start: (how: string) => `Partenza, ${how}`,
+  board: (stop: string) => `Sali a ${stop}`,
+  alight: (stop: string) => `Scendi a ${stop}`,
+  walkFrom: (from: string) => (from ? `A piedi da ${from}` : "A piedi"),
+  until: (to: string) => (to ? `fino a ${to}` : ""),
+  arrival: "Arrivo",
+  noElements: "Nessun ostacolo segnalato.",
+  elementsUnavailable: " Ostacoli e servizi non disponibili per questo percorso.",
+  stopUnavailable: "Accessibilità della fermata non disponibile.",
+  stopNotice:
+    "Lo stato degli ascensori per le singole fermate non è disponibile. Le fermate segnate come non accessibili sono comunque evitate nel calcolo.",
+  source: "Ostacoli e servizi da OpenStreetMap: i dati possono essere incompleti.",
+  streetView: "Apri in Street View",
+  alongLeg: "Lungo questo tratto",
+  legsTitle: "Il percorso tappa per tappa",
+  from: (start: string, end: string) => `dalle ${start} alle ${end}`,
+  params: (o: { wheelchair: boolean; publicTransport: boolean; speed: string }) =>
+    `${o.wheelchair ? "In sedia a rotelle" : "A piedi"}, ${o.publicTransport ? "con i mezzi pubblici" : "senza mezzi pubblici"}, ${o.speed}.`,
+  exampleNote: (time: string) => `Esempio reale, calcolato alle ${time}.`,
+  tryYours: "Prova con i tuoi indirizzi",
+  otherExamples: "Altri esempi",
+  degraded:
+    "La mappa dettagliata non è disponibile per questo percorso: qui sotto c'è la mappa del servizio originale. Tappe e orari restano completi.",
+  viewGroup: "Fondo mappa",
+  street: "Stradale",
+  satellite: "Satellite",
+  mapLabel: "Mappa del percorso",
+  waiting: "Calcolo il percorso…",
+  slow: "Ci vuole più del solito. Puoi aspettare o annullare.",
+  cancel: "Annulla",
+  cancelled: "Calcolo annullato.",
+  retry: "Riprova",
+  demoUnavailable:
+    "Demo non disponibile in questo momento. Riprova tra qualche minuto o guarda la copertina.",
+  backHome: "Torna alla copertina",
+} as const;

@@ -1,0 +1,89 @@
+---
+/** Ossatura comune (docs/componenti/site-header-footer.md): salta al contenuto, intestazione, piè di pagina. */
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/atkinson-hyperlegible-next";
+import "@/styles/tokens.css";
+import "@/styles/base.css";
+import "@/styles/app.css";
+import sprite from "@/components/pittogrammi.svg?raw";
+import logo from "../../../asset/originali/logo/logo-orizzontale.svg?raw";
+import { SITE } from "@/content/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: string;
+  mode?: "app" | "cover";
+}
+const { title, description = SITE.description, current, mode = "app" } = Astro.props;
+const fullTitle = title === SITE.name ? title : `${title} · ${SITE.name}`;
+const logoSvg = logo
+  .replace('role="img" aria-labelledby="t"', 'aria-hidden="true" focusable="false"')
+  .replace(/<title[^>]*>.*?<\/title>/, "");
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/img/condivisione-1200x630.jpg" />
+    <meta property="og:type" content="website" />
+    <script is:inline>
+      try {
+        const m = localStorage.getItem("oam-motion");
+        if (m === "reduce" || m === "full") document.documentElement.dataset.motion = m;
+      } catch {
+        /* archivio bloccato: vale la preferenza del sistema */
+      }
+    </script>
+  </head>
+  <body class={`mode-${mode}`}>
+    <Fragment set:html={sprite} />
+    <a class="skip-link" href="#contenuto">
+      {SITE.skip}
+    </a>
+    <header class={mode === "app" ? "app-header gutter" : "gutter"}>
+      <div class="wrap site-header">
+        <a class="logo" href="/" aria-label={`${SITE.name}, copertina`}>
+          <Fragment set:html={logoSvg} />
+        </a>
+        <nav class="nav" aria-label="Principale">
+          {SITE.nav.map((n) => (
+            <a href={n.href} aria-current={current === n.id ? "page" : undefined}>
+              {n.label}
+            </a>
+          ))}
+          <a href={SITE.signIn.href} aria-current={current === "accedi" ? "page" : undefined}>
+            {SITE.signIn.label}
+          </a>
+          <a class="btn btn-primary" href={SITE.primaryAction.href}>
+            {SITE.primaryAction.label}
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main id="contenuto" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer gutter">
+      <div class="wrap">
+        <p>
+          <strong>{SITE.name}</strong>. {SITE.footerNote}
+        </p>
+        <p class="src">{SITE.attributions}</p>
+        <nav aria-label="Piè di pagina" class="footer-nav">
+          {SITE.nav.map((n) => (
+            <a href={n.href}>{n.label}</a>
+          ))}
+          <a href={SITE.classic.href}>{SITE.classic.label}</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
