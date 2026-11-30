@@ -100,6 +100,45 @@ class Guard(unittest.TestCase):
         r = _client().post("/api/v1/login", headers={**H, "Origin": "https://evil.example"}, data={})
         self.assertEqual(r.status_code, 403)
 
+    def test_public_origin_accepted_behind_proxy(self):
+        """Dietro un proxy che riscrive Host, l'origine pubblica configurata è accettata (rilievo 6)."""
+        from bridge import api
+        old = api.PUBLIC_ORIGINS
+        api.PUBLIC_ORIGINS = frozenset({"oam.example.org"})
+        try:
+            r = _client().get("/api/v1/session", headers={**H, "Origin": "https://oam.example.org"})
+            self.assertEqual(r.status_code, 200)
+            r = _client().get("/api/v1/session", headers={**H, "Origin": "https://altro.example"})
+            self.assertEqual(r.status_code, 403)
+        finally:
+            api.PUBLIC_ORIGINS = old
+
+    def test_unexpected_exception_is_json(self):
+        """Un'eccezione nel ponte risponde col corpo d'errore dichiarato, mai HTML (rilievo minore)."""
+        from bridge import api
+        orig = api.route_payload
+        api.route_payload = lambda *a, **k: (_ for _ in ()).throw(TypeError("boom"))
+        try:
+            r = _client().get("/api/v1/examples/3", headers=H)
+            self.assertEqual(r.status_code, 500)
+            self.assertEqual(r.get_json(), {"error": {"code": "unknown", "retryable": True}})
+        finally:
+            api.route_payload = orig
+
+    def test_health_is_cached(self):
+        from bridge import api
+        calls = []
+        orig = api._ping_otp
+        api._ping_otp = lambda: calls.append(1) or True
+        api._otp_cache.update(at=0.0, ok=False)
+        try:
+            for _ in range(3):
+                _client().get("/api/v1/health")
+            self.assertEqual(len(calls), 1)
+        finally:
+            api._ping_otp = orig
+            api._otp_cache.update(at=0.0, ok=False)
+
     def test_health(self):
         r = _client().get("/api/v1/health")
         self.assertEqual(r.status_code, 200)

@@ -8,6 +8,9 @@ Corpo d'errore sempre `{"error": {"code", "retryable"}}`: il testo del backend v
 from __future__ import annotations
 
 import logging
+import os
+import threading
+import time
 from typing import Any, Dict, Optional
 from urllib.parse import urlsplit
 
@@ -25,6 +28,14 @@ bp = Blueprint("oam_bridge", __name__, url_prefix="/api/v1")
 CLIENT_HEADER = "X-OAM-Client"
 EXAMPLE_IDS = range(1, 7)
 OTP_PING_TIMEOUT_S = 3
+OTP_CACHE_S = 5
+
+# Origini pubbliche accettate oltre a quella della richiesta (rilievo 6 della revisione di metà
+# fase 7): dietro un proxy che riscrive Host, l'origine vista dal browser non è `request.host`.
+# Esempio: OAM_PUBLIC_ORIGINS="oam.example.org,www.oam.example.org"
+PUBLIC_ORIGINS = frozenset(
+    h.strip().lower() for h in os.environ.get("OAM_PUBLIC_ORIGINS", "").split(",") if h.strip()
+)
 
 
 def _error(code: str, status: int, retryable: bool = False, **extra: Any):
@@ -58,9 +69,22 @@ def _guard():
     if request.headers.get(CLIENT_HEADER) != "1":
         return _error("client_header_required", 403)
     origin = request.headers.get("Origin")
-    if origin and urlsplit(origin).netloc != request.host:
-        return _error("cross_origin", 403)
+    if origin:
+        netloc = urlsplit(origin).netloc.lower()
+        if netloc != request.host.lower() and netloc not in PUBLIC_ORIGINS:
+            return _error("cross_origin", 403)
     return None
+
+
+@bp.errorhandler(Exception)
+def _unexpected(exc: Exception):
+    """Mai una pagina HTML d'errore dal ponte: corpo dichiarato, dettaglio solo nel log."""
+    from werkzeug.exceptions import HTTPException
+
+    if isinstance(exc, HTTPException):
+        return _error("unknown", exc.code or 500, (exc.code or 500) >= 500)
+    log.exception("eccezione imprevista nel ponte")
+    return _error("unknown", 500, True)
 
 
 @bp.after_request
@@ -69,7 +93,7 @@ def _no_store(resp):
     return resp
 
 
-def otp_ready() -> bool:
+def _ping_otp() -> bool:
     import main  # modulo del backend, già importato da wsgi
 
     url = main.OTP_URL
@@ -78,6 +102,20 @@ def otp_ready() -> bool:
         return requests.get(ping, timeout=OTP_PING_TIMEOUT_S).status_code < 500
     except requests.RequestException:
         return False
+
+
+_otp_cache = {"at": 0.0, "ok": False}
+_otp_lock = threading.Lock()
+
+
+def otp_ready() -> bool:
+    """Stato di OTP con cache di qualche secondo: `/health` è pubblico e non deve moltiplicare
+    le richieste verso OTP."""
+    with _otp_lock:
+        now = time.monotonic()
+        if now - _otp_cache["at"] > OTP_CACHE_S:
+            _otp_cache.update(at=now, ok=_ping_otp())
+        return bool(_otp_cache["ok"])
 
 
 # ---------------------------------------------------------------- stato
@@ -139,11 +177,11 @@ def favourites():
 
 # ---------------------------------------------------------------- percorso
 
-def _route_response(outcome: Outcome, *, speed_is_ms: bool, warnings=None):
+def _route_payload(outcome: Outcome, *, speed_is_ms: bool, warnings=None) -> Dict[str, Any]:
     payload, reason = route_payload(outcome.context, outcome.recordings, speed_is_ms=speed_is_ms, warnings=warnings)
     if reason:
         log.warning("risposta degradata: %s", reason)
-    return jsonify(payload), 200
+    return payload
 
 
 @bp.post("/route")
@@ -165,7 +203,7 @@ def route():
         (warnings.append(f"favourite_label_taken_{side}") if side else blocking.append(msg))
 
     if outcome.template == "result.html":
-        return _route_response(outcome, speed_is_ms=False, warnings=warnings)
+        return jsonify(_route_payload(outcome, speed_is_ms=False, warnings=warnings)), 200
     err = classify_route_error(blocking[-1]) if blocking else BridgeError("unknown", True)
     return _from(err, 422, warnings=warnings)
 
@@ -186,10 +224,9 @@ def example(example_id: int):
     # Esito dal template, non dal codice HTTP: in errore la vista risponde 200 con login.html.
     if outcome.template != "result.html":
         return _error("example_failed", 502, True)
-    resp, status = _route_response(outcome, speed_is_ms=True)
-    data = resp.get_json()
+    data = _route_payload(outcome, speed_is_ms=True)
     data["exampleId"] = example_id
-    return jsonify(data), status
+    return jsonify(data), 200
 
 
 def register(app: Flask) -> None:
