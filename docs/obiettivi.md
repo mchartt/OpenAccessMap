@@ -45,7 +45,7 @@ Nomi di fantasia; situazioni plausibili dal brief, da validare con i test.
 | # | Come... | voglio... | così che... | Criterio di accettazione |
 |---|---|---|---|---|
 | M1 | Luca | capire dalla landing cos'è e da dove partire | non perdo tempo | Dato un primo accesso (Lighthouse mobile, rete rallentata), quando la landing è visibile da 5 s anche senza 3D caricato, allora sono leggibili nome, frase del brief e due azioni: "Calcola un percorso" e "Guarda un esempio reale" |
-| M2 | Giulia | cercare origine e destinazione scrivendo e scegliendo tra suggerimenti | non devo conoscere coordinate | Dato un testo ≥ 3 caratteri, quando smetto di scrivere per 400 ms o premo Invio, allora vedo fino a 5 suggerimenti del backend navigabili con frecce/Invio e annunciati al lettore di schermo; i suggerimenti fuori dall'area di Milano sono marcati "fuori area" e non selezionabili per il calcolo; con 0 risultati leggo "Nessun indirizzo trovato. Prova con via e numero civico, es. «Piazza Leonardo da Vinci 32»"; su errore il frontend ritenta 2 volte, poi "Ricerca non disponibile, riprova tra poco" |
+| M2 | Giulia | cercare origine e destinazione scrivendo e scegliendo tra suggerimenti | non devo conoscere coordinate | Dato un testo ≥ 3 caratteri, quando premo Invio o "Cerca" (niente ricerca automatica mentre scrivo: policy d'uso di Nominatim), allora vedo fino a 5 suggerimenti del backend navigabili con frecce/Invio e annunciati al lettore di schermo; i suggerimenti fuori dall'area di Milano sono marcati "fuori area" e non selezionabili per il calcolo; con 0 risultati leggo "Nessun indirizzo trovato. Prova con via e numero civico, es. «Piazza Leonardo da Vinci 32»"; su errore il frontend ritenta 2 volte, poi "Ricerca non disponibile, riprova tra poco" |
 | M3 | Giulia | indicare come mi muovo con parole chiare | il percorso è adatto a me | Dati i parametri del backend con valori predefiniti (sedia a rotelle = sì, solo a piedi = no, velocità 5 km/h), quando li imposto, allora la velocità si regola anche da tastiera a passi di 0,5 tra 0,5 e 10 km/h; nel test ≥ 4 persone su 5 spiegano ogni parametro con parole proprie |
 | M4 | Giulia | calcolare sapendo cosa succede durante l'attesa | non penso che si sia bloccato | Dato un calcolo avviato, quando passano > 400 ms, allora vedo uno stato di attesa annunciato al lettore di schermo; dopo 15 s un messaggio che può volerci di più e il pulsante "Annulla"; sugli errori vedo un messaggio umano con cosa fare (classificato dal testo del backend, mai traceback); dopo un errore, un annullamento o un nuovo accesso per sessione scaduta ritrovo origine, destinazione e parametri già compilati |
 | M5 | Giulia | vedere il percorso su una mappa con tratti a piedi e mezzi distinti | capisco dove passo | Dato un risultato, allora la mappa mostra tutto il percorso inquadrato, tratti a piedi e linee distinti per forma oltre che per colore, partenza e arrivo marcati. [Ripiego accettato se l'adattatore dati non è pronto: mappa folium del backend in iframe, ridisegnata nel contorno] |
@@ -149,8 +149,8 @@ risultato → "Modifica ricerca": stessi punti con i parametri della madre (sedi
 ## Registro della chiarezza
 | Voce | Stato | Valore | Fonte |
 |---|---|---|---|
-| Obiettivo principale T1-T3 | da confermare | demo ≤ 30 s, primo percorso ≤ 2 min, registrazione misurata a parte | proposta + revisione UX |
-| KPI O1-O3 | da confermare | 5 secondi, SUS ≥ 80, Lighthouse/axe | proposta |
-| Priorità M13 (landing 3D) Must | da confermare | centrale nella valutazione grafica | proposta |
-| Priorità S1 (mappa 3D) Should | da confermare | dipende dall'adattatore (fase 4) | proposta |
-| Reclutamento test | da confermare | la persona, canali gratuiti, ripiego dichiarato | proposta |
+| Obiettivo principale T1-T3 | chiaro (approvato 2026-11-30) | demo ≤ 30 s, primo percorso ≤ 2 min, registrazione misurata a parte | proposta + revisione UX |
+| KPI O1-O3 | chiaro (approvato 2026-11-30) | 5 secondi, SUS ≥ 80, Lighthouse/axe | proposta |
+| Priorità M13 (landing 3D) Must | chiaro (approvato 2026-11-30) | centrale nella valutazione grafica | proposta |
+| Priorità S1 (mappa 3D) Should | chiaro (approvato 2026-11-30) | dipende dall'adattatore (fase 4) | proposta |
+| Reclutamento test | chiaro (approvato 2026-11-30) | la persona, canali gratuiti, ripiego dichiarato | proposta |

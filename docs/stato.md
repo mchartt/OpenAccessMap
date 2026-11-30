@@ -10,8 +10,8 @@
 ## Mappa delle fasi
 - [x] 0. Setup strumenti e ambiente (fork, remote, branch, stack locale, tooling sync/compatibilità)
 - [x] 1. Idea chiarita (`intervista-idea`): brief del redesign
-- [~] 2. Obiettivi (`obiettivi-sito`)
-- [ ] 3. Tipologia e UX (`tipologia-sito`, `esperto-ux`): mappa pagine, onboarding, percorsi
+- [x] 2. Obiettivi (`obiettivi-sito`)
+- [~] 3. Tipologia e UX (`tipologia-sito`, `esperto-ux`): mappa pagine, onboarding, percorsi
 - [ ] 4. Architettura e tecnologia (`architettura-sito`): dove vive il frontend, adapter, 3D
 - [ ] 5. Design (`design-sito`)
 - [ ] 6. Asset (`crea-asset`)
@@ -21,10 +21,10 @@
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
 
 ## Fase corrente
-Fase 2 (obiettivi, storie d'uso, requisiti non funzionali) in corso.
+Fase 3 (tipologia e UX) in corso.
 
 ## Prossima azione
-Scrivere `docs/obiettivi.md` (obiettivo SMART, KPI, storie MoSCoW, requisiti non funzionali), revisione `esperto-ux`, approvazione della persona.
+`docs/tipologia.md` (mappa del sito, funzioni, obblighi) poi `docs/ux.md` con `esperto-ux`; cancello esperto-ux.
 
 ## Domande aperte
 - Il redesign deve sostituire l'interfaccia servita da Flask o affiancarla? (fase 4)
@@ -43,6 +43,7 @@ Scrivere `docs/obiettivi.md` (obiettivo SMART, KPI, storie MoSCoW, requisiti non
 Speso finora: 0 €. Servizi usati: OpenRouteService (piano gratuito, chiave della persona).
 
 ## Registro sessioni
+- 2026-11-30: fase 2 chiusa, obiettivi approvati (T1 demo ≤ 30 s, T2 percorso ≤ 2 min, SUS ≥ 80), revisione esperto-ux applicata.
 - 2026-11-30: fase 1 chiusa, brief approvato (`docs/brief.md`). Nota: Higgsfield via connettore non genera media.
 - 2026-11-30: fork già esistente verificato e allineato; remote `origin`/`upstream`; branch
   `feature/frontend-redesign`; ambiente cloud `openaccessmap` (host e segreto ORS); stack locale
