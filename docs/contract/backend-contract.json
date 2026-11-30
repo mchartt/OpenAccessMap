@@ -1,0 +1,556 @@
+{
+  "data_shapes": {
+    "resultData_items (router.generateOutputDataForThePathSummary)": [
+      [
+        "distance",
+        "duration",
+        "end_name",
+        "end_time",
+        "line_name",
+        "mode",
+        "start_name",
+        "start_time"
+      ],
+      [
+        "distance",
+        "duration",
+        "end_name",
+        "end_time",
+        "mode",
+        "start_name",
+        "start_time"
+      ]
+    ],
+    "transit_leg (router.extractTransitLegData)": [
+      "duration",
+      "end_coordinates",
+      "end_name",
+      "end_time",
+      "line_name",
+      "start_coordinates",
+      "start_name",
+      "start_time",
+      "track",
+      "type"
+    ],
+    "walk_leg (router.extractWalkLegData)": [
+      "duration",
+      "end_coordinates",
+      "end_name",
+      "end_time",
+      "start_coordinates",
+      "start_name",
+      "start_time",
+      "track"
+    ]
+  },
+  "db_schema": {
+    "favourites": [
+      "id:INTEGER",
+      "user_id:INTEGER",
+      "label:TEXT",
+      "latitude:REAL",
+      "longitude:REAL",
+      "created_at:TEXT",
+      "updated_at:TEXT"
+    ],
+    "users": [
+      "id:INTEGER",
+      "username:TEXT",
+      "email:TEXT",
+      "password_hash:TEXT",
+      "mobility_problem:TEXT",
+      "created_at:TEXT",
+      "updated_at:TEXT"
+    ]
+  },
+  "env": [
+    "DATABASE_PATH",
+    "FLASK_SECRET_KEY",
+    "ORS_API_KEY",
+    "OTP_URL"
+  ],
+  "external_hosts_python": [
+    "api.heigit.org",
+    "localhost",
+    "nominatim.openstreetmap.org",
+    "otp",
+    "raw.githubusercontent.com",
+    "server.arcgisonline.com",
+    "services.arcgisonline.com",
+    "www.google.com"
+  ],
+  "flash_categories": [
+    "error",
+    "success"
+  ],
+  "icons": [
+    "barriera.svg",
+    "facilitatore.svg",
+    "infrastruttura.svg",
+    "salire.svg",
+    "scendere.svg"
+  ],
+  "python_api": {
+    "app/DB/database.py": [
+      "add_favourite(conn, user_id, label, latitude, longitude)",
+      "create_user(conn, username, email, password_hash, mobility_problem)",
+      "delete_favourite(conn, user_id, label)",
+      "get_connection(db_path)",
+      "get_user_by_email(conn, email)",
+      "get_user_by_id(conn, user_id)",
+      "get_user_by_username(conn, username)",
+      "get_user_favourites(conn, user_id)",
+      "row_to_dict(row)",
+      "rows_to_dicts(rows)",
+      "update_favourite(conn, user_id, old_label, new_label, latitude, longitude)"
+    ],
+    "app/ORS_routing.py": [
+      "calculateWalkingLegAndAddResultToMap(coordinateInizio, coordinateFine, percorsoPolyline, mappaSuCuiAggiungereLaWalkLegDaCalcolare, wheelchair)",
+      "callToORS(inizio, fine, elementi_da_evitare, waypoints, preferenza)",
+      "computeBbox(pol)"
+    ],
+    "app/ORS_utility.py": [
+      "cambiaRanking(self, quantità)",
+      "caricaElementiDaJSON(directoryDatiORS, bbox, wheelchair)",
+      "creaBufferBarriere(self)",
+      "creaBufferFacilitatori(self)",
+      "creaBufferInfrastrutture(self)",
+      "inverti_coordinate(coord)",
+      "isNelBuffer(self, elemento_osm, tipo_buffer)",
+      "per(self, problematica)",
+      "to_json(self)",
+      "trovaElementiSulPercorso(self, elementsFromORS_Data, wheelchair)"
+    ],
+    "app/OTP_routing.py": [
+      "construct_variables(from_obj, to_obj, on_foot, wheelchair, walkSpeed)",
+      "get_now_local_iso()",
+      "isPatternOutsideOfSearchWindow(pattern)",
+      "route_OTP(from_obj, to_obj, on_foot, wheelchair, walkSpeed, numberOfPatterns)"
+    ],
+    "app/maps.py": [
+      "adattaVistaAlPercorso(self, coordinate_partenza, coordinate_arrivo, coordinate_extra)",
+      "aggiungiBarriereFacilitatoriInfrastrutture(self, barriere, facilitatori, infrastrutture)",
+      "aggiungiDettagli(self, durata, distanza, numero_barriere_trovate)",
+      "aggiungiElemento(self, elemento, colore, icona, svg)",
+      "aggiungiMarker(self, punto, colore, icona, tooltip, popup)",
+      "aggiungiMezzoPubblico(self, inizio, fine, nome_inizio, nome_fine, tipologia_mezzo, nome_linea, traccia, dati_accessibilita)",
+      "aggiungiPercorso(self, percorso, descrizione)",
+      "aggiungiPoligono(self, coordinate, colore, fill, fill_opacity, tooltip)",
+      "aggiungiPolyline(self, coordinate, colore, peso, opacità, tratteggio, tooltip)",
+      "formatta_durata(self, secondi)",
+      "getMappaInHTML(self)"
+    ],
+    "app/router.py": [
+      "deduplicatePatterns(patterns)",
+      "extractTransitLegData(leg)",
+      "extractWalkLegData(leg)",
+      "generateOutputDataForThePathSummary(patterns, wheelchair)",
+      "route(from_obj, to_obj, on_foot, wheelchair, walkSpeed)"
+    ]
+  },
+  "python_requirements": [
+    "bcrypt",
+    "flask",
+    "folium",
+    "jinja2",
+    "polyline",
+    "pyproj",
+    "requests",
+    "shapely"
+  ],
+  "request_fields_anywhere": [
+    "main.py:args:path_id",
+    "main.py:args:q",
+    "main.py:form:email",
+    "main.py:form:from_favourite",
+    "main.py:form:from_label",
+    "main.py:form:from_mode",
+    "main.py:form:mobility_problem",
+    "main.py:form:on_foot",
+    "main.py:form:password",
+    "main.py:form:save_from",
+    "main.py:form:save_to",
+    "main.py:form:speed",
+    "main.py:form:to_favourite",
+    "main.py:form:to_label",
+    "main.py:form:to_mode",
+    "main.py:form:username",
+    "main.py:form:wheelchair",
+    "main.py:form:{prefix}_lat",
+    "main.py:form:{prefix}_lon"
+  ],
+  "routes": [
+    {
+      "args": [],
+      "endpoint": "home",
+      "form_fields": [],
+      "json": false,
+      "methods": [
+        "GET"
+      ],
+      "path": "/",
+      "redirects": [
+        "dashboard",
+        "login"
+      ],
+      "templates": {}
+    },
+    {
+      "args": [
+        "q"
+      ],
+      "endpoint": "api_geocode",
+      "form_fields": [],
+      "json": true,
+      "json_item_keys": [
+        "label",
+        "lat",
+        "lon"
+      ],
+      "json_keys": [
+        "error"
+      ],
+      "methods": [
+        "GET"
+      ],
+      "path": "/api/geocode",
+      "redirects": [],
+      "templates": {}
+    },
+    {
+      "args": [],
+      "endpoint": "dashboard",
+      "form_fields": [
+        "from_favourite",
+        "from_label",
+        "from_mode",
+        "on_foot",
+        "save_from",
+        "save_to",
+        "speed",
+        "to_favourite",
+        "to_label",
+        "to_mode",
+        "wheelchair"
+      ],
+      "json": false,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "path": "/dashboard",
+      "redirects": [
+        "login"
+      ],
+      "templates": {
+        "dashboard.html": [
+          "favourites",
+          "user"
+        ],
+        "result.html": [
+          "inputQueryVars",
+          "inputQueryVars.dateTime",
+          "inputQueryVars.from_coordinates",
+          "inputQueryVars.on_foot",
+          "inputQueryVars.speed",
+          "inputQueryVars.to_coordinates",
+          "inputQueryVars.wheelchair",
+          "result",
+          "resultData"
+        ]
+      }
+    },
+    {
+      "args": [
+        "path_id"
+      ],
+      "endpoint": "debug_route",
+      "form_fields": [],
+      "json": false,
+      "methods": [
+        "GET"
+      ],
+      "path": "/debug-route",
+      "redirects": [
+        "login"
+      ],
+      "templates": {
+        "login.html": [],
+        "result.html": [
+          "inputQueryVars",
+          "inputQueryVars.dateTime",
+          "inputQueryVars.from_coordinates",
+          "inputQueryVars.on_foot",
+          "inputQueryVars.speed",
+          "inputQueryVars.to_coordinates",
+          "inputQueryVars.wheelchair",
+          "result",
+          "resultData"
+        ]
+      }
+    },
+    {
+      "args": [],
+      "endpoint": "login",
+      "form_fields": [
+        "password",
+        "username"
+      ],
+      "json": false,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "path": "/login",
+      "redirects": [
+        "dashboard"
+      ],
+      "templates": {
+        "login.html": []
+      }
+    },
+    {
+      "args": [],
+      "endpoint": "logout",
+      "form_fields": [],
+      "json": false,
+      "methods": [
+        "GET"
+      ],
+      "path": "/logout",
+      "redirects": [
+        "login"
+      ],
+      "templates": {}
+    },
+    {
+      "args": [],
+      "endpoint": "signup",
+      "form_fields": [
+        "email",
+        "mobility_problem",
+        "password",
+        "username"
+      ],
+      "json": false,
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "path": "/signup",
+      "redirects": [
+        "login"
+      ],
+      "templates": {
+        "signup.html": []
+      }
+    }
+  ],
+  "session_keys": [
+    "user_id",
+    "username"
+  ],
+  "static": [
+    "static/style.css"
+  ],
+  "templates": {
+    "templates/base.html": {
+      "attr_access": [
+        "session.get"
+      ],
+      "blocks": [
+        "content",
+        "title"
+      ],
+      "dom_ids": [],
+      "extends": [],
+      "external_hosts": [],
+      "fetch": [],
+      "form_names": [
+        "viewport"
+      ],
+      "jinja_loops": [],
+      "jinja_vars": [
+        "session"
+      ],
+      "subscript_keys": [],
+      "url_for": [
+        "dashboard",
+        "home",
+        "login",
+        "logout",
+        "signup",
+        "static"
+      ]
+    },
+    "templates/dashboard.html": {
+      "attr_access": [
+        "fav.id",
+        "fav.label",
+        "fav.latitude",
+        "fav.longitude"
+      ],
+      "blocks": [
+        "content",
+        "title"
+      ],
+      "dom_ids": [
+        "address-map",
+        "from_favourite",
+        "from_favourite_wrapper",
+        "from_lat",
+        "from_lon",
+        "from_manual_wrapper",
+        "from_mode",
+        "from_query",
+        "from_results",
+        "from_save_wrapper",
+        "from_search_btn",
+        "from_selected_label",
+        "speed",
+        "speed-value",
+        "to_favourite",
+        "to_favourite_wrapper",
+        "to_lat",
+        "to_lon",
+        "to_manual_wrapper",
+        "to_mode",
+        "to_query",
+        "to_results",
+        "to_save_wrapper",
+        "to_search_btn",
+        "to_selected_label"
+      ],
+      "extends": [
+        "base.html"
+      ],
+      "external_hosts": [
+        "cdn.jsdelivr.net",
+        "tile.openstreetmap.org"
+      ],
+      "fetch": [
+        "/api/geocode"
+      ],
+      "form_names": [
+        "from_favourite",
+        "from_label",
+        "from_lat",
+        "from_lon",
+        "from_mode",
+        "on_foot",
+        "save_from",
+        "save_to",
+        "speed",
+        "to_favourite",
+        "to_label",
+        "to_lat",
+        "to_lon",
+        "to_mode",
+        "wheelchair"
+      ],
+      "jinja_loops": [
+        "favourites"
+      ],
+      "jinja_vars": [
+        "fav"
+      ],
+      "subscript_keys": [],
+      "url_for": []
+    },
+    "templates/login.html": {
+      "attr_access": [],
+      "blocks": [
+        "content",
+        "title"
+      ],
+      "dom_ids": [],
+      "extends": [
+        "base.html"
+      ],
+      "external_hosts": [],
+      "fetch": [],
+      "form_names": [
+        "password",
+        "path_id",
+        "username"
+      ],
+      "jinja_loops": [],
+      "jinja_vars": [],
+      "subscript_keys": [],
+      "url_for": [
+        "debug_route",
+        "signup"
+      ]
+    },
+    "templates/result.html": {
+      "attr_access": [
+        "loop.index"
+      ],
+      "blocks": [
+        "content",
+        "title"
+      ],
+      "dom_ids": [],
+      "extends": [
+        "base.html"
+      ],
+      "external_hosts": [],
+      "fetch": [],
+      "form_names": [],
+      "jinja_loops": [
+        "resultData"
+      ],
+      "jinja_vars": [
+        "inputQueryVars",
+        "leg",
+        "result"
+      ],
+      "subscript_keys": [
+        "dateTime",
+        "duration",
+        "end_name",
+        "end_time",
+        "from_coordinates",
+        "latitude",
+        "line_name",
+        "longitude",
+        "mode",
+        "on_foot",
+        "speed",
+        "start_name",
+        "start_time",
+        "to_coordinates",
+        "wheelchair"
+      ],
+      "url_for": [
+        "dashboard"
+      ]
+    },
+    "templates/signup.html": {
+      "attr_access": [],
+      "blocks": [
+        "content",
+        "title"
+      ],
+      "dom_ids": [],
+      "extends": [
+        "base.html"
+      ],
+      "external_hosts": [],
+      "fetch": [],
+      "form_names": [
+        "email",
+        "mobility_problem",
+        "password",
+        "username"
+      ],
+      "jinja_loops": [],
+      "jinja_vars": [],
+      "subscript_keys": [],
+      "url_for": [
+        "login"
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# Bisogni del frontend non coperti dal backend
+
+Proposte da discutere con il team. Non si implementano nel backend da questo fork.
+Finché non esistono, il frontend usa il contratto attuale senza dati fittizi.
+
+| # | Bisogno | Perché | Stato |
+|---|---|---|---|
+| 1 | Endpoint JSON del percorso (es. `POST /api/route`) con geometrie dei tratti (polyline), mezzi, fermate con accessibilità, ostacoli/facilitatori/infrastrutture (id, tipo, nome, descrizione, coordinate, `per`), riepilogo e parametri | Mappa personalizzata/3D, stati di caricamento, UI coerente col design system. Oggi tutto è solo dentro l'HTML folium | proposta, non inviata |
+| 2 | Errori strutturati (codice + messaggio per l'utente) invece di flash con traceback | Messaggi comprensibili e accessibili | proposta |
+| 3 | Rotte per modificare/cancellare preferiti (funzioni DB già esistenti) | Gestione preferiti in UI | proposta |
+| 4 | Uso di `mobility_problem` nel routing o nei filtri degli elementi | Personalizzazione reale dopo l'onboarding | proposta |
+| 5 | Orari in ISO con fuso, durata in secondi già presente | Formattazione corretta lato frontend | proposta |
+
+## Opzione ponte da valutare in fase Architettura [ASSUNZIONE]
+Un modulo **nuovo e separato** nel fork (non un file del backend) che importa `router.route` e
+legge l'oggetto `maps.Map` restituito (elementi folium: PolyLine, Marker con tooltip/popup) per
+servirli in JSON al nuovo frontend. Pro: nessuna modifica ai file del backend, dati reali.
+Contro: dipende da dettagli interni (`maps.Map`, struttura folium), quindi va coperto da test di
+contratto dedicati e ricontrollato a ogni sync. Da decidere con un ADR, non ancora approvato.
