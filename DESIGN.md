@@ -443,3 +443,13 @@ Coppie informative (non ammesse come uso; spiegano bordo e alone obbligatori):
 | Testo secondario su Cartone: vietato | `--color-text-muted` #5B6368 | `--color-surface-pressed` #AEB4B1 | 2.91:1 |
 | Bordo disabilitato (esente, 1.4.11) | `--color-disabled-border` #AEB4B1 | `--color-surface` #FFFFFF | 2.11:1 |
 <!-- contrasti:fine -->
+
+---
+
+## 13. Punti aperti
+
+1. **Colori della mappa oltre la palette**: acqua, verde urbano e ferrovie non hanno un colore approvato. Da decidere con la persona prima di scrivere lo stile MapLibre «gesso».
+2. **Filo sul satellite**: il bordo Grafite regge su tutti i fondi chiari, ma su zone scure del satellite il contrasto non è garantito. Da verificare con foto reali; possibile soluzione senza colori nuovi: alone Bianco esterno al bordo Grafite solo sul satellite.
+3. **Tacche vicine nella Linea del percorso**: con la scala in minuti più tacche possono cadere a meno di 44 px. Regola di raggruppamento da scegliere in costruzione (`docs/componenti/route-line.md`).
+4. **Fuoco «spazio» o «alone»**: `base.css` applica entrambi (spazio Bianco 2 px fra controllo e anello, alone Bianco 2 px fuori dall'anello). Da confermare a vista sulla mappa e sul pulsante Grafite.
+5. **Asse larghezza di Archivo**: fissato a 125% come nel logo; design.md indica 118-125. Da verificare con il file del carattere effettivamente caricato.
