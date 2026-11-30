@@ -56,7 +56,7 @@ Flash: categorie `error`, `success`. Sessione: `user_id`, `username`.
 5. **Nomi dei campi form = contratto** (incluso `{prefix}_lat/_lon` costruito dinamicamente).
 6. **Stazioni inaccessibili**: confronto per **nome** stazione con file di testo; mostrato solo
    nel testo dell'etichetta folium ("ATTENZIONE! ..." / "Stazione accessibile!").
-7. **Orari**: OTP restituisce orari locali; `dateTime` della query è etichettato "UTC".
+7. **Orari**: gli orari delle tappe (`start_time`/`end_time`) sono ora locale di Milano; `inputQueryVars.dateTime` è davvero UTC (`OTP_routing.get_now_local_iso` converte in UTC): il frontend lo converte in Europe/Rome.
 8. `mobility_problem` dell'utente non influenza il routing; i preferiti non si possono
    modificare/cancellare da UI.
 9. `/debug-route` è parte del prodotto attuale (demo senza account): non va perso.
@@ -70,6 +70,7 @@ Flash: categorie `error`, `success`. Sessione: `user_id`, `username`.
   della mappa:", "Errore imprevisto:", "Label FROM/TO già esistente tra i preferiti."
 - Se OTP non risponde per 3 minuti, `attendi_otp` chiama `sys.exit(1)` dentro la richiesta
   (nessun flash): il frontend vede un errore generico o una connessione chiusa.
+- `/debug-route` in errore risponde **200** con `login.html` e flash "Errore nel rendering della mappa: ...": l'esito si riconosce dalla presenza del risultato, non dal codice HTTP.
 - Sessione scaduta: `POST /dashboard` senza sessione → 302 a `/login`, dati del modulo persi.
 
 ## Difetti osservati nell'app attuale (non da correggere nel backend; da gestire nel frontend o segnalare)
