@@ -14,17 +14,17 @@
 - [x] 3. Tipologia e UX (`tipologia-sito`, `esperto-ux`): mappa pagine, onboarding, percorsi
 - [x] 4. Architettura e tecnologia (`architettura-sito`): dove vive il frontend, adapter, 3D
 - [x] 5. Design (`design-sito`)
-- [~] 6. Asset (`crea-asset`)
+- [x] 6. Asset (`crea-asset`)
 - [ ] 7. Costruzione (`costruisci-sito` / `sito-film`)
 - [ ] 8. Verifica (`verifica-sito`)
 - [ ] 9. Messa online (`deploy-sito`): da chiarire se previsto
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
 
 ## Fase corrente
-Fase 6 (asset) in corso; poi fase 7 (costruzione) per incrementi (`docs/architettura.md` §11-bis).
+Fase 6 chiusa: asset pronti (`docs/asset.md`, `asset/manifest.json`). Prossima: fase 7, costruzione.
 
 ## Prossima azione
-Approvazione del mockup v3 (https://claude.ai/artifact/Gyw7o9ohcCW9M2ycZAg2RY) e conferma: cartiglio con un esempio datato in copertina (ux §5 contro design §1.5). Poi chiusura fase 5 e fase 6 (asset: logo definitivo, favicon, immagini statiche della scena).
+Fase 7 (`costruisci-sito`, percorso professionale): incremento 1 = ponte Python + test contro il backend reale con le condizioni di chiusura di `docs/architettura.md` §11-bis; poi scheletro Astro + React + TS (font Fontsource, token, sprite).
 
 ## Domande aperte
 - Il redesign deve sostituire l'interfaccia servita da Flask o affiancarla? (fase 4)
@@ -43,6 +43,7 @@ Approvazione del mockup v3 (https://claude.ai/artifact/Gyw7o9ohcCW9M2ycZAg2RY) e
 Speso finora: 0 €. Servizi usati: OpenRouteService (piano gratuito, chiave della persona).
 
 ## Registro sessioni
+- 2026-11-30: fasi 5 e 6 chiuse: mockup v3 e design system 2.0 approvati; asset prodotti da dati reali e disegnati (0 €), Remotion tagliato come da linea approvata.
 - 2026-11-30: fase 5: Plastico scelto; design system 1.0 → 2.0 (segnali da cartello); critica dei cancelli 5/5b (5 con correzioni, 5b non passava) e correzioni applicate; pittogrammi v2; mockup v1 → v3 su dati reali.
 - 2026-11-30: fase 5 aperta: concept Plastico, Segnaletica, Ora blu; critica indipendente; Plastico rivisto (Linea del percorso, marcatori, Atkinson Hyperlegible, 3D in MapLibre).
 - 2026-11-30: fase 4 chiusa: ADR 001-006 (Astro accettato), revisione revisore-ingegneria applicata, contratto statico esteso a testi dei flash e punti `maps.Map`.
