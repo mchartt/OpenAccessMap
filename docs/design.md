@@ -187,7 +187,83 @@ usato come argomento senza verifica.
 Tavola visiva per scegliere: `docs/context/concept/concept-board.html` (artifact privato
 https://claude.ai/artifact/NjsY2NvJU9Kg6SisxGxg5A).
 
+## 2. Scelta
+**Plastico**, con le correzioni della critica (§1.5). Scelto dalla persona il 2026-11-30.
+Segnaletica e Ora blu restano qui come storia delle alternative.
+
+## 3. Direzione artistica (Plastico)
+
+### 3.1 Palette (ruoli; contrasti calcolati con lo script di `design-sito`)
+| Ruolo | Nome | Hex | Contrasti verificati |
+|---|---|---|---|
+| Sfondo pagina | Gesso | `#F3F4F2` | — |
+| Superficie (pannelli, campi) | Bianco | `#FFFFFF` | — |
+| Testo principale, azione primaria | Grafite | `#1C2125` | 14,7:1 su Gesso, 16,2:1 su Bianco; testo Bianco su Grafite 16,2:1 |
+| Testo secondario | Grafite chiaro | `#5B6368` | 5,6:1 su Gesso, 6,1:1 su Bianco |
+| Bordi dei controlli (campi, interruttori) | Bordo | `#7A817E` | 3,6:1 su Gesso, 4,0:1 su Bianco (≥ 3:1 per componenti, WCAG 1.4.11) |
+| Volumi e decorazioni non essenziali | Cartone | `#AEB4B1` | mai unico portatore di informazione |
+| Fondo della base della città | Base | `#E6E8E6` | Grafite su Base 13,2:1 |
+| Percorso (filo) | Filo | `#E2531B` | sempre con **bordo Grafite 2 px** (Grafite su Cartone 7,7:1); Filo su Grafite 4,2:1; mai testo arancio |
+| Ostacolo | Rosso freno | `#B8312F` | anello su Bianco 6,0:1; triangolo interno Grafite |
+| Facilitatore | Verde varco | `#1E7A4E` | 5,3:1 su Bianco; forma: cerchio |
+| Servizio | Blu sosta | `#2D5BA8` | 6,6:1 su Bianco; forma: quadrato |
+| Errore (stato) | Rosso freno | `#B8312F` | testo 5,4:1 su Gesso; sempre con icona e testo |
+| Successo (stato) | Verde varco | `#1E7A4E` | 4,8:1 su Gesso; sempre con icona e testo |
+| Fondo avviso | Rosa freno | `#FCE9E3` | Grafite su Rosa freno 13,8:1 |
+| Fuoco tastiera | Grafite + alone Bianco | — | anello Grafite 3 px con spazio Bianco 2 px: visibile su ogni fondo chiaro e sulla mappa |
+
+Regole: un solo colore forte (Filo) e solo per il percorso; tre colori semantici solo per i tipi di
+elemento, sempre con forma ed etichetta; le linee metro si indicano con il badge (nome della
+linea), non con il colore di linea. **Un solo tema chiaro** per scelta (il "plastico" è bianco);
+il tema scuro resta una Could (C1) e i token sono già organizzati per ruoli per permetterlo.
+
+### 3.2 Tipografia
+- **Archivo** (Google Fonts, OFL), larghezza ~118-125, pesi 700-800: titoli, nome, numeri di testata.
+- **Atkinson Hyperlegible Next** (Google Fonts, OFL), pesi 400/600/700: testo, interfaccia, dati
+  (cifre tabulari per orari e durate).
+- Scala (base 18 px, rapporto ~1,25, fluida con `clamp`): copertina `clamp(2.5rem, 6vw, 4.75rem)`;
+  H1 pagine `clamp(2rem, 4vw, 3rem)`; H2 `clamp(1.5rem, 2.6vw, 2rem)`; H3 1,375 rem; testo 1,125 rem
+  interlinea 1,55; piccolo 1 rem (mai sotto 16 px). Righe ≤ 66 caratteri.
+- Titoli con `text-wrap: balance`; nessun occhiello maiuscolo, nessuna parola evidenziata a colori
+  nei titoli.
+
+### 3.3 Logo
+Marchio derivato dall'elemento firma: **una Linea del percorso in miniatura** (tratto sottile, tratto
+spesso, tratto sottile, con le due fermate cerchiate) in Filo con bordo Grafite, seguita dal nome in
+Archivo largo. File: `docs/context/concept/logo-openaccessmap.svg` (versione orizzontale) e marchio
+da solo per favicon (fase 6). Niente simbolo della sedia a rotelle nel logo: il prodotto serve
+quattro pubblici.
+
+### 3.4 Forme e spazi
+- Raggi: 4 px pulsanti e campi; 8 px pannelli; 0 sulla mappa e sui render (sono "tavole").
+- Spaziature: 4, 8, 12, 16, 24, 32, 48, 64, 96 px.
+- Bersagli tattili ≥ 44 × 44 px; pulsanti alti ≥ 48 px.
+- Nessuna ombra d'interfaccia: la profondità viene dalla luce sul plastico e dai bordi; i pannelli
+  si separano con bordo `#AEB4B1` o con fondo Bianco su Gesso.
+- Griglia 12 colonne, testo allineato a sinistra; a 390 px una colonna.
+
+### 3.5 Immagini, illustrazione, icone
+- **Niente foto di persone generate**, niente foto stock generiche. Le immagini sono **render della
+  città-plastico** (dalla stessa scena 3D: MapLibre `fill-extrusion` su OpenFreeMap con stile
+  "gesso", più il livello three.js per omino e filo) e **diagrammi SVG**.
+- **L'omino**: figura geometrica essenziale in Grafite (testa sfera, corpo cilindro), due varianti
+  coerenti: **in carrozzina** e **a piedi con bastone**; cambia nel capitolo 2.
+- **Icone di interfaccia**: Lucide (licenza ISC), tratto 2 px. **Pittogrammi degli elementi** (bordo
+  marciapiede, scivolo, attraversamento, ascensore, panchina, fontana, bagno, bar): disegnati su
+  misura in SVG, stesso tratto, dentro le tre forme semantiche.
+- Video (facoltativi, ultimi nella linea di taglio): Remotion o registrazione della scena.
+
+### 3.6 Movimento
+- Durate: 160 ms (stati), 240 ms (pannelli), 600 ms (transizioni di mappa); curva
+  `cubic-bezier(0.2, 0.7, 0.2, 1)`.
+- Copertina: scroll nativo; GSAP ScrollTrigger con `scrub` collega i capitoli; la Linea del percorso
+  resta fissa e si riempie; gli strati della città si accendono uno alla volta; un solo momento
+  orchestrato per capitolo.
+- App: solo movimento che risponde all'utente (la mappa inquadra la tappa scelta, comparsa degli stati).
+- `prefers-reduced-motion` o "Riduci effetti": nessuna animazione di camera, nessuno `scrub`;
+  capitoli statici equivalenti; la Linea del percorso è già completa.
+
 ## Approvazioni
 | Data | Cosa | Esito |
 |---|---|---|
-| | Concept | in attesa della scelta della persona |
+| 2026-11-30 | Concept | **Plastico** scelto dalla persona |
