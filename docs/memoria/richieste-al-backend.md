@@ -10,6 +10,7 @@ Finché non esistono, il frontend usa il contratto attuale senza dati fittizi.
 | 3 | Rotte per modificare/cancellare preferiti (funzioni DB già esistenti) | Gestione preferiti in UI | proposta |
 | 4 | Uso di `mobility_problem` nel routing o nei filtri degli elementi | Personalizzazione reale dopo l'onboarding | proposta |
 | 5 | Orari in ISO con fuso, durata in secondi già presente | Formattazione corretta lato frontend | proposta |
+| 6 | **Bug**: in `maps.aggiungiMezzoPubblico` il controllo delle stazioni diventate inaccessibili confronta `tipologia_mezzo == "metro"`, ma `router.extractTransitLegData` passa il tipo in maiuscolo (`"METRO"`): il controllo non scatta mai e ogni fermata riceve "Stazione accessibile!". Inoltre i nomi scritti da `hourlyMonitor.py` (es. `LORETO`) non coincidono con quelli di OTP (es. `LORETO M2`) | Senza correzione l'etichetta per stazione non è affidabile; il frontend non la presenta come garanzia | **bug verificato 2026-11-30**, da segnalare al team |
 
 ## Opzione ponte: approvata dalla persona il 2026-11-30 (dettagli e ADR in fase Architettura)
 Un modulo **nuovo e separato** nel fork (non un file del backend) che importa `router.route` e

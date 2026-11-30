@@ -55,7 +55,10 @@ Flash: categorie `error`, `success`. Sessione: `user_id`, `username`.
    stato di avanzamento; errori arrivano come flash con traceback completo nel testo.
 5. **Nomi dei campi form = contratto** (incluso `{prefix}_lat/_lon` costruito dinamicamente).
 6. **Stazioni inaccessibili**: confronto per **nome** stazione con file di testo; mostrato solo
-   nel testo dell'etichetta folium ("ATTENZIONE! ..." / "Stazione accessibile!").
+   nel testo dell'etichetta folium. **Bug verificato**: il controllo non scatta mai (`"metro"` contro
+   `"METRO"`) e i nomi non coincidono tra scraper e OTP: oggi ogni fermata risulta "Stazione
+   accessibile!". L'evitamento delle fermate non accessibili invece funziona in OTP tramite i flag
+   GTFS (aggiornati alla ricostruzione del grafo). Vedi `richieste-al-backend.md` n. 6.
 7. **Orari**: gli orari delle tappe (`start_time`/`end_time`) sono ora locale di Milano; `inputQueryVars.dateTime` è davvero UTC (`OTP_routing.get_now_local_iso` converte in UTC): il frontend lo converte in Europe/Rome.
 8. `mobility_problem` dell'utente non influenza il routing; i preferiti non si possono
    modificare/cancellare da UI.

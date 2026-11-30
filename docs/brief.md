@@ -32,7 +32,7 @@ Chi ha difficoltà di movimento non sa prima se lungo la strada troverà gradini
 scivolo o un ascensore della metro guasto: lo scopre sul posto, quando è troppo tardi.
 Perché OpenAccessMap e non una mappa qualsiasi:
 1. mostra ed evita gli ostacoli sui tratti a piedi;
-2. evita mezzi e fermate non accessibili e segnala le stazioni con ascensori fuori servizio secondo gli ultimi dati ATM;
+2. evita mezzi e fermate non accessibili (lo stato per singola stazione dipende dalla correzione di un bug del backend, vedi `docs/memoria/richieste-al-backend.md` n. 6);
 3. calcola il percorso sulla velocità reale della persona.
 
 ## Cosa deve fare il visitatore (l'azione principale)

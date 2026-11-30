@@ -443,7 +443,7 @@ Fonte: `resultData[]` con `mode`, `distance` (m), `start_name`, `end_name`, `sta
   tappe da mostrare." [ASSUNZIONE].
 
 ### 7.8 Ostacoli, facilitatori, servizi e stazioni (M7, S4)
-Fonte: oggi solo dentro l'HTML folium [VERIFICATO]; estrazione [FASE 4].
+Fonte: estratta dal ponte (ADR-002) [VERIFICATO con spike]. **Stato delle stazioni**: oggi il backend etichetta ogni fermata come accessibile per un bug (`docs/memoria/richieste-al-backend.md` n. 6): finché non è corretto si mostra "Stato dell'ascensore non disponibile" e si spiega che le fermate non accessibili sono comunque evitate nel calcolo.
 
 - Gruppi con titolo e numero: "Stazioni (2)", "Ostacoli (5)", "Facilitatori (3)", "Servizi
   lungo il percorso (4)".
