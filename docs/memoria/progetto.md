@@ -13,7 +13,7 @@ tratti a piedi con link a Street View, stazioni diventate inaccessibili nell'ult
 - Ostacoli/facilitatori/infrastrutture: estratti da OSM con Overpass (`data/ORS_data/fromOSM.json`,
   15.115 elementi) + dati "comunitari" di prova (`customData.json`, 2 elementi).
 - Accessibilità ascensori metro in tempo (quasi) reale: scraper esterno
-  `Alberto-Pini-Polimi/ISB_ATM-scraper` (`stations.json`), integrato ogni ora (`hourlyMonitor.py`)
+  `Alberto-Pini-Polimi/ISB_ATM-scraper` (`stations.json`), integrato ogni ora in produzione con lo scheduler Docker (`hourlyMonitor.py`; in sviluppo locale non gira)
   e nel GTFS ogni 4 ore (`serverRoutine.sh`).
 - Geocoding indirizzi: Nominatim (OSM), limitato all'Italia.
 
@@ -28,7 +28,8 @@ Icone SVG: `barriera`, `facilitatore`, `infrastruttura`, `salire`, `scendere`.
 
 ## Parametri della ricerca [VERIFICATO]
 - Origine e destinazione: indirizzo geocodificato **oppure** preferito salvato.
-- `wheelchair` (sedia a rotelle, default attivo): solo mezzi accessibili, mostra ostacoli e
+- `wheelchair` (sedia a rotelle, default attivo): OTP evita mezzi e fermate non accessibili
+  (costo 60000 in `router-config.json`, `onlyConsiderAccessible: false`: evitati, non esclusi), mostra ostacoli e
   stato accessibilità stazioni; per i tratti a piedi il backend prova fino a 3 ricalcoli ORS
   evitando i poligoni (buffer 15 m) attorno alle barriere trovate.
 - `on_foot`: nessun mezzo pubblico.

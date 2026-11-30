@@ -4,6 +4,11 @@ Ogni decisione importante, anche quelle delegate ("decidi tu"). Le più recenti 
 
 | Data | Fase | Decisione | Alternative scartate | Motivo | Chi ha deciso |
 |---|---|---|---|---|---|
+| 2026-11-30 | 3 | Account = pagina semplice (username, email in sola lettura, impostazioni del dispositivo, Esci), non pannello | Pannello a comparsa | Più accessibile da tastiera e lettore di schermo; poche informazioni modificabili | Claude (delegata) |
+| 2026-11-30 | 3 | Se il sistema chiede movimento ridotto, il sito non riattiva gli effetti da solo; l'utente può farlo in modo esplicito da Accessibilità, con avviso | Bloccare sempre; ignorare la preferenza | Rispetta la scelta di sistema senza togliere controllo | Claude (delegata) |
+| 2026-11-30 | 3 | Errori: niente testo tecnico visibile; "Copia dettagli per la segnalazione" copia il solo messaggio del backend senza traceback | Mostrare il traceback; nascondere tutto | Utile al team per segnalazioni, nessun rumore per l'utente | Claude (delegata) |
+| 2026-11-30 | 3 | Infrastruttura = "Servizi lungo il percorso" (panchine, fontane, bar, bagni), con prova nei dati (`docs/memoria/esempi-reali.md`) | Chiedere al team | Mappatura verificata nei dati | Claude (delegata) |
+| 2026-11-30 | 3 | Esempi nominati per partenza, arrivo e parametri, mai per esito (l'esito cambia con l'ora) | Nomi per esito ("con molti ostacoli") | Verificato eseguendo i 6 esempi | Claude (delegata) |
 | 2026-11-30 | 3 | M2 rivista: ricerca indirizzi solo su richiesta esplicita, non mentre si scrive | Autocompletamento con attesa di 400 ms | La policy d'uso di Nominatim vieta l'autocompletamento lato client (da riverificare in fase 9) | Persona (approvata 2026-11-30) |
 | 2026-11-30 | 2 | Asset video ed effetti: Remotion o altri strumenti gratuiti da codice; Higgsfield solo se gratuito; immagini create da noi; vietato AI slop | Video generati a pagamento | Budget 0 € e qualità specifica del progetto | Persona |
 | 2026-11-30 | 1 | Si usa solo il backend già sviluppato e dichiarato: nessun endpoint nuovo atteso dal team. L'adattatore nel fork diventa la via principale per i dati della mappa 3D; la richiesta di endpoint resta una proposta facoltativa | Contare sull'endpoint del team | Indicazione della persona; non dipendere dai tempi del team | Persona |

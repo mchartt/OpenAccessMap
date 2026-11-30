@@ -70,6 +70,6 @@ Conseguenza: l'interfaccia stessa deve essere esemplare in accessibilità (WCAG 
   Bagno (accessibile/non), Ascensore. Icone SVG esistenti: barriera, facilitatore, infrastruttura,
   salire, scendere (`app/templates/icons/`).
 - Mezzi: METRO, BUS, TRAM, treno/RAIL, FOOT.
-- Stato stazioni metro: accessibile / non garantita (aggiornato ogni ora dallo scraper ATM).
+- Stato stazioni metro: accessibile / non garantita (aggiornato dallo scraper ATM ogni ora solo in produzione; l'interfaccia non riceve l'ora dell'ultimo aggiornamento).
 - Screenshot dello stato attuale: `docs/context/screenshots-current/` (login, signup, dashboard
   desktop e telefono, risultati geocoding, risultato percorso, percorsi demo 3 e 5, mappa).

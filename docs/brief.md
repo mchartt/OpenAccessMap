@@ -32,7 +32,7 @@ Chi ha difficoltà di movimento non sa prima se lungo la strada troverà gradini
 scivolo o un ascensore della metro guasto: lo scopre sul posto, quando è troppo tardi.
 Perché OpenAccessMap e non una mappa qualsiasi:
 1. mostra ed evita gli ostacoli sui tratti a piedi;
-2. usa solo mezzi e stazioni accessibili e segnala gli ascensori guasti nell'ultima ora;
+2. evita mezzi e fermate non accessibili e segnala le stazioni con ascensori fuori servizio secondo gli ultimi dati ATM;
 3. calcola il percorso sulla velocità reale della persona.
 
 ## Cosa deve fare il visitatore (l'azione principale)
@@ -103,7 +103,7 @@ registrazione con percorso guidato, mappa con vista 3D del percorso. Prima la UX
 | 2.3 Provenienza | assunzione approvata | Link diretto, presentazione, QR | conferma brief |
 | 2.4 Lingua | chiaro | Italiano | conferma brief |
 | 3.1 Problema | chiaro | Ostacoli e ascensori guasti scoperti solo sul posto | giro 3 |
-| 3.2 Perché OAM | chiaro | Ostacoli evitati; mezzi/ascensori accessibili; velocità reale | giro 3 |
+| 3.2 Perché OAM | chiaro | Ostacoli evitati; mezzi e fermate non accessibili evitati, ascensori fuori servizio segnalati (ultimi dati ATM); velocità reale (formulazione precisata in fase 3 sul codice) | giro 3 |
 | 4.1 Azione principale | chiaro | Calcolare un percorso | giro 2 |
 | 5.1 Pagine | chiaro | Landing, home, accesso, registrazione + onboarding, mappa 3D | messaggio iniziale |
 | 5.2-5.3 Contenuti e asset | chiaro | Dati reali del backend; video Higgsfield se gratis o generati da noi; immagini nostre; no AI slop | conferma brief |
