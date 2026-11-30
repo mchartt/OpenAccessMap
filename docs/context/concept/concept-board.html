@@ -1,0 +1,285 @@
+<title>Concept OpenAccessMap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Familjen+Grotesk:wght@500;700&family=Overpass:wght@600;800;900&display=swap">
+<style>
+/* Tavola di confronto: cornice neutra (segue il tema), ogni concept è un mondo a sé con colori espliciti */
+:root{
+  --bg:#eef0ef; --fg:#1b1f22; --muted:#5a6266; --line:#c9cecc; --panel:#ffffff;
+  --f-ui:"Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191c;--fg:#e8ecee;--muted:#a3adb2;--line:#2c3337;--panel:#1d2226;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15191c;--fg:#e8ecee;--muted:#a3adb2;--line:#2c3337;--panel:#1d2226;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 var(--f-ui);margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:48px}
+header h1{font:700 clamp(1.7rem,3.4vw,2.4rem)/1.15 var(--f-ui);margin:0 0 8px;text-wrap:balance}
+header p{margin:0;max-width:68ch;color:var(--muted)}
+.concept{display:grid;gap:16px}
+.concept>h2{font:700 1.45rem/1.2 var(--f-ui);margin:0}
+.concept>h2 small{font-weight:400;color:var(--muted);font-size:1rem;margin-left:8px}
+.concept>p.idea{margin:0;max-width:72ch}
+.stage{border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.spec{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.spec h3{font:600 1rem/1.3 var(--f-ui);margin:0 0 10px}
+.sw{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;font-size:.92rem;padding:3px 0}
+.sw i{width:28px;height:28px;border-radius:6px;border:1px solid rgba(0,0,0,.15);display:block}
+.sw code{font-variant-numeric:tabular-nums;color:var(--muted)}
+.note{color:var(--muted);font-size:.92rem;margin:6px 0 0}
+canvas{display:block;width:100%;height:auto}
+
+/* ---------- Plastico ---------- */
+.pl{--gesso:#F3F4F2;--grafite:#1C2125;--cartone:#AEB4B1;--filo:#E2531B;--freno:#B8312F;--varco:#1E7A4E;--sosta:#2D5BA8;--bordo:#5B6368;
+  background:var(--gesso);color:var(--grafite);font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif}
+.pl .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end;gap:24px;padding:32px 28px 0}
+.pl .brand{font-family:"Archivo";font-stretch:125%;font-weight:800;letter-spacing:-.01em;font-size:1.05rem}
+.pl h4{font-family:"Archivo";font-stretch:118%;font-weight:700;font-size:clamp(1.9rem,4.2vw,3.4rem);line-height:1.02;margin:18px 0 14px;letter-spacing:-.02em;text-wrap:balance}
+.pl p{font-size:1.05rem;max-width:34ch;margin:0 0 20px;color:#3b4348}
+.pl .btns{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:28px}
+.pl .b1{background:var(--grafite);color:#fff;border:0;padding:14px 18px;font:700 1.05rem "Atkinson Hyperlegible Next";border-radius:4px}
+.pl .b2{background:transparent;color:var(--grafite);border:2px solid var(--grafite);padding:12px 16px;font:700 1.05rem "Atkinson Hyperlegible Next";border-radius:4px}
+.pl .result{border-top:1px solid var(--cartone);padding:20px 28px 26px;display:grid;gap:10px}
+.pl .result h5{font:700 1.05rem "Archivo";font-stretch:110%;margin:0}
+.pl .legend{display:flex;flex-wrap:wrap;gap:18px;font-size:.95rem}
+.pl .legend span{display:inline-flex;align-items:center;gap:6px}
+.pl .tabular{font-variant-numeric:tabular-nums}
+
+/* ---------- Segnaletica ---------- */
+.sg{--bianco:#FFFFFF;--blu:#0B4F9C;--giallo:#FFD100;--verde:#007A5E;--asfalto:#1A1A1A;
+  background:var(--bianco);color:var(--asfalto);font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif}
+.sg .top{background:var(--blu);color:#fff;padding:28px 28px 24px;display:grid;gap:14px}
+.sg .sign{font:900 clamp(1.8rem,4.6vw,3.4rem)/1 "Overpass",sans-serif;display:flex;align-items:center;gap:16px;letter-spacing:-.01em}
+.sg .sign svg{flex:none}
+.sg .top p{margin:0;font-size:1.1rem;max-width:44ch}
+.sg .btns{display:flex;flex-wrap:wrap;gap:10px}
+.sg .b1{background:#fff;color:var(--blu);border:0;padding:14px 18px;font:800 1.05rem "Overpass";border-radius:3px}
+.sg .b2{background:transparent;color:#fff;border:2px solid #fff;padding:12px 16px;font:800 1.05rem "Overpass";border-radius:3px}
+.sg .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0}
+.sg .card{padding:18px 22px;display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start}
+.sg .card b{font:800 1.25rem/1.1 "Overpass";display:block;margin-bottom:4px}
+.sg .card small{font-size:.95rem}
+.sg .warn{background:var(--giallo);color:var(--asfalto)}
+.sg .ok{background:var(--verde);color:#fff}
+.sg .info{background:#fff;color:var(--asfalto);border-top:6px solid var(--blu)}
+
+/* ---------- Ora blu ---------- */
+.ob{--notte:#0F1B2D;--lampione:#F2B13E;--facciata:#E6EAF0;--pietra:#8A97AA;--mattino:#F7F8FA;
+  background:var(--notte);color:var(--facciata);font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;position:relative}
+.ob .copy{position:absolute;left:0;right:0;bottom:0;padding:120px 28px 28px;background:linear-gradient(to top,rgba(15,27,45,.96) 55%,rgba(15,27,45,0));text-align:center;display:grid;justify-items:center;gap:12px}
+.ob h4{font:700 clamp(1.8rem,4.4vw,3.2rem)/1.05 "Familjen Grotesk",sans-serif;margin:0;max-width:20ch;text-wrap:balance}
+.ob p{margin:0;color:var(--pietra);max-width:46ch}
+.ob .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ob .b1{background:var(--lampione);color:var(--notte);border:0;padding:14px 18px;font:700 1rem "Familjen Grotesk";border-radius:999px}
+.ob .b2{background:transparent;color:var(--facciata);border:1.5px solid var(--pietra);padding:12px 16px;font:700 1rem "Familjen Grotesk";border-radius:999px}
+@media (max-width:720px){
+  .pl .hero{grid-template-columns:1fr}
+  .ob .copy{position:static;padding-top:16px;background:none}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>Tre direzioni per OpenAccessMap</h1>
+  <p>Bozze per scegliere, non pagine finite. Ogni direzione mostra la copertina e un pezzo del risultato con i dati di un esempio reale eseguito il 30 novembre 2026 (da piazzale Baracca all'Ortomercato, in sedia a rotelle, mezzi ammessi, 5 km/h). Nel sito vero l'esito di un esempio cambia con l'ora.</p>
+</header>
+
+<!-- ======================= PLASTICO ======================= -->
+<section class="concept" aria-labelledby="c1">
+  <h2 id="c1">Plastico <small>consigliato</small></h2>
+  <p class="idea">Milano come un plastico architettonico bianco su cui il percorso è un unico filo arancio. Sotto la mappa, la linea del percorso mette in fila, come una linea della metro, tratti, fermate e ogni ostacolo o servizio che incontri.</p>
+  <div class="stage pl">
+    <div class="hero">
+      <div>
+        <div class="brand">OpenAccessMap</div>
+        <h4>Vedi prima di uscire il percorso che puoi fare davvero.</h4>
+        <p>Ostacoli sui tratti a piedi, mezzi e fermate accessibili, orari sulla tua velocità. A Milano.</p>
+        <div class="btns"><button class="b1" type="button">Calcola un percorso</button><button class="b2" type="button">Guarda un esempio reale</button></div>
+      </div>
+      <canvas id="plastico" width="1400" height="720" role="img" aria-label="Plastico bianco di isolati milanesi visto dall'alto in luce radente, attraversato da un filo arancio che segna il percorso"></canvas>
+    </div>
+    <div class="result">
+      <h5>La linea del percorso</h5>
+      <svg id="sezione" viewBox="0 0 1000 175" role="img" aria-label="Linea del percorso: 15 minuti a piedi con un bordo marciapiede, 36 minuti di tram 16, 12 minuti a piedi; lungo i tratti a piedi una fontana e un bar"></svg>
+      <div class="legend">
+        <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="#fff" stroke="#B8312F" stroke-width="2.5"/><path d="M10 4.5 15 13H5Z" fill="#1C2125"/></svg>Ostacolo</span>
+        <span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="#1E7A4E"/></svg>Facilitatore</span>
+        <span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="2" width="14" height="14" fill="#2D5BA8"/></svg>Servizio</span>
+        <span class="tabular">15 min a piedi · 36 min tram 16 · 12 min a piedi</span>
+      </div>
+    </div>
+  </div>
+  <div class="specs">
+    <div class="spec"><h3>Colori</h3>
+      <div class="sw"><i style="background:#F3F4F2"></i>Gesso, sfondo<code>#F3F4F2</code></div>
+      <div class="sw"><i style="background:#1C2125"></i>Grafite, testo e azione<code>14,7:1</code></div>
+      <div class="sw"><i style="background:#E2531B"></i>Filo, solo il percorso<code>3,5:1 linee</code></div>
+      <div class="sw"><i style="background:#B8312F"></i>Anello dell'ostacolo, con triangolo grafite<code>5,4:1</code></div>
+      <div class="sw"><i style="background:#1E7A4E"></i>Facilitatore<code>4,8:1</code></div>
+      <div class="sw"><i style="background:#2D5BA8"></i>Servizio<code>6,0:1</code></div>
+    </div>
+    <div class="spec"><h3>Caratteri</h3>
+      <div style="font:800 1.5rem/1.1 Archivo;font-stretch:125%">Archivo largo per i titoli</div>
+      <div style="font:400 1.05rem/1.5 'Atkinson Hyperlegible Next';margin-top:8px">Atkinson Hyperlegible Next per il testo e i dati, disegnata per chi vede poco: 17:38 – 18:41, 63 min.</div>
+      <p class="note">Archivo largo solo per titoli e nome, come le scritte delle tavole tecniche.</p>
+    </div>
+    <div class="spec"><h3>Movimento</h3>
+      <p style="margin:0">Copertina: la città bianca in 3D (MapLibre) e la linea del percorso ferma sullo schermo che si riempie capitolo per capitolo; strati della città accesi uno alla volta. App: la mappa segue la tappa scelta. Con movimento ridotto tutto è fermo e leggibile.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SEGNALETICA ======================= -->
+<section class="concept" aria-labelledby="c2">
+  <h2 id="c2">Segnaletica</h2>
+  <p class="idea">L'interfaccia parla come i cartelli stradali italiani: blu per orientarsi e agire, giallo dei cantieri per ciò che può fermarti, verde per ciò che aiuta. Leggibile al volo, da tutti.</p>
+  <div class="stage sg">
+    <div class="top">
+      <div class="sign"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="6" fill="#fff"/><path d="M14 28h22M28 18l10 10-10 10" stroke="#0B4F9C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>OpenAccessMap</div>
+      <p>Vedi prima di uscire il percorso che puoi fare davvero, a Milano.</p>
+      <div class="btns"><button class="b1" type="button">Calcola un percorso</button><button class="b2" type="button">Guarda un esempio reale</button></div>
+    </div>
+    <div class="cards">
+      <div class="card warn"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 4 54 50H2Z" fill="#1A1A1A"/><path d="M14 42h12v-8h16" stroke="#FFD100" stroke-width="5" fill="none"/></svg><div><b>Bordo marciapiede</b><small>Tratto a piedi verso corso Magenta. Apri in Street View.</small></div></div>
+      <div class="card info"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="6" fill="#0B4F9C"/><rect x="12" y="14" width="32" height="22" rx="4" fill="#fff"/><circle cx="20" cy="42" r="4" fill="#fff"/><circle cx="36" cy="42" r="4" fill="#fff"/></svg><div><b>Tram 16</b><small>Da c.so Magenta / via Nirone a v.le Molise. 36 min.</small></div></div>
+      <div class="card ok"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#fff"/><path d="M28 14v18m0 0c-6 0-8 6-8 10h16c0-4-2-10-8-10Z" stroke="#007A5E" stroke-width="4" fill="none"/></svg><div><b>Fontana</b><small>Servizio lungo il tratto a piedi.</small></div></div>
+    </div>
+  </div>
+  <div class="specs">
+    <div class="spec"><h3>Colori</h3>
+      <div class="sw"><i style="background:#0B4F9C"></i>Blu indicazione, azione<code>8,0:1</code></div>
+      <div class="sw"><i style="background:#FFD100"></i>Giallo cantiere, solo come fondo<code>11,9:1 testo scuro</code></div>
+      <div class="sw"><i style="background:#007A5E"></i>Verde, ciò che aiuta<code>5,3:1</code></div>
+      <div class="sw"><i style="background:#1A1A1A"></i>Asfalto, testo<code>17,4:1</code></div>
+      <div class="sw"><i style="background:#C8102E"></i>Rosso divieto, errori<code>5,9:1</code></div>
+    </div>
+    <div class="spec"><h3>Caratteri</h3>
+      <div style="font:900 1.5rem/1.1 Overpass">Overpass per i cartelli</div>
+      <div style="font:400 1.05rem/1.5 'Atkinson Hyperlegible Next';margin-top:8px">Atkinson Hyperlegible Next per il testo: disegnata per chi vede poco.</div>
+      <p class="note">Overpass deriva dal carattere dei cartelli statunitensi; quelli italiani usano un altro alfabeto.</p>
+    </div>
+    <div class="spec"><h3>Movimento</h3>
+      <p style="margin:0">Copertina: strada in 3D isometrico, i cartelli si alzano al passaggio dell'omino. App: nessun effetto oltre ai cambi di stato.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ORA BLU ======================= -->
+<section class="concept" aria-labelledby="c3">
+  <h2 id="c3">Ora blu</h2>
+  <p class="idea">Milano all'ora blu: le facciate scure e i lampioni al sodio che accendono il selciato. Il percorso è una scia di luce calda. La più cinematografica delle tre, con le pagine dell'app al mattino.</p>
+  <div class="stage ob">
+    <canvas id="orablu" width="1400" height="760" role="img" aria-label="Città scura all'ora blu in prospettiva, una scia di luci gialle segue una strada fino all'orizzonte"></canvas>
+    <div class="copy">
+      <h4>Vedi prima di uscire il percorso che puoi fare davvero.</h4>
+      <p>Ostacoli, mezzi e fermate accessibili, orari sulla tua velocità.</p>
+      <div class="btns"><button class="b1" type="button">Calcola un percorso</button><button class="b2" type="button">Guarda un esempio reale</button></div>
+    </div>
+  </div>
+  <div class="specs">
+    <div class="spec"><h3>Colori</h3>
+      <div class="sw"><i style="background:#0F1B2D"></i>Notte, copertina<code>#0F1B2D</code></div>
+      <div class="sw"><i style="background:#F2B13E"></i>Lampione, percorso e azione<code>9,2:1</code></div>
+      <div class="sw"><i style="background:#E6EAF0"></i>Facciata, testo<code>14,3:1</code></div>
+      <div class="sw"><i style="background:#8A97AA"></i>Pietra, testo secondario<code>5,8:1</code></div>
+      <div class="sw"><i style="background:#F7F8FA"></i>Mattino, sfondo dell'app<code>#F7F8FA</code></div>
+    </div>
+    <div class="spec"><h3>Caratteri</h3>
+      <div style="font:700 1.5rem/1.1 'Familjen Grotesk'">Familjen Grotesk per i titoli</div>
+      <div style="font:400 1.05rem/1.5 'Atkinson Hyperlegible Next';margin-top:8px">Atkinson Hyperlegible Next per il testo.</div>
+    </div>
+    <div class="spec"><h3>Movimento</h3>
+      <p style="margin:0">Copertina: i lampioni si accendono lungo il cammino dell'omino, la luce rivela un bordo e devia, alba sull'arrivo. Rischio: due mondi, notte e giorno, da tenere coerenti.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Plastico: isolati bianchi in proiezione isometrica, luce radente, filo arancio ----------
+  var c = document.getElementById('plastico'), g = c.getContext('2d');
+  var W = c.width, H = c.height, ox = W*0.5, oy = H*0.08, s = 44;
+  function iso(x,y,z){ return [ox + (x - y)*s*0.866, oy + (x + y)*s*0.5 - z*s*0.62]; }
+  // isolati deterministici (pseudo-casuali con seme fisso)
+  var seed = 7; function rnd(){ seed = (seed*9301+49297)%233280; return seed/233280; }
+  var blocks = [];
+  for (var bx=0; bx<14; bx+=2.2) for (var by=0; by<14; by+=2.2){
+    if ((bx>5.5 && bx<7.8) || (by>8.5 && by<10.8)) continue; // due strade larghe
+    var w = 1.3+rnd()*0.6, d = 1.3+rnd()*0.6, h = 0.8+rnd()*2.6;
+    if (Math.abs(bx-6.6)<3 && Math.abs(by-4.4)<2.5 && rnd()>0.3) h += 1.6;
+    blocks.push([bx,by,w,d,h]);
+  }
+  blocks.sort(function(a,b){ return (a[0]+a[1])-(b[0]+b[1]); });
+  g.fillStyle = '#F3F4F2'; g.fillRect(0,0,W,H);
+  function poly(pts, fill, stroke){ g.beginPath(); pts.forEach(function(p,i){ i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]); }); g.closePath(); g.fillStyle=fill; g.fill(); if(stroke){g.strokeStyle=stroke; g.lineWidth=1; g.stroke();} }
+  // base
+  poly([iso(-0.6,-0.6,0),iso(15,-0.6,0),iso(15,15,0),iso(-0.6,15,0)], '#E6E8E6', '#CDD2D0');
+  // filo del percorso (prima degli edifici, sulle strade)
+  var path = [[0.2,9.6],[6.6,9.6],[6.6,3.2],[14,3.2]];
+  g.lineCap='round'; g.lineJoin='round';
+  g.beginPath(); path.forEach(function(p,i){ var q=iso(p[0],p[1],0.02); i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]); });
+  g.strokeStyle='#1C2125'; g.lineWidth=11; g.stroke(); g.strokeStyle='#E2531B'; g.lineWidth=7; g.stroke();
+  blocks.forEach(function(b){
+    var x=b[0],y=b[1],w=b[2],d=b[3],h=b[4];
+    poly([iso(x,y+d,0),iso(x+w,y+d,0),iso(x+w,y+d,h),iso(x,y+d,h)], '#D9DDDB', '#C3C9C6'); // faccia ombra
+    poly([iso(x+w,y,0),iso(x+w,y+d,0),iso(x+w,y+d,h),iso(x+w,y,h)], '#C7CCC9', '#B9BFBC');   // faccia scura
+    poly([iso(x,y,h),iso(x+w,y,h),iso(x+w,y+d,h),iso(x,y+d,h)], '#FBFBFA', '#D3D7D5');       // tetto in luce
+  });
+  // tacca dell'ostacolo e punti di servizio sul filo
+  function mark(x,y,type){ var p=iso(x,y,0.05); g.save(); g.translate(p[0],p[1]-14);
+    if(type==='o'){ g.beginPath(); g.arc(0,0,15,0,7); g.fillStyle='#fff'; g.fill(); g.lineWidth=4; g.strokeStyle='#B8312F'; g.stroke(); g.beginPath(); g.moveTo(0,-9); g.lineTo(9,7); g.lineTo(-9,7); g.closePath(); g.fillStyle='#1C2125'; g.fill(); g.restore(); return; }
+    else if(type==='s'){ g.beginPath(); g.rect(-8,-8,16,16); g.fillStyle='#2D5BA8'; }
+    g.fill(); g.lineWidth=2; g.strokeStyle='#fff'; g.stroke(); g.restore(); }
+  mark(2.6,9.6,'o'); mark(4.6,9.6,'s'); mark(10.2,3.2,'s');
+  // partenza e arrivo
+  [path[0], path[path.length-1]].forEach(function(p,i){ var q=iso(p[0],p[1],0.05); g.beginPath(); g.arc(q[0],q[1],9,0,7); g.fillStyle='#1C2125'; g.fill(); g.lineWidth=3; g.strokeStyle='#fff'; g.stroke(); });
+
+  // ---------- Linea del percorso: diagramma lineare in scala sui minuti reali, nessun dislivello ----------
+  var svg = document.getElementById('sezione'), NS='http://www.w3.org/2000/svg';
+  function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); svg.appendChild(e); return e; }
+  var x0=24, x1=976, total=63, k=(x1-x0)/total, y=88;
+  var a = x0+15*k, b = a+36*k;
+  // tratti a piedi sottili, tratto in mezzo spesso con casing scuro
+  function seg(xa,xb,w){ el('line',{x1:xa,y1:y,x2:xb,y2:y,stroke:'#1C2125','stroke-width':w+4,'stroke-linecap':'round'}); el('line',{x1:xa,y1:y,x2:xb,y2:y,stroke:'#E2531B','stroke-width':w,'stroke-linecap':'round'}); }
+  seg(x0,a,6); seg(a,b,16); seg(b,x1,6);
+  // fermate: cerchio grafite + badge della linea
+  [a,b].forEach(function(x){ el('circle',{cx:x,cy:y,r:11,fill:'#fff',stroke:'#1C2125','stroke-width':4}); });
+  el('rect',{x:(a+b)/2-34,y:y-13,width:68,height:26,rx:3,fill:'#1C2125'});
+  var tb=el('text',{x:(a+b)/2,y:y+6,'text-anchor':'middle','font-family':'Archivo','font-size':16,'font-weight':700,fill:'#fff'}); tb.textContent='Tram 16';
+  // tacche: ostacolo = triangolo grafite con anello rosso; servizio = quadrato blu
+  function obstacle(x){ el('circle',{cx:x,cy:y-36,r:17,fill:'#fff',stroke:'#B8312F','stroke-width':4}); el('path',{d:'M'+x+' '+(y-47)+' l10 17 h-20 Z',fill:'#1C2125'}); el('line',{x1:x,y1:y-19,x2:x,y2:y-6,stroke:'#1C2125','stroke-width':2}); }
+  function service(x){ el('rect',{x:x-11,y:y+20,width:22,height:22,fill:'#2D5BA8',stroke:'#fff','stroke-width':2}); el('line',{x1:x,y1:y+6,x2:x,y2:y+20,stroke:'#1C2125','stroke-width':2}); }
+  obstacle(x0+5*k); service(x0+10*k); service(b+6*k);
+  function txt(x,yy,t,anchor){ var e=el('text',{x:x,y:yy,'font-family':'Atkinson Hyperlegible Next','font-size':15,fill:'#1C2125','text-anchor':anchor||'middle'}); e.textContent=t; }
+  txt(x0+5*k, y-62, 'Bordo marciapiede'); txt(x0+10*k, y+60, 'Fontana'); txt(b+6*k, y+60, 'Bar');
+  txt(x0, y+34, 'Partenza', 'start'); txt(x1, y+34, 'Arrivo', 'end');
+  txt(a, y+34, 'c.so Magenta'); txt(b, y+34, 'v.le Molise');
+
+  // ---------- Ora blu: città in prospettiva, scia di lampioni ----------
+  var o = document.getElementById('orablu'), q = o.getContext('2d'), OW=o.width, OH=o.height;
+  var grd = q.createLinearGradient(0,0,0,OH); grd.addColorStop(0,'#1d3354'); grd.addColorStop(0.55,'#0F1B2D'); grd.addColorStop(1,'#0a1320');
+  q.fillStyle=grd; q.fillRect(0,0,OW,OH);
+  var vx = OW*0.5, vy = OH*0.42; seed = 21;
+  for (var side=-1; side<=1; side+=2){
+    for (var i=0;i<16;i++){
+      var t1=i/16, t2=(i+0.85)/16;
+      var xa = vx + side*(40+ (OW*0.55)*Math.pow(t1,1.6)), xb = vx + side*(40+(OW*0.55)*Math.pow(t2,1.6));
+      var ha = 30+ 420*Math.pow(t1,1.5)*(0.7+rnd()*0.5), hb = 30+420*Math.pow(t2,1.5)*(0.7+rnd()*0.5);
+      var ya = vy + (OH*0.5)*Math.pow(t1,1.6), yb = vy + (OH*0.5)*Math.pow(t2,1.6);
+      q.beginPath(); q.moveTo(xa,ya); q.lineTo(xb,yb); q.lineTo(xb,yb-hb); q.lineTo(xa,ya-ha); q.closePath();
+      q.fillStyle = 'rgba(28,48,78,'+(0.55+0.4*t1)+')'; q.fill();
+      for (var wv=0; wv<3; wv++) if (rnd()>0.55){ var wx=xa+(xb-xa)*(0.25+wv*0.25), wy=ya-ha*(0.3+rnd()*0.5); q.fillStyle='rgba(242,177,62,'+(0.25+rnd()*0.35)+')'; q.fillRect(wx,wy,4+8*t1,6+10*t1); }
+    }
+  }
+  // strada e scia di luce
+  for (var j=0;j<26;j++){
+    var t=j/26, y=vy+(OH*0.5)*Math.pow(t,1.6), xr = vx + Math.sin(t*3.2)*OW*0.06*t, r = 2+28*Math.pow(t,1.4);
+    var lg = q.createRadialGradient(xr,y,0,xr,y,r*3.2); lg.addColorStop(0,'rgba(242,177,62,0.95)'); lg.addColorStop(0.3,'rgba(242,177,62,0.35)'); lg.addColorStop(1,'rgba(242,177,62,0)');
+    q.fillStyle=lg; q.beginPath(); q.arc(xr,y,r*3.2,0,7); q.fill();
+  }
+})();
+</script>

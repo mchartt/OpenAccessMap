@@ -287,7 +287,7 @@ margine). Una persona con Claude.
 | 4-8 gen | Fase 8 verifica + test di usabilità con ≥ 5 persone |
 | 9-10 gen | Fase 9 pubblicazione e fumo |
 
-**Linea di taglio** (si taglia in quest'ordine se il calendario slitta): S1 vista 3D del percorso →
+**Linea di taglio** (approvata dalla persona il 2026-11-30; si taglia in quest'ordine se il calendario slitta): S1 vista 3D del percorso →
 S5 profili → S6 stampa → Could → video Remotion (la copertina usa solo la scena in codice).
 **Versione minima di M13**: i 4 capitoli statici completi più la scena 3D essenziale (città,
 percorso, omino), senza effetti aggiuntivi.

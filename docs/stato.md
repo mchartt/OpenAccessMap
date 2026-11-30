@@ -13,7 +13,7 @@
 - [x] 2. Obiettivi (`obiettivi-sito`)
 - [x] 3. Tipologia e UX (`tipologia-sito`, `esperto-ux`): mappa pagine, onboarding, percorsi
 - [x] 4. Architettura e tecnologia (`architettura-sito`): dove vive il frontend, adapter, 3D
-- [ ] 5. Design (`design-sito`)
+- [~] 5. Design (`design-sito`)
 - [ ] 6. Asset (`crea-asset`)
 - [ ] 7. Costruzione (`costruisci-sito` / `sito-film`)
 - [ ] 8. Verifica (`verifica-sito`)
@@ -21,10 +21,10 @@
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
 
 ## Fase corrente
-Fase 4 chiusa (cancello superato dopo correzioni, `docs/revisioni/fase4-2026-11-30.md`). Prossima: fase 5 design.
+Fase 5: tre concept scritti e criticati (Plastico regge meglio, correzioni applicate); tavola visiva pubblicata; in attesa della scelta della persona.
 
 ## Prossima azione
-Aprire la fase 5 (`design-sito`): concept con nome, critica indipendente, direzione artistica, design system. Spunti: `docs/memoria/idee-persona-design.md`.
+La persona sceglie o mescola i concept (`docs/design.md` §1, tavola https://claude.ai/artifact/NjsY2NvJU9Kg6SisxGxg5A). Poi direzione artistica completa (logo, forme, movimento, illustrazione), design system con `architetto-design-system`, mockup a 1440 e 390, cancelli 5 e 5b.
 
 ## Domande aperte
 - Il redesign deve sostituire l'interfaccia servita da Flask o affiancarla? (fase 4)
@@ -43,6 +43,7 @@ Aprire la fase 5 (`design-sito`): concept con nome, critica indipendente, direzi
 Speso finora: 0 €. Servizi usati: OpenRouteService (piano gratuito, chiave della persona).
 
 ## Registro sessioni
+- 2026-11-30: fase 5 aperta: concept Plastico, Segnaletica, Ora blu; critica indipendente; Plastico rivisto (Linea del percorso, marcatori, Atkinson Hyperlegible, 3D in MapLibre).
 - 2026-11-30: fase 4 chiusa: ADR 001-006 (Astro accettato), revisione revisore-ingegneria applicata, contratto statico esteso a testi dei flash e punti `maps.Map`.
 - 2026-11-30: fase 4: bug del backend sullo stato delle stazioni verificato e documentato; spike: RecordingMap, vista originale eseguita dal ponte, MapLibre 3D con edifici reali di Milano.
 - 2026-11-30: fase 3: tipologia approvata, `docs/ux.md` scritto e revisionato (passa con correzioni applicate); 6 esempi eseguiti e categorie verificate (`docs/memoria/esempi-reali.md`); promesse ridimensionate al comportamento reale del backend.
