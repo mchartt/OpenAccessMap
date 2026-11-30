@@ -22,6 +22,10 @@ Valori segreti: si inseriscono SOLO nel pannello, mai in chat o nel repository.
 | `LITESTREAM_ACCESS_KEY_ID` | stessa pagina → S3 Access Keys → nuova chiave |
 | `LITESTREAM_SECRET_ACCESS_KEY` | idem (si vede una volta sola) |
 
+Già impostate: `OTP_URL` (indirizzo del servizio OTP), `OAM_OTP_PING_TIMEOUT=20` (con la CPU
+ridotta OTP può metterci più di 3 s a rispondere alla verifica di disponibilità), `ORS_API_KEY` e
+`FLASK_SECRET_KEY` (inserite il 2026-11-30).
+
 `LITESTREAM_BUCKET` è già impostata a `openaccessmap-backup`: crea in Supabase → Storage un
 bucket **privato** con questo nome. Senza le variabili di Litestream il sito funziona ma account e
 preferiti si perdono a ogni riavvio (il servizio gratuito si riavvia dopo 15 minuti senza visite).
