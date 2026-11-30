@@ -21,10 +21,10 @@
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
 
 ## Fase corrente
-Fase 4 (architettura) in corso.
+Fase 4: `docs/architettura.md` + ADR 001-006 scritti, spike riusciti (ponte, registrazione mappa, 3D Milano); cancello `revisore-ingegneria` in corso.
 
 ## Prossima azione
-`docs/architettura.md` + ADR in `docs/adr/`, cancello `revisore-ingegneria`.
+Applicare i rilievi del revisore; la persona approva ADR-001 (Astro + React) e l'architettura in breve; poi fase 5 (design).
 
 ## Domande aperte
 - Il redesign deve sostituire l'interfaccia servita da Flask o affiancarla? (fase 4)
@@ -43,6 +43,7 @@ Fase 4 (architettura) in corso.
 Speso finora: 0 €. Servizi usati: OpenRouteService (piano gratuito, chiave della persona).
 
 ## Registro sessioni
+- 2026-11-30: fase 4: bug del backend sullo stato delle stazioni verificato e documentato; spike: RecordingMap, vista originale eseguita dal ponte, MapLibre 3D con edifici reali di Milano.
 - 2026-11-30: fase 3: tipologia approvata, `docs/ux.md` scritto e revisionato (passa con correzioni applicate); 6 esempi eseguiti e categorie verificate (`docs/memoria/esempi-reali.md`); promesse ridimensionate al comportamento reale del backend.
 - 2026-11-30: fase 2 chiusa, obiettivi approvati (T1 demo ≤ 30 s, T2 percorso ≤ 2 min, SUS ≥ 80), revisione esperto-ux applicata.
 - 2026-11-30: fase 1 chiusa, brief approvato (`docs/brief.md`). Nota: Higgsfield via connettore non genera media.
