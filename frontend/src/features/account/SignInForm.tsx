@@ -43,7 +43,15 @@ export default function SignInForm() {
   }
 
   return (
-    <form className="account-form" onSubmit={(e) => void submit(e)} noValidate>
+    // Senza JavaScript (o prima che sia pronto) il modulo va in POST all'interfaccia originale
+    // del backend: mai GET, che metterebbe la password nell'indirizzo.
+    <form
+      className="account-form"
+      method="post"
+      action="/classic/login"
+      onSubmit={(e) => void submit(e)}
+      noValidate
+    >
       {info && (
         <p className="notice notice-success" role="status">
           {info}

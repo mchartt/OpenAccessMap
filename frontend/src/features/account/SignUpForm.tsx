@@ -71,7 +71,15 @@ export default function SignUpForm() {
     return t && (f.submitted || server.field?.[k]) ? [{ id: `up-${k}`, text: t }] : [];
   });
   return (
-    <form className="account-form" onSubmit={(e) => void submit(e)} noValidate>
+    // Senza JavaScript (o prima che sia pronto) il modulo va in POST all'interfaccia originale
+    // del backend: mai GET, che metterebbe la password nell'indirizzo.
+    <form
+      className="account-form"
+      method="post"
+      action="/classic/signup"
+      onSubmit={(e) => void submit(e)}
+      noValidate
+    >
       <ErrorSummary title={T.summaryTitle} message={server.summary} items={items}>
         {server.suggestSignIn && (
           <p>

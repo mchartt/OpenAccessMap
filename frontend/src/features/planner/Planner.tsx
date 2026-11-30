@@ -52,7 +52,7 @@ export default function Planner() {
           {form.savedNotice.map(T.saved).join(" ")}
         </p>
       )}
-      <form className="planner-form" onSubmit={(e) => e.preventDefault()} noValidate>
+      <form className="planner-form" method="post" onSubmit={(e) => e.preventDefault()} noValidate>
         <div className="planner-points">
           {(["from", "to"] as const).map((side) => (
             <PointFields
