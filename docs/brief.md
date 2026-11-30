@@ -13,13 +13,14 @@ ATM), sviluppato da un team del Politecnico. Questo incarico riguarda **solo il 
 redesign completo, mantenuto compatibile con un backend che il team continua a sviluppare.
 
 ## Il pubblico
-*(da chiarire)*
+Quattro pubblici alla pari: persone in sedia a rotelle, persone con difficoltà di movimento,
+accompagnatori e caregiver, pubblico generale curioso. Telefono e computer alla pari.
 
 ## Il problema che il sito risolve per il visitatore
 *(da chiarire)*
 
 ## Cosa deve fare il visitatore (l'azione principale)
-*(da chiarire)*
+**Calcolare un percorso.** Registrazione e onboarding servono a salvare preferenze e luoghi.
 
 ## Contenuti disponibili e mancanti
 Disponibili: dati reali del backend (percorsi, mezzi, 15.115 elementi OSM, stato stazioni),
@@ -34,6 +35,8 @@ Piacciono: fruitful.com, ghost.ai, revolut.com, contralabs.com/creative-intellig
 (perché: da chiarire). Analisi in `docs/memoria/riferimenti-design.md`.
 
 ## Vincoli
+- Progetto universitario valutato da una docente; scadenza gennaio 2027.
+- Budget 0 €: solo strumenti gratuiti (niente video o immagini generate a pagamento, hosting gratuito).
 - Backend non modificabile; compatibilità permanente con upstream.
 - Architettura ingegnerizzata ed estendibile con design pattern (Refactoring.Guru).
 - Altri vincoli: *(da chiarire)*.
@@ -46,20 +49,21 @@ Piacciono: fruitful.com, ghost.ai, revolut.com, contralabs.com/creative-intellig
 |---|---|---|---|
 | 1.1 Cos'è | chiaro | Pianificatore di percorsi accessibili a Milano; incarico = redesign frontend | repo + messaggio iniziale |
 | 1.2 Nome | chiaro | OpenAccessMap (definitivo? da confermare) | repo |
-| 1.4 Perché ora | da chiarire | | |
-| Cliente / chi approva | da chiarire | | |
-| 2.1 Visitatore principale | da chiarire | (assunzione possibile: persona in sedia a rotelle) | |
-| 2.3 Provenienza e dispositivo | da chiarire | | |
+| 1.4 Perché ora | chiaro | Progetto universitario assegnato da una docente e valutato: dare un approccio grafico nuovo al lavoro esistente per rendere l'app fruibile al pubblico | risposta giro 1 |
+| Cliente / chi approva | chiaro (parziale) | La docente (valutazione). Accordo del team backend: da chiarire | risposta giro 1 |
+| 2.1 Visitatore principale | parziale | Quattro pubblici alla pari: chi usa la sedia a rotelle, chi ha difficoltà di movimento, accompagnatori/caregiver, pubblico curioso. Criterio di priorità tra loro: da confermare (proposta: progettare sul caso più vincolato) | risposta giro 2 |
+| 2.3 Provenienza e dispositivo | parziale | Telefono e computer alla pari; provenienza da chiarire | risposta giro 2 |
 | 3.1 Problema del visitatore | da chiarire | | |
 | 3.2 Perché scegliere OAM | da chiarire | | |
-| 4.1 Azione principale | da chiarire | | |
+| 4.1 Azione principale | chiaro | Calcolare un percorso; la registrazione serve a salvare preferenze e luoghi | risposta giro 2 |
 | 5.1 Pagine obbligatorie | chiaro (parziale) | landing/copertina, home, login, registrazione + onboarding, mappa | messaggio iniziale |
 | 5.3 Foto/video propri | da chiarire | | |
 | 5.4 Logo/colori esistenti | da chiarire | oggi nessun logo; nome in navbar "Path Planner" | screenshot |
-| 6.1 Tre aggettivi | da chiarire | | |
+| 6.1 Tre aggettivi | parziale | "eccezionale, ultra fruibile, molto bello"; animazioni fluide, moderno (da tradurre in scelte concrete) | risposta giro 1 |
 | 6.2 Riferimenti e perché | parziale | 4 siti indicati, motivi da chiarire | messaggio iniziale |
 | 6.3 Quanto movimento | parziale | 3D + scroll animati richiesti; compatibilità con accessibilità da chiarire | messaggi |
-| 7.1 Budget | da chiarire | | |
-| 7.2 Scadenza | da chiarire | | |
+| 7.1 Budget | chiaro | 0 €: solo strumenti e servizi gratuiti | risposta giro 1 |
+| 7.2 Scadenza | parziale | Gennaio 2027 (giorno esatto da chiarire) | risposta giro 1 |
+| 7.4 Messa online | parziale | Online su hosting gratuito. Dove gira il backend (OTP ~6 GB RAM): da chiarire | risposta giro 2 |
 | 7.3 Chi mantiene | parziale | la persona (con Claude) per il frontend, il team per il backend | messaggio iniziale |
 | Design pattern | chiaro | obbligatori dove risolvono un problema reale | messaggio fase 1 |
