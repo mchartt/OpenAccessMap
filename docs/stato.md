@@ -21,7 +21,7 @@
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
 
 ## Fase corrente
-Fase 0 chiusa. In attesa delle risposte della persona per aprire la fase 1.
+Fase 0 chiusa (modalità e ordine scelti dalla persona). Prossima: fase 1, brief.
 
 ## Prossima azione
 Aprire la fase 1 (`intervista-idea` in modalità professionale): brief del redesign a partire da
@@ -38,7 +38,7 @@ Aprire la fase 1 (`intervista-idea` in modalità professionale): brief del redes
 - Fattibilità della mappa 3D con dati aperti (altezze edifici OSM): da verificare in fase 4.
 
 ## Termini già spiegati
-(nessuno ancora: la modalità non è stata scelta)
+(modalità professionale: spiegazioni solo su richiesta)
 
 ## Spese
 Speso finora: 0 €. Servizi usati: OpenRouteService (piano gratuito, chiave della persona).
