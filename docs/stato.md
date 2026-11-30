@@ -1,7 +1,6 @@
 # Stato del progetto: OpenAccessMap (redesign frontend)
 
-- **Modalità**: da scegliere (guidata | rapida) — domanda aperta
-- **Percorso**: cinematic-web-builder (`crea-sito`); proposto il percorso professionale
+- **Modalità**: professionale (`sito-professionale`: ADR, requisiti misurabili, test prima del codice, revisori a ogni cancello)
 - **Dove si lavora**: spazio di lavoro cloud Claude, ambiente `openaccessmap`
 - **Repository GitHub**: fork https://github.com/mchartt/OpenAccessMap, branch `feature/frontend-redesign`
 - **Upstream**: https://github.com/Alberto-Pini-Polimi/OpenAccessMap (sola lettura)
@@ -25,16 +24,13 @@
 Fase 0 chiusa. In attesa delle risposte della persona per aprire la fase 1.
 
 ## Prossima azione
-La persona sceglie modalità e conferma come conciliare "non scegliere ancora lo stile" con la
-richiesta di costruire landing e pagine interne; poi si apre `intervista-idea` sul brief.
+Aprire la fase 1 (`intervista-idea` in modalità professionale): brief del redesign a partire da
+`docs/memoria/contesto-design.md`, chiedendo solo ciò che non è già nei file.
 
 ## Domande aperte
-- Modalità guidata o rapida? (fase 0, blocca: sì)
-- Ordine: completare fasi 1-4 (brief, obiettivi, UX, architettura) prima del design, oppure
-  anticipare la costruzione di landing e pagine? (fase 0, blocca: sì)
 - Il redesign deve sostituire l'interfaccia servita da Flask o affiancarla? (fase 4)
-- Serve un endpoint JSON del percorso dal team backend per la mappa 3D? (fase 4, vedi
-  `docs/memoria/richieste-al-backend.md`)
+- Endpoint JSON del percorso: proporlo al team (bozza in `docs/memoria/richieste-al-backend.md`);
+  chi lo comunica e quando? (fase 4)
 - Messa online prevista? Dove gira oggi il servizio del team? (fase 9)
 
 ## Da ricontrollare più avanti (assunzioni)
