@@ -1,0 +1,8 @@
+{
+  "recordedAt": "2026-11-30T20:31:50+00:00",
+  "note": "GET /api/v1/favourites, utente nuovo",
+  "status": 200,
+  "body": {
+    "favourites": []
+  }
+}

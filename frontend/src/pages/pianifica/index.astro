@@ -1,0 +1,19 @@
+---
+import Base from "@/layouts/Base.astro";
+import Planner from "@/features/planner/Planner";
+import { PLANNER_TEXT as T } from "@/content/planner";
+---
+
+<Base title={T.title} current="pianifica" description={T.lede}>
+  <div class="gutter">
+    <div class="wrap">
+      <Planner client:load />
+      <noscript>
+        <p class="notice">
+          Per pianificare con questa interfaccia serve JavaScript. Puoi usare l'
+          <a href="/classic/dashboard">interfaccia originale</a>.
+        </p>
+      </noscript>
+    </div>
+  </div>
+</Base>

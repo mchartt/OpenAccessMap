@@ -1,0 +1,11 @@
+{
+  "recordedAt": "2026-11-30T20:31:50+00:00",
+  "note": "POST /api/v1/login con utente inesistente",
+  "status": 401,
+  "body": {
+    "error": {
+      "code": "invalid_credentials",
+      "retryable": false
+    }
+  }
+}

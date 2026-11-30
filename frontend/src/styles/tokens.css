@@ -29,6 +29,7 @@
   --oam-color-bordo: oklch(59.64% 0.0094 168.55);          /* #7A817E bordi dei controlli */
   --oam-color-cartone: oklch(76.43% 0.0079 164.87);        /* #AEB4B1 volumi e decorazioni non essenziali */
   --oam-color-base: oklch(92.89% 0.0034 145.55);           /* #E6E8E6 fondo della base della città */
+  --oam-color-acqua: oklch(88.04% 0.0066 185.25);           /* #D3D9D8 [derivato] acqua sulla mappa gesso, appena più fredda della base */
   --oam-color-filo: oklch(62.79% 0.1888 38.87);            /* #E2531B percorso; mai testo */
   --oam-color-rosso-freno: oklch(52.19% 0.1723 26.17);     /* #B8312F ostacolo, errore */
   --oam-color-verde-varco: oklch(51.54% 0.1096 157.45);    /* #1E7A4E facilitatore, successo */
@@ -36,8 +37,8 @@
   --oam-color-rosa-freno: oklch(94.76% 0.0223 38.33);      /* #FCE9E3 fondo avviso */
 
   /* --- Famiglie di carattere --- */
-  --oam-font-archivo: "Archivo", "Archivo Expanded", system-ui, sans-serif;
-  --oam-font-atkinson: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --oam-font-archivo: "Archivo Variable", "Archivo", "Archivo Expanded", system-ui, sans-serif;
+  --oam-font-atkinson: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
   --oam-font-stretch-wide: 125%;  /* asse larghezza di Archivo (118-125 approvato; 125 come nel logo) */
 
   /* --- Pesi --- */
@@ -174,6 +175,7 @@
   --color-map-land: var(--oam-color-base);
   --color-map-building: var(--oam-color-cartone);
   --color-map-road: var(--oam-color-bianco);
+  --color-map-water: var(--oam-color-acqua);
 }
 
 /* Tipografia, spazio, forma, movimento: semantici indipendenti dal tema. */
@@ -329,6 +331,10 @@
   --map-building: var(--color-map-building);
   --map-road: var(--color-map-road);
   --map-road-casing: var(--color-border-decor);
+  --map-water: var(--color-map-water);
+  --map-fit-padding: 56;              /* [derivato] px attorno al percorso inquadrato (numero: lo legge MapLibre) */
+  --map-sign-gap: 12;                 /* [derivato] px fra segnali vicini: lascia spazio al contatore */
+  --map-stop-size: 18;                /* [derivato] px del cerchio di fermata (occupa spazio per i segnali) */
   --map-route-walk-width: 4px;        /* [derivato] */
   --map-route-transit-width: 10px;    /* [derivato] */
   --map-route-casing-width: var(--border-width-control);

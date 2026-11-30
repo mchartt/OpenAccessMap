@@ -1,0 +1,21 @@
+{
+  "_fonte": "ops/service_area.py: riquadro OSM (MyMilan.osm.pbf) ∩ riquadro fermate GTFS (Milano-gtfs.zip)",
+  "osm": {
+    "west": 9.111,
+    "east": 9.255,
+    "north": 45.508,
+    "south": 45.436
+  },
+  "gtfs": {
+    "south": 45.33936494417269,
+    "north": 45.631147340490045,
+    "west": 8.996019141155179,
+    "east": 9.436625130131565
+  },
+  "area": {
+    "south": 45.436,
+    "north": 45.508,
+    "west": 9.111,
+    "east": 9.255
+  }
+}

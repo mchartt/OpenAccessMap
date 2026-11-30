@@ -58,6 +58,14 @@
         "org.openaccessmap.css": "oklch(92.89% 0.0034 145.55)"
       }
     },
+    "oam-color-acqua": {
+      "$value": "#D3D9D8",
+      "$type": "color",
+      "$extensions": {
+        "org.openaccessmap.css": "oklch(88.04% 0.0066 185.25)"
+      },
+      "$description": "[derivato] non presente in docs/design.md"
+    },
     "oam-color-filo": {
       "$value": "#E2531B",
       "$type": "color",
@@ -95,6 +103,7 @@
     },
     "oam-font-archivo": {
       "$value": [
+        "Archivo Variable",
         "Archivo",
         "Archivo Expanded",
         "system-ui",
@@ -104,6 +113,7 @@
     },
     "oam-font-atkinson": {
       "$value": [
+        "Atkinson Hyperlegible Next Variable",
         "Atkinson Hyperlegible Next",
         "Atkinson Hyperlegible",
         "system-ui",
@@ -442,6 +452,9 @@
     },
     "color-map-road": {
       "$value": "{primitive.oam-color-bianco}"
+    },
+    "color-map-water": {
+      "$value": "{primitive.oam-color-acqua}"
     },
     "font-display": {
       "$value": "{primitive.oam-font-archivo}"
@@ -836,6 +849,24 @@
     },
     "map-road-casing": {
       "$value": "{semantic.color-border-decor}"
+    },
+    "map-water": {
+      "$value": "{semantic.color-map-water}"
+    },
+    "map-fit-padding": {
+      "$value": 56,
+      "$type": "number",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "map-sign-gap": {
+      "$value": 12,
+      "$type": "number",
+      "$description": "[derivato] non presente in docs/design.md"
+    },
+    "map-stop-size": {
+      "$value": 18,
+      "$type": "number",
+      "$description": "[derivato] non presente in docs/design.md"
     },
     "map-route-walk-width": {
       "$value": "4px",

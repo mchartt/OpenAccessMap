@@ -1,0 +1,156 @@
+file	righe	compl.	compl.funz	funz.max	props	fanOut	fanIn
+frontend/src/features/map/useMaplibre.ts	122	28	22	86	0	1	3
+frontend/src/services/index.ts	124	28	20	74	0	9	1
+frontend/src/features/planner/useAddressSearch.ts	95	19	19	87	0	6	1
+frontend/src/features/account/SignUpForm.tsx	123	17	17	103	0	8	1
+frontend/src/features/planner/AddressSearch.tsx	119	20	17	95	0	6	1
+frontend/src/features/planner/label.ts	34	16	14	25	0	0	4
+frontend/src/features/planner/state.ts	129	28	14	35	0	4	6
+frontend/src/features/result/legs.ts	110	22	13	64	0	5	2
+frontend/src/features/account/TextField.tsx	94	22	12	54	0	1	2
+frontend/src/features/map/PreviewMap.tsx	93	13	11	68	0	8	1
+frontend/src/features/account/SignInForm.tsx	86	10	10	80	0	7	1
+frontend/src/features/planner/CalculateAction.tsx	56	10	10	47	0	5	1
+frontend/src/features/planner/FavouritePicker.tsx	112	14	10	55	0	4	1
+frontend/src/features/planner/Planner.tsx	97	10	10	85	0	11	1
+frontend/src/features/planner/combobox.ts	42	18	10	13	0	2	1
+frontend/src/components/Sign.tsx	44	10	9	35	0	1	1
+frontend/src/domain/account.ts	68	20	9	16	0	1	5
+frontend/src/domain/errors.ts	52	10	9	13	0	0	12
+frontend/src/features/account/Welcome.tsx	142	10	9	123	0	11	1
+frontend/src/features/account/headerSession.ts	42	9	9	33	0	3	1
+frontend/src/domain/place.ts	43	13	8	11	0	1	14
+frontend/src/features/account/MobilityFields.tsx	59	8	8	55	0	2	1
+frontend/src/features/planner/PlannerResult.tsx	39	8	8	30	0	6	1
+frontend/src/features/planner/usePlanner.ts	100	20	8	21	0	6	2
+frontend/src/features/result/ExampleResult.tsx	60	8	8	55	0	7	1
+frontend/src/services/adapters/bridge/http.ts	60	21	8	27	0	2	4
+frontend/src/services/adapters/bridge/routes.ts	34	8	8	23	0	4	1
+frontend/src/services/adapters/local/storage.ts	48	8	8	40	0	1	2
+frontend/src/features/planner/PlannerNotice.tsx	111	14	7	42	0	5	1
+frontend/src/features/planner/TravelProfileControls.tsx	138	7	7	129	0	4	1
+frontend/src/features/remote/useRemote.ts	81	7	7	62	0	2	3
+frontend/src/services/adapters/bridge/geocoder.ts	25	7	7	15	0	4	1
+frontend/src/domain/route.ts	90	7	6	17	0	1	13
+frontend/src/domain/routeRequest.ts	89	20	6	19	0	3	5
+frontend/src/features/account/WelcomeStep.tsx	124	7	6	54	0	4	1
+frontend/src/features/planner/AddressParts.tsx	87	9	6	44	0	3	1
+frontend/src/domain/geo.ts	61	8	5	31	0	1	2
+frontend/src/domain/speed.ts	22	6	5	5	0	1	5
+frontend/src/features/planner/useSession.ts	31	5	5	28	0	2	2
+frontend/src/domain/format.ts	53	11	4	11	0	0	9
+frontend/src/features/account/errors.ts	31	8	4	15	0	1	2
+frontend/src/features/account/motion.ts	21	7	4	11	0	0	1
+frontend/src/features/account/useAccountForm.ts	34	4	4	25	0	0	2
+frontend/src/features/map/MapView.tsx	114	8	4	56	0	7	1
+frontend/src/features/map/gesso.ts	62	11	4	11	0	0	4
+frontend/src/features/map/layers.ts	129	15	4	24	0	6	2
+frontend/src/features/remote/WaitPanel.tsx	44	4	4	38	0	1	1
+frontend/src/features/map/signs.ts	11	3	3	8	0	1	2
+frontend/src/features/planner/PointFields.tsx	62	5	3	46	0	10	1
+frontend/src/layouts/Base.astro	154	13	3	6	4	9	0
+frontend/src/services/adapters/bridge/account.ts	43	9	3	6	0	6	1
+frontend/src/services/adapters/bridge/parse.ts	10	3	3	5	0	3	2
+frontend/src/domain/profile.ts	29	2	2	4	0	2	6
+frontend/src/features/map/markers/registry.ts	86	3	2	9	0	1	7
+frontend/src/features/result/ResultView.tsx	58	4	2	40	0	7	2
+frontend/src/services/adapters/local/keys.ts	28	3	2	9	0	0	4
+frontend/src/services/client.ts	19	2	2	8	0	6	7
+frontend/src/features/map/layout.ts	81	9	1	6	0	0	1
+frontend/src/pages/esempi/[id].astro	24	2	1	3	0	4	0
+frontend/src/services/adapters/bridge/index.ts	21	1	1	10	0	5	1
+frontend/src/content/account.ts	96	1	0	0	0	0	9
+frontend/src/content/examples.ts	28	1	0	0	0	0	3
+frontend/src/content/planner.ts	72	2	0	0	0	0	14
+frontend/src/content/result.ts	42	4	0	0	0	0	9
+frontend/src/content/serviceArea.ts	9	2	0	0	0	2	2
+frontend/src/content/site.ts	23	1	0	0	0	0	2
+frontend/src/domain/result.ts	4	1	0	0	0	0	15
+frontend/src/domain/user.ts	21	2	0	0	0	0	8
+frontend/src/features/planner/errors.ts	116	2	0	0	0	1	1
+frontend/src/features/result/LegList.tsx	99	3	0	0	0	6	1
+frontend/src/pages/404.astro	22	1	0	0	0	1	0
+frontend/src/pages/accedi/index.astro	28	1	0	0	0	3	0
+frontend/src/pages/benvenuto/index.astro	11	1	0	0	0	2	0
+frontend/src/pages/esempi/index.astro	25	1	0	0	0	2	0
+frontend/src/pages/index.astro	70	1	0	0	0	3	0
+frontend/src/pages/pianifica/index.astro	18	1	0	0	0	3	0
+frontend/src/pages/registrati/index.astro	25	1	0	0	0	3	0
+frontend/src/services/ports.ts	50	5	0	0	0	6	8
+
+78 file misurati, 39 segnalazioni.
+- frontend/src/features/account/MobilityFields.tsx: funzioneMax 55 (soglia 40)
+- frontend/src/features/account/SignInForm.tsx: funzioneMax 80 (soglia 40)
+- frontend/src/features/account/SignUpForm.tsx: complMaxFunz 17 (soglia 10)
+- frontend/src/features/account/SignUpForm.tsx: funzioneMax 103 (soglia 40)
+- frontend/src/features/account/SignUpForm.tsx: fanOut 8 (soglia 7)
+- frontend/src/features/account/TextField.tsx: complMaxFunz 12 (soglia 10)
+- frontend/src/features/account/TextField.tsx: funzioneMax 54 (soglia 40)
+- frontend/src/features/account/Welcome.tsx: funzioneMax 123 (soglia 40)
+- frontend/src/features/account/Welcome.tsx: fanOut 11 (soglia 7)
+- frontend/src/features/account/WelcomeStep.tsx: funzioneMax 54 (soglia 40)
+- frontend/src/features/map/MapView.tsx: funzioneMax 56 (soglia 40)
+- frontend/src/features/map/PreviewMap.tsx: complMaxFunz 11 (soglia 10)
+- frontend/src/features/map/PreviewMap.tsx: funzioneMax 68 (soglia 40)
+- frontend/src/features/map/PreviewMap.tsx: fanOut 8 (soglia 7)
+- frontend/src/features/map/useMaplibre.ts: complMaxFunz 22 (soglia 10)
+- frontend/src/features/map/useMaplibre.ts: funzioneMax 86 (soglia 40)
+- frontend/src/features/planner/AddressParts.tsx: funzioneMax 44 (soglia 40)
+- frontend/src/features/planner/AddressSearch.tsx: complMaxFunz 17 (soglia 10)
+- frontend/src/features/planner/AddressSearch.tsx: funzioneMax 95 (soglia 40)
+- frontend/src/features/planner/CalculateAction.tsx: funzioneMax 47 (soglia 40)
+- frontend/src/features/planner/FavouritePicker.tsx: funzioneMax 55 (soglia 40)
+- frontend/src/features/planner/Planner.tsx: funzioneMax 85 (soglia 40)
+- frontend/src/features/planner/Planner.tsx: fanOut 11 (soglia 7)
+- frontend/src/features/planner/PlannerNotice.tsx: funzioneMax 42 (soglia 40)
+- frontend/src/features/planner/PointFields.tsx: funzioneMax 46 (soglia 40)
+- frontend/src/features/planner/PointFields.tsx: fanOut 10 (soglia 7)
+- frontend/src/features/planner/TravelProfileControls.tsx: funzioneMax 129 (soglia 40)
+- frontend/src/features/planner/label.ts: complMaxFunz 14 (soglia 10)
+- frontend/src/features/planner/state.ts: complMaxFunz 14 (soglia 10)
+- frontend/src/features/planner/useAddressSearch.ts: complMaxFunz 19 (soglia 10)
+- frontend/src/features/planner/useAddressSearch.ts: funzioneMax 87 (soglia 40)
+- frontend/src/features/remote/useRemote.ts: funzioneMax 62 (soglia 40)
+- frontend/src/features/result/ExampleResult.tsx: funzioneMax 55 (soglia 40)
+- frontend/src/features/result/legs.ts: complMaxFunz 13 (soglia 10)
+- frontend/src/features/result/legs.ts: funzioneMax 64 (soglia 40)
+- frontend/src/layouts/Base.astro: fanOut 9 (soglia 7)
+- frontend/src/services/index.ts: complMaxFunz 20 (soglia 10)
+- frontend/src/services/index.ts: funzioneMax 74 (soglia 40)
+- frontend/src/services/index.ts: fanOut 9 (soglia 7)
+
+## Motivazioni delle soglie superate (incremento 4, 2026-11-30)
+Corrette prima di chiudere l'incremento: Planner.tsx (funzione 208 → 85 righe, complessità 35 → <10,
+fanOut 19 → 11) e AddressSearch.tsx (214 → 91, complessità 51 → 16), divise in usePlanner,
+PointFields, PlannerResult, useAddressSearch, combobox.ts (regole pure testate), AddressParts.
+MapView.tsx (163 → 56), adapters/bridge/index.ts (fanOut 8 → 5), http.ts (17 → <10) come da
+revisione di metà fase.
+
+Restano, motivate:
+- **Componenti React lunghi (TravelProfileControls 102, PlannerNotice 73, Planner 85, AddressSearch 91,
+  CalculateAction 47, FavouritePicker 55, PointFields 46, AddressParts 44, ExampleResult 55, MapView 56,
+  PreviewMap 68)**: la lunghezza è markup dichiarativo (etichette, attributi ARIA obbligatori dalle
+  schede dei componenti). Dividerlo ancora sposterebbe righe senza ridurre decisioni. La complessità
+  di AddressSearch (16) e PlannerNotice (15) viene da rendering condizionale degli stati richiesti
+  da ux §7 (vuoto, scrittura, caricamento, errore, risultati, scelto).
+- **Hook (useAddressSearch 93/23, useMaplibre 81/20, useRemote 62)**: la metrica conta le funzioni
+  annidate (run, choose, onKey…) dentro l'hook; ognuna è breve. Le regole con decisioni sono già
+  estratte e testate (combobox.ts, layout.ts, state.ts).
+- **fanOut di Planner (11), PointFields (10), PreviewMap (8), usePlanner (8), Base.astro (8)**:
+  punti di composizione; quasi tutti import di tipi e testi.
+- **label.ts (14), state.ts (14), legs.ts (11), services/index.ts (12)**: tabelle di regole lineari
+  (state.ts è uno switch sulle azioni del riduttore); coperte da test con valori limite.
+
+
+## Dopo la revisione degli incrementi 4-5 (2026-11-30)
+Corretti: PlannerNotice diviso (complessità 15 → sotto soglia), moduli di account con
+`useAccountForm` comune (SignInForm 97 → 80, complessità 14 → sotto soglia), script di sessione
+fuori da Base.astro, regole dei tasti del combobox in `combobox.ts` (testate), distanza tra
+richieste del geocoder spostata nella facciata (testata con timer finti).
+**Ancora aperti (lavoro futuro, non motivati come "accettabili"):**
+- `useMaplibre.ts` (86/22): estrarre `createMap` e `watchResize` come suggerito dal revisore.
+- `useAddressSearch.ts` (87/19): estrarre un programmatore della richiesta puro (attesa, annulla,
+  ultima vince) testabile senza React.
+- `Welcome.tsx` (123, fanOut 11) e `SignUpForm.tsx` (103/17): dividere i passi in componenti con
+  la loro configurazione in `content/account.ts`.
+Motivati (markup dichiarativo): TextField, MobilityFields, WelcomeStep, PlannerNotice (42).

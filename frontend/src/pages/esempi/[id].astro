@@ -1,0 +1,26 @@
+---
+import Base from "@/layouts/Base.astro";
+import ExampleResult from "@/features/result/ExampleResult";
+import { EXAMPLES } from "@/content/examples";
+import type { ExampleId } from "@/services/ports";
+
+export function getStaticPaths() {
+  return EXAMPLES.map((e) => ({ params: { id: String(e.id) }, props: { example: e } }));
+}
+const { example } = Astro.props;
+const title = example.name + (example.publicTransport ? "" : ", senza mezzi");
+---
+
+<Base title={title} current="esempi">
+  <div class="gutter">
+    <div class="wrap">
+      <ExampleResult client:load id={example.id as ExampleId} title={title} />
+      <noscript>
+        <p class="notice">
+          Per calcolare il percorso serve JavaScript. Puoi usare l'
+          <a href={`/classic/debug-route?path_id=${example.id}`}>interfaccia originale</a>.
+        </p>
+      </noscript>
+    </div>
+  </div>
+</Base>

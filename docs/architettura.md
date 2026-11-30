@@ -73,8 +73,9 @@ flowchart LR
     GE -.implementa.-> BGE["BridgeGeocoder"]
     AU -.implementa.-> BAU["BridgeAuth"]
     LS -.implementa.-> WLS["BrowserStorage"]
-    F --> MV["MapView"]
-    MV --> MS["MapStrategy: 2D | 3D | Folium"]
+    F --> MV["MapView (risultato) / PreviewMap (Pianifica)"]
+    MV --> UM["useMaplibre: ciclo di vita, guasto prima di load = ripiego"]
+    MV --> CL2["ClassicMap: folium del backend (ripiego)"]
   end
   subgraph Processo["Processo Python (bridge/wsgi.py)"]
     D["Smistamento per prefisso"] --> API["/api/v1 ponte"]
@@ -89,7 +90,7 @@ flowchart LR
   APP --> OTP["OpenTripPlanner"]
   APP --> ORS["OpenRouteService"]
   APP --> NOM["Nominatim"]
-  MS --> OFM["Tile OpenFreeMap"]
+  UM --> OFM["Tile OpenFreeMap"]
 ```
 Ogni scatola è sostituibile a parità di interfaccia: quando il team pubblicherà un endpoint JSON
 del percorso, nasce `OfficialRouteSource` che implementa `RouteSource` e si ritira solo
@@ -183,9 +184,9 @@ poter esistere nel frontend.
 | `SpeedKmh` | numero | 0,5 ≤ v ≤ 10, multiplo di 0,5 (il backend accetta 0-10, lo 0 non è calcolabile) |
 | `TravelProfile` | `{wheelchair, publicTransport, speed}` | `publicTransport` = negazione di `on_foot` del backend |
 | `Place` | `{label, lat, lon, source: search \| favourite}` | lat ∈ [-90, 90], lon ∈ [-180, 180]; `inServiceArea` calcolato dal confine (sotto) |
-| `RouteRequest` | `{from: Place, to: Place, profile, saveFrom?, saveTo?}` | from ≠ to; entrambi `inServiceArea`; etichette di salvataggio non vuote e non già tra i preferiti |
+| `RouteDraft` → `RouteRequest` | bozza del modulo (`routeDraftSchema`); richiesta con **marchio di tipo** prodotta solo da `makeRouteRequest` (tabella di regole) | luoghi validi; from ≠ to; entrambi nell'area; velocità `SpeedKmh`; etichette non vuote, non già tra i preferiti e diverse tra loro. `planRoute` accetta solo `RouteRequest` |
 | `Leg` | unione `WalkLeg \| TransitLeg` | orari locali "HH:MM"; durata in secondi ≥ 0; `TransitLeg` ha linea e modo |
-| `MapElement` | `{id, kind: obstacle \| facilitator \| service, category, name, description, lat, lon, forNeeds[]}` | `kind` derivato dal ruolo nel backend (barriera/facilitatore/infrastruttura) |
+| `MapElement` | `{id, kind: obstacle \| facilitator \| service, name, description, lat, lon, legIndex}` (+ liste per bisogno del backend) | `kind` derivato dal ruolo nel backend (barriera/facilitatore/infrastruttura); la categoria per il segnale è il `name` (registro dei segnali) |
 | `StationStop` | `{name, lat, lon, role: board \| alight, status: "unavailable"}` | lo stato per stazione oggi non è osservabile dal ponte (bug n. 6 e calcolo interno): solo `unavailable` finché il backend non cambia |
 | `Route` | `{legs, elements, geometry?, query, degraded, classicHtml}` | `classicHtml` sempre presente (ripiego anche senza WebGL); se `degraded = false` allora `geometry` copre ogni tappa e gli invarianti di registrazione (ADR-002 regola 4) valgono |
 | `BackendError` | `{code, retryable}` | `code` ∈ elenco chiuso (`docs/ux.md` §8) + `unknown`; il testo del backend non arriva mai al browser (ADR-002 regola 3) |
@@ -235,17 +236,21 @@ Copertina: `content/cover/chapters.json` → `ScrollDirector` → capitoli (`Web
 ## 8. Pattern adottati
 | Pattern | Problema che risolve qui | Dove | Come si estende |
 |---|---|---|---|
-| **Adapter** | Il backend parla HTML/form e nomi suoi (`on_foot`, `from_lat`); il frontend parla dominio | `services/adapters/bridge/`, `bridge/serialize.py` | Nuova fonte (endpoint ufficiale) = nuovo adattatore |
+| **Adapter** | Il backend parla HTML/form e nomi suoi (`on_foot`, `from_lat`); il frontend parla dominio | `services/adapters/bridge/` (un file per porta: `routes.ts`, `geocoder.ts`, `account.ts`), `bridge/serialize.py` | Nuova fonte (endpoint ufficiale) = nuovo adattatore della sola porta `RouteSource`; la facciata dipende da `ServicePorts` (`ports.ts`), non dal ponte |
 | **Facade** | Le isole non devono conoscere porte, memento, rilettura preferiti, ritentativi | `services/index.ts` | Nuova operazione = nuova funzione della facciata |
-| **Strategy** | Fonte del percorso (ponte oggi, endpoint ufficiale domani); vista della mappa (2D, 3D, folium); capitolo 3D o statico | `ports.ts`, `features/map/strategies/`, `features/cover/` | Nuova strategia = nuovo file che implementa l'interfaccia |
+| **Strategy** | Fonte del percorso (ponte oggi, endpoint ufficiale domani); vista della mappa (viva MapLibre o folium del backend); capitolo 3D o statico | `ports.ts`; `features/map/MapView.tsx` (`LiveMap` \| `ClassicMap`, scelta per percorso); `features/cover/` | Nuova strategia = nuovo componente con le stesse props; la vista 3D (incremento 7) sarà la terza |
 | **Decorator (sottoclasse che registra)** | Ottenere i dati della mappa senza modificare `maps.Map`; ogni override registra in `try/except` e chiama sempre `super()` | `bridge/recording.py` | Nuovo metodo registrato = override nella sottoclasse |
 | **Chain of Responsibility** | Classificare testi d'errore del backend che cambiano nel tempo | `bridge/errors.py` | Nuovo errore = nuova regola in coda, `unknown` in fondo |
 | **Factory Method (registro)** | Disegnare ogni tipo di elemento con forma, icona ed etichetta coerenti in 2D, 3D e elenco | `features/map/markers/registry.ts` | Nuovo tipo (es. segnalazione comunitaria) = nuova voce |
-| **State** | Ciclo del calcolo: idle → validating → calculating → slow → result \| error \| cancelled \| sessionExpired | `features/planner/state.ts` | Nuovo stato = nuova classe di stato |
+| **State** | (1) Richiesta lunga: idle → loading (visibile dopo 400 ms, lenta dopo 15 s) → ok \| error (cancelled, session_expired… dall'elenco chiuso); "vince l'ultima". (2) Modulo di Pianifica come riduttore puro | `features/remote/useRemote.ts` (Esempi e Pianifica), `features/planner/state.ts` | Nuovo stato = nuova variante dell'unione `RemoteState` / nuova azione del riduttore; i test coprono ogni transizione |
 | **Observer** | Più parti reagiscono agli stessi cambiamenti (stato del calcolo, "Riduci effetti") | store leggero in `features/*/store.ts` | Nuovo ascoltatore senza toccare chi emette |
 | **Mediator** | Scena: capitoli, omino, camera e testi coordinati senza conoscersi | `features/cover/ScrollDirector.ts` | Nuovo capitolo = nuova voce in `chapters.json` + classe |
-| **Memento** | Ripristinare il modulo dopo errore, annullamento, sessione scaduta (M4) | `services/adapters/local/memento.ts` | — |
+| **Memento** | Ripristinare il modulo dopo errore, annullamento, sessione scaduta (M4) | facciata `planRoute` → `browserStore("oam.memento.v1", routeDraftSchema)` su `sessionStorage` (`services/client.ts`); dato corrotto = assente | Nuovo campo del modulo = campo nello schema `routeDraftSchema` |
 | **Composite** | Pagine composte da sezioni e componenti | struttura naturale di Astro/React | Nuova sezione = nuovo componente |
+Algoritmo di disposizione dei segnali (non è un pattern): `features/map/layout.ts`, goloso per
+priorità; uguali vicini si fondono con il conteggio, diversi si spostano nella prima posizione
+libera attorno al punto reale (che resta marcato). Funzione pura con test.
+
 Non usati di proposito: Singleton (si crea un'istanza nel punto d'ingresso e si passa), Abstract
 Factory e Bridge (un solo tema; il tema chiaro/scuro passa dai token).
 

@@ -1,0 +1,26 @@
+---
+import Base from "@/layouts/Base.astro";
+import { EXAMPLES, EXAMPLES_TEXT as T } from "@/content/examples";
+---
+
+<Base title="Esempi" current="esempi">
+  <div class="gutter">
+    <div class="wrap page">
+      <h1>{T.title}</h1>
+      <p class="lede">{T.intro}</p>
+      <ul class="examples">
+        {EXAMPLES.map((e) => (
+          <li>
+            <a href={`/esempi/${e.id}/`}>
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                <use href={e.publicTransport ? "#p-tram" : "#p-wheelchair"} />
+              </svg>
+              <span class="ex-name">{e.name}</span>
+              <span class="ex-params">{T.params(e)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Base>

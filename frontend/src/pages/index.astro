@@ -1,0 +1,71 @@
+---
+/** Copertina, versione statica (M1). La scena 3D (M13) si aggiunge sopra in un incremento successivo. */
+import Base from "@/layouts/Base.astro";
+import { SITE } from "@/content/site";
+import { EXAMPLES, EXAMPLES_TEXT as T } from "@/content/examples";
+const r = (w: number, ext: string) => `/img/cover-1600-${w}.${ext}`;
+---
+
+<Base title={SITE.name} mode="cover">
+  <section class="stage" aria-labelledby="cover-title">
+    <picture>
+      <source
+        type="image/avif"
+        media="(max-width: 600px)"
+        srcset="/img/cover-390-390.avif 390w, /img/cover-390-780.avif 780w"
+        sizes="100vw"
+      />
+      <source
+        type="image/avif"
+        srcset={[1024, 1440, 1920].map((w) => `${r(w, "avif")} ${w}w`).join(", ")}
+        sizes="100vw"
+      />
+      <source
+        type="image/webp"
+        srcset={[1024, 1440, 1920].map((w) => `${r(w, "webp")} ${w}w`).join(", ")}
+        sizes="100vw"
+      />
+      <img
+        src={r(1440, "webp")}
+        width="1600"
+        height="760"
+        fetchpriority="high"
+        alt="Plastico bianco di un quartiere di Milano: una linea arancione segna il percorso, con un segnale di ostacolo su un bordo di marciapiede."
+      />
+    </picture>
+    <div class="title-block">
+      <h1 id="cover-title">{SITE.tagline}</h1>
+      <p class="lede">
+        Ostacoli sui tratti a piedi, mezzi e fermate accessibili, orari sulla tua velocità. A
+        Milano.
+      </p>
+      <p class="actions-row">
+        <a class="btn btn-primary" href="/pianifica/">
+          Calcola un percorso
+        </a>
+        <a class="btn btn-secondary" href="/esempi/5/">
+          Guarda un esempio reale
+        </a>
+      </p>
+    </div>
+  </section>
+  <div class="gutter">
+    <div class="wrap lower">
+      <h2 id="esempi">{T.title}</h2>
+      <p class="src">{T.intro}</p>
+      <ul class="examples">
+        {EXAMPLES.map((e) => (
+          <li>
+            <a href={`/esempi/${e.id}/`}>
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                <use href={e.publicTransport ? "#p-tram" : "#p-wheelchair"} />
+              </svg>
+              <span class="ex-name">{e.name}</span>
+              <span class="ex-params">{T.params(e)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Base>

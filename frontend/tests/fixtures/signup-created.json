@@ -1,0 +1,11 @@
+{
+  "recordedAt": "2026-11-30T20:31:50+00:00",
+  "note": "POST /api/v1/signup (username anonimizzato)",
+  "status": 201,
+  "body": {
+    "user": {
+      "id": 1,
+      "username": "utente"
+    }
+  }
+}

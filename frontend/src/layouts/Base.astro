@@ -1,0 +1,156 @@
+---
+/** Ossatura comune (docs/componenti/site-header-footer.md): salta al contenuto, intestazione, piè di pagina. */
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/atkinson-hyperlegible-next";
+import "@/styles/tokens.css";
+import "@/styles/base.css";
+import "@/styles/app.css";
+import "@/styles/components.css";
+import "@/styles/planner.css";
+import sprite from "@/components/pittogrammi.svg?raw";
+import logo from "../../../asset/originali/logo/logo-orizzontale.svg?raw";
+import { SITE } from "@/content/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: string;
+  mode?: "app" | "cover";
+}
+const { title, description = SITE.description, current, mode = "app" } = Astro.props;
+const fullTitle = title === SITE.name ? title : `${title} · ${SITE.name}`;
+const logoSvg = logo
+  .replace('role="img" aria-labelledby="t"', 'aria-hidden="true" focusable="false"')
+  .replace(/<title[^>]*>.*?<\/title>/, "");
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/img/condivisione-1200x630.jpg" />
+    <meta property="og:type" content="website" />
+    <script is:inline>
+      try {
+        const m = localStorage.getItem("oam-motion");
+        if (m === "reduce" || m === "full") document.documentElement.dataset.motion = m;
+      } catch {
+        /* archivio bloccato: vale la preferenza del sistema */
+      }
+    </script>
+  </head>
+  <body class={`mode-${mode}`}>
+    <Fragment set:html={sprite} />
+    <a class="skip-link" href="#contenuto">
+      {SITE.skip}
+    </a>
+    <header class={mode === "app" ? "app-header gutter" : "gutter"}>
+      <div class="wrap site-header">
+        <a class="logo" href="/" aria-label={`${SITE.name}, copertina`}>
+          <Fragment set:html={logoSvg} />
+        </a>
+        <button
+          type="button"
+          class="btn btn-secondary menu-toggle"
+          aria-expanded="false"
+          aria-controls="nav-principale"
+          hidden
+        >
+          {SITE.menu}
+        </button>
+        <nav class="nav" id="nav-principale" aria-label="Principale">
+          {mode !== "cover" && (
+            <a
+              class="nav-plan"
+              href={SITE.planLink.href}
+              aria-current={current === "pianifica" ? "page" : undefined}
+            >
+              {SITE.planLink.label}
+            </a>
+          )}
+          {SITE.nav.map((n) => (
+            <a href={n.href} aria-current={current === n.id ? "page" : undefined}>
+              {n.label}
+            </a>
+          ))}
+          <a
+            href={SITE.signIn.href}
+            data-auth="signin"
+            aria-current={current === "accedi" ? "page" : undefined}
+          >
+            {SITE.signIn.label}
+          </a>
+          <button type="button" class="nav-signout" data-auth="signout" hidden>
+            {SITE.signOut}
+            <span class="nav-user"></span>
+          </button>
+          {mode === "cover" && (
+            <a class="btn btn-primary" href={SITE.primaryAction.href}>
+              {SITE.primaryAction.label}
+            </a>
+          )}
+        </nav>
+      </div>
+    </header>
+    <script>
+      // Menu a pannello sotto i 768 px (critica metà fase 7, M1). Senza JavaScript la
+      // navigazione resta visibile per intero: il pulsante nasce nascosto.
+      const btn = document.querySelector<HTMLButtonElement>(".menu-toggle");
+      const nav = document.getElementById("nav-principale");
+      if (btn && nav) {
+        const narrow = matchMedia("(max-width: 767px)");
+        const set = (open: boolean) => {
+          btn.setAttribute("aria-expanded", String(open));
+          nav.dataset.open = String(open);
+        };
+        const sync = () => {
+          btn.hidden = !narrow.matches;
+          set(false);
+        };
+        btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+            set(false);
+            btn.focus();
+          }
+        });
+        narrow.addEventListener("change", sync);
+        sync();
+      }
+    </script>
+    <p
+      id="signout-error"
+      class="notice notice-error signout-error gutter"
+      role="alert"
+      tabindex="-1"
+      hidden
+    ></p>
+    <script>
+      import { initHeaderSession } from "@/features/account/headerSession";
+      initHeaderSession();
+    </script>
+    <main id="contenuto" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer gutter">
+      <div class="wrap">
+        <p>
+          <strong>{SITE.name}</strong>. {SITE.footerNote}
+        </p>
+        <p class="src">{SITE.attributions}</p>
+        <nav aria-label="Piè di pagina" class="footer-nav">
+          {SITE.nav.map((n) => (
+            <a href={n.href}>{n.label}</a>
+          ))}
+          <a href={SITE.classic.href}>{SITE.classic.label}</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
