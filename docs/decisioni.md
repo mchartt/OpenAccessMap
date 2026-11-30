@@ -4,6 +4,9 @@ Ogni decisione importante, anche quelle delegate ("decidi tu"). Le più recenti 
 
 | Data | Fase | Decisione | Alternative scartate | Motivo | Chi ha deciso |
 |---|---|---|---|---|---|
+| 2026-11-30 | 9 | Pubblicazione gratuita: backend + frontend su una VM Oracle Cloud «Always Free» (ARM) con il `docker-compose` del team più un file aggiuntivo nel fork (ponte, Caddy per HTTPS, Litestream); database SQLite copiato in continuo su Supabase Storage con Litestream | Render (piano gratuito 512 MB: OpenTripPlanner usa ~1,2 GB; 25 $/mese il primo piano adatto); Hugging Face Spaces (gratuito non garantito nel 2026); Postgres di Supabase al posto di SQLite (richiede di modificare il backend) | Costo 0 €, backend intatto, attività periodiche del team conservate | Persona |
+| 2026-11-30 | 9 | PR #1 unita in `feature/frontend-redesign` (merge commit) | — | Richiesta della persona | Persona |
+| 2026-11-30 | 9 | Tipo di difficoltà: prima nascosto, poi rimesso con l'informativa `/privacy/` (bozza con i soli fatti verificati; titolare, contatto, finalità e conservazione `[DA FORNIRE]`) | Pubblicare senza informativa | Il consenso a un dato sulla salute deve rimandare a un'informativa reale | Persona |
 | 2026-11-30 | 7 | Lavoro della sessione spinto sul branch della PR #1 (`claude/gifted-mayer-ewj8sp`) in avanzamento veloce | Seconda PR | Una sola PR da rivedere | Persona |
 | 2026-11-30 | 7 | Tipo di difficoltà: «Nessuna» e «Preferisco non indicarlo» non si inviano; i valori del backend si inviano solo con la casella di consenso spuntata (non preselezionata) | Inviare «Nessuna» come testo | `ProblemiMobilità` del backend non ha «Nessuna»; minimizzazione del dato sulla salute | Claude (dalle decisioni di fase 3) |
 | 2026-11-30 | 7 | `?dopo=` accetta solo percorsi interni (no `//host`, schemi, barre rovesciate, pagine dell'account) | Accettare qualunque URL | Evita il reindirizzamento aperto | Claude |

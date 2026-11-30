@@ -14,7 +14,7 @@ import {
   type SignUpField,
 } from "@/domain/account";
 import { services } from "@/services/client";
-import { ACCOUNT_TEXT as T } from "@/content/account";
+import { ACCOUNT_FEATURES, ACCOUNT_TEXT as T } from "@/content/account";
 import { ErrorSummary, TextField } from "./TextField";
 import { signUpErrorView, type FormErrorView } from "./errors";
 import { focusSummary, useAccountForm } from "./useAccountForm";
@@ -114,12 +114,14 @@ export default function SignUpForm() {
         onBlur={f.touch("password")}
         error={errorOf("password")}
       />
-      <MobilityFields
-        choice={choice}
-        consent={consent}
-        onChoice={setChoice}
-        onConsent={setConsent}
-      />
+      {ACCOUNT_FEATURES.askMobility && (
+        <MobilityFields
+          choice={choice}
+          consent={consent}
+          onChoice={setChoice}
+          onConsent={setConsent}
+        />
+      )}
       <button type="submit" className="btn btn-primary btn-large" aria-disabled={f.busy}>
         {f.busy ? T.busySignUp : T.submitSignUp}
       </button>

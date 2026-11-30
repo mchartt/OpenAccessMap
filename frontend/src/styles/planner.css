@@ -131,3 +131,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .switch[aria-checked="true"] .switch-thumb { background: var(--switch-thumb-on); transform: translateX(calc(var(--switch-width) - var(--switch-height))); }
 .switch[aria-disabled="true"] { opacity: 1; cursor: not-allowed; }
 @media (max-width: 767px) { .welcome-summary dl > div { grid-template-columns: 1fr; } }
+
+/* ---- Pagine da leggere (Privacy) ---- */
+.reading { max-width: var(--measure); padding-block: var(--space-xl) var(--space-3xl); display: grid; gap: var(--space-m); }
+.reading h1 { font-size: var(--font-size-h1); }
+.reading section { display: grid; gap: var(--space-xs); }
+.reading h2 { font-size: var(--font-size-h3); margin-top: var(--space-s); }

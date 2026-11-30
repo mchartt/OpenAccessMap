@@ -1,4 +1,8 @@
 /** Testi di Accedi, Registrati, Benvenuto (ux §6, §7.10, §8.2). Solo testi. */
+/** Interruttori dei moduli di account. `askMobility`: il tipo di difficoltà (dato sulla salute),
+ *  con consenso dedicato e informativa in /privacy/ (decisione della persona, fase 9). */
+export const ACCOUNT_FEATURES = { askMobility: true } as const;
+
 export const ACCOUNT_TEXT = {
   signInTitle: "Accedi",
   signInLede: "Serve un account per calcolare con i tuoi indirizzi e salvare i preferiti.",

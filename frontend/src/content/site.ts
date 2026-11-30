@@ -20,4 +20,5 @@ export const SITE = {
   attributions:
     "Mappe © OpenStreetMap contributors, OpenMapTiles, OpenFreeMap. Satellite © Esri. Orari: OpenTripPlanner su dati GTFS. Percorsi a piedi: OpenRouteService.",
   classic: { label: "Interfaccia originale", href: "/classic/" },
+  privacy: { label: "Privacy e crediti", href: "/privacy/" },
 } as const;

@@ -1,0 +1,26 @@
+---
+import Base from "@/layouts/Base.astro";
+import { PRIVACY as P } from "@/content/privacy";
+---
+
+<Base
+  title={P.title}
+  current="privacy"
+  description="Quali dati raccoglie OpenAccessMap, perché e come gestirli."
+>
+  <div class="gutter">
+    <article class="wrap reading">
+      <h1>{P.title}</h1>
+      <p class="text-muted">{P.updated}</p>
+      <p class="notice notice-info">{P.draft}</p>
+      {P.sections.map((s) => (
+        <section>
+          <h2>{s.h}</h2>
+          {s.p.map((t) => (
+            <p>{t}</p>
+          ))}
+        </section>
+      ))}
+    </article>
+  </div>
+</Base>
