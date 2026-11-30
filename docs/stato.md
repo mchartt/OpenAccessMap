@@ -9,7 +9,7 @@
 
 ## Mappa delle fasi
 - [x] 0. Setup strumenti e ambiente (fork, remote, branch, stack locale, tooling sync/compatibilità)
-- [ ] 1. Idea chiarita (`intervista-idea`): brief del redesign
+- [~] 1. Idea chiarita (`intervista-idea`): brief del redesign
 - [ ] 2. Obiettivi (`obiettivi-sito`)
 - [ ] 3. Tipologia e UX (`tipologia-sito`, `esperto-ux`): mappa pagine, onboarding, percorsi
 - [ ] 4. Architettura e tecnologia (`architettura-sito`): dove vive il frontend, adapter, 3D
@@ -21,7 +21,7 @@
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
 
 ## Fase corrente
-Fase 0 chiusa (modalità e ordine scelti dalla persona). Prossima: fase 1, brief.
+Fase 1 (brief) in corso: bozza in `docs/brief.md`, primo giro di domande inviato.
 
 ## Prossima azione
 Aprire la fase 1 (`intervista-idea` in modalità professionale): brief del redesign a partire da

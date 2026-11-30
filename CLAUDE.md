@@ -14,7 +14,15 @@ Il backend è sviluppato in parallelo dal team nella repository ufficiale
 4. **Mai dati fittizi, mai versioni obsolete del backend, mai rimozione di funzionalità** per
    aggirare un'incompatibilità. Si adatta il frontend.
 5. Distinguere sempre **fatti verificati** da **assunzioni** nella memoria (`docs/memoria/`).
-6. Segreti mai nel repo: `ORS_API_KEY` sta in `.env` (gitignored) o nei segreti dell'ambiente cloud.
+6. **Ingegnerizzazione ed estendibilità**: dove risolvono un problema reale, usare i design pattern
+   del catalogo Refactoring.Guru (https://refactoring.guru/design-patterns/catalog), seguendo
+   `shared/pattern-progettazione.md` del plugin cinematic-web-builder. Candidati naturali qui:
+   **Adapter** (contratto backend → modello del frontend; folium → dati), **Facade** (un solo punto
+   di accesso ai servizi), **Strategy** (fonte dati del percorso: adattatore oggi, endpoint JSON
+   domani; renderer 2D/3D), **Observer** (stato della ricerca), **Factory Method** (marker/layer per
+   tipo di elemento), **Composite** (sezioni e componenti). Ogni pattern adottato va scritto in
+   `docs/architettura.md` con problema, posizione nel codice ed estensione; mai pattern senza problema.
+7. Segreti mai nel repo: `ORS_API_KEY` sta in `.env` (gitignored) o nei segreti dell'ambiente cloud.
 
 ## All'inizio di OGNI sessione
 L'hook `SessionStart` (`.claude/settings.json` → `ops/session-start.sh`) fa fetch e confronto

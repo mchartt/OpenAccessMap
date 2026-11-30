@@ -4,6 +4,7 @@ Ogni decisione importante, anche quelle delegate ("decidi tu"). Le più recenti 
 
 | Data | Fase | Decisione | Alternative scartate | Motivo | Chi ha deciso |
 |---|---|---|---|---|---|
+| 2026-11-30 | 1 | Requisito trasversale: architettura ingegnerizzata ed estendibile con design pattern Refactoring.Guru dove risolvono un problema reale (regola in `CLAUDE.md` §6) | Codice senza struttura esplicita; pattern ovunque | Il frontend deve evolvere con il backend per anni | Persona |
 | 2026-11-30 | 0 | Dati per la mappa 3D: adattatore nel fork subito + richiesta di endpoint JSON al team; l'adattatore verrà sostituito quando l'endpoint esiste | Solo endpoint; solo adattatore | Non bloccarsi e restare allineati al backend nel lungo periodo | Persona |
 | 2026-11-30 | 0 | Ordine: fasi 1-4 (brief, obiettivi, UX, architettura) prima di design e costruzione | Anticipare la landing; fermarsi al setup | Evitare di rifare lavoro; UX prima della UI come richiesto | Persona |
 | 2026-11-30 | 0 | Modalità professionale | Guidata; rapida | Progetto con backend in evoluzione e team | Persona |
