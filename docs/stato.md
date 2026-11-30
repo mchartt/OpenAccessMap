@@ -4,7 +4,8 @@
 - **Dove si lavora**: spazio di lavoro cloud Claude, ambiente `openaccessmap`
 - **Repository GitHub**: fork https://github.com/mchartt/OpenAccessMap, branch `feature/frontend-redesign`
   (sessione cloud del 2026-11-30 sera: lavoro su `claude/gifted-mayer-ewj8sp`, partito da `feature/frontend-redesign`, con PR in bozza verso di essa;
-  sessione successiva: `claude/wizardly-heisenberg-59ktqj`, partito dalla testa di quella PR)
+  sessione successiva: `claude/wizardly-heisenberg-59ktqj`, spinto anche sul branch della PR #1
+  in avanzamento veloce, su indicazione della persona)
 - **Upstream**: https://github.com/Alberto-Pini-Polimi/OpenAccessMap (sola lettura)
 - **Partito da una ricetta?**: no
 - **Vincolo permanente**: backend non modificabile; compatibilità continua con upstream (vedi `CLAUDE.md`)
@@ -17,7 +18,7 @@
 - [x] 4. Architettura e tecnologia (`architettura-sito`): dove vive il frontend, adapter, 3D
 - [x] 5. Design (`design-sito`)
 - [x] 6. Asset (`crea-asset`)
-- [ ] 7. Costruzione (`costruisci-sito` / `sito-film`) — IN CORSO: incrementi 1-4 fatti su 7
+- [ ] 7. Costruzione (`costruisci-sito` / `sito-film`) — IN CORSO: incrementi 1-5 fatti su 7
 - [ ] 8. Verifica (`verifica-sito`)
 - [ ] 9. Messa online (`deploy-sito`): da chiarire se previsto
 - [ ] 10. Ricetta e manuale (`libreria-ricette`)
@@ -36,7 +37,12 @@ Fase 7 in corso (`docs/architettura.md` §11-bis):
   salvato e riletto, anteprima, "Come ti muovi", attesa > 400 ms, Annulla dopo 15 s, errore di
   rete, sessione scaduta con modulo ripristinato da `sessionStorage`, "Modifica ricerca"; axe
   WCAG 2.2 AA 0 violazioni a 1440 e 390; foto `docs/context/fase7/pianifica-*.png`.
-- [ ] 5. Accesso, registrazione, Benvenuto (M9, M10)
+- [x] 5. Accesso, registrazione, Benvenuto (M9, M10), provati col backend reale: validazione nel
+  browser con riepilogo e errori accanto ai campi, username conservato e password svuotata dopo un
+  errore, duplicato accanto al campo, accesso automatico dopo la registrazione, Benvenuto in 4 passi
+  che precompila Pianifica (`oam.profile.v1`), «Riduci effetti», «Esci» da ogni pagina,
+  `?dopo=` solo interno; tipo di difficoltà salvato solo con consenso (verificato nel database);
+  axe 0 violazioni; foto `docs/context/fase7/account-*.png`.
 - [ ] 6. Home dell'app: preferiti, ultime ricerche, profili (S3, S5)
 - [ ] 7. Vista 3D (S1, S2) — prima voce della linea di taglio
 - [ ] in parallelo: copertina con scena 3D e capitoli (M13); menu telefono a pannello; «Riduci effetti»;
@@ -52,15 +58,12 @@ Verifiche: Vitest 91/91, ponte 24/24 contro il backend reale, `astro check`, `ts
 puliti, build ok, `verifica-pagina controlli` 0 errori su /pianifica/, /esempi/, /esempi/5/.
 
 ## Prossima azione
-Incremento 5: Accesso, Registrazione, Benvenuto (M9, M10) su `/accedi/` e `/registrati/`
-(Pianifica li linka già con `?dopo=/pianifica/`; il Benvenuto scrive `oam.profile.v1`). Poi
-revisione codice + design sugli incrementi 4-5.
+Applicare i rilievi delle revisioni sugli incrementi 4-5 (`docs/revisioni/fase7-inc45-*.md`), poi
+incremento 6 (Home dell'app: preferiti, ultime ricerche, profili; S3, S5).
 Avvio in sviluppo: `ops/dev-up.sh` (OTP + backend :5000), `ops/bridge-up.sh` (ponte + sito :5100),
 `cd frontend && npm run build` (il ponte serve `frontend/dist`) oppure `npm run dev` (proxy verso :5100).
 
 ## Domande aperte
-- Lavoro di questa sessione su `claude/wizardly-heisenberg-59ktqj`: unirlo alla PR esistente
-  (branch `claude/gifted-mayer-ewj8sp`) o aprire una seconda PR verso `feature/frontend-redesign`?
 - Cookie di sessione `SameSite=Lax` impostato dal ponte sulla configurazione di `main.app`
   (protegge i POST di `/classic`, non tocca i file del backend): da confermare.
 - Nomi degli indirizzi delle pagine scelti in italiano (`/esempi/`, `/pianifica/`, `/accedi/`,

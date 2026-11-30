@@ -4,6 +4,11 @@ Ogni decisione importante, anche quelle delegate ("decidi tu"). Le più recenti 
 
 | Data | Fase | Decisione | Alternative scartate | Motivo | Chi ha deciso |
 |---|---|---|---|---|---|
+| 2026-11-30 | 7 | Lavoro della sessione spinto sul branch della PR #1 (`claude/gifted-mayer-ewj8sp`) in avanzamento veloce | Seconda PR | Una sola PR da rivedere | Persona |
+| 2026-11-30 | 7 | Tipo di difficoltà: «Nessuna» e «Preferisco non indicarlo» non si inviano; i valori del backend si inviano solo con la casella di consenso spuntata (non preselezionata) | Inviare «Nessuna» come testo | `ProblemiMobilità` del backend non ha «Nessuna»; minimizzazione del dato sulla salute | Claude (dalle decisioni di fase 3) |
+| 2026-11-30 | 7 | `?dopo=` accetta solo percorsi interni (no `//host`, schemi, barre rovesciate, pagine dell'account) | Accettare qualunque URL | Evita il reindirizzamento aperto | Claude |
+| 2026-11-30 | 7 | Dopo un errore del server la password si svuota e non viene segnalata «mancante» finché non si reinvia | Svuotare e mostrare subito l'errore di campo | Difetto visto nelle foto: il riepilogo diceva «Scrivi la password» insieme a «credenziali errate» | Claude |
+| 2026-11-30 | 7 | «Esci» sostituisce «Accedi» nell'intestazione quando c'è una sessione (script in `Base.astro` su `/api/v1/session`); la pagina Account resta fuori da questo incremento | Pagina Account subito | M9 chiede l'uscita da ogni pagina; la pagina Account non è una storia Must | Claude |
 | 2026-11-30 | 7 | Area di servizio = riquadro dell'intestazione di `MyMilan.osm.pbf` ∩ riquadro delle fermate GTFS, calcolato da `ops/service_area.py` (solo libreria standard) in `frontend/src/content/service-area.json`: S 45,436 · N 45,508 · O 9,111 · E 9,255 | Poligono del Comune; riquadro scritto a mano | Coerente con i dati che il backend usa davvero; rigenerabile | Claude |
 | 2026-11-30 | 7 | Preferiti in Pianifica: `<select>` nativo per ogni lunghezza dell'elenco | Radio fino a 6 voci, select oltre (scheda favourite-picker) | Stesso contratto, un solo componente da mantenere; la scheda ammette entrambe le varianti | Claude |
 | 2026-11-30 | 7 | Memento del modulo in `sessionStorage` (chiave `oam.memento.v1`) | Memoria della pagina; `localStorage` | Sopravvive al passaggio da Accedi (M4) e sparisce chiudendo la scheda: gli indirizzi non restano sul dispositivo | Claude |
