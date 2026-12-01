@@ -39,10 +39,17 @@ OTP_URL = os.getenv("OTP_URL", "http://localhost:8080/otp/transmodel/v3")
 # OTP helpers
 # =========================
 
+# Attesa massima di OTP dentro una richiesta HTTP: breve, così l'utente
+# riceve subito un errore invece di restare bloccato per minuti.
+OTP_TIMEOUT_RICHIESTA_MINUTI = 0.5  # 30 secondi
+
+
 def attendi_otp(url_otp, timeout_minuti=10):
     """
     Aspetta finché OTP non risponde.
     Utile perché il routing non può partire se il servizio OTP non è ancora pronto.
+    Restituisce True se OTP risponde, False se scade il timeout.
+    Non termina il processo: viene chiamata dentro i request handler.
     """
     print(f"⏳ Attendo che OpenTripPlanner sia pronto all'indirizzo: {url_otp}")
 
@@ -61,11 +68,15 @@ def attendi_otp(url_otp, timeout_minuti=10):
             pass
 
         tempo_trascorso = time.time() - inizio
-        if tempo_trascorso > timeout_secondi:
-            print("\n❌ Timeout: OTP non sembra essere partito o c'è un errore")
-            sys.exit(1)
+        if tempo_trascorso >= timeout_secondi:
+            print(
+                f"\n❌ Timeout dopo {int(tempo_trascorso)} s: OTP non risponde a {url_otp}",
+                file=sys.stderr,
+            )
+            return False
 
-        time.sleep(10)
+        # Non dormire oltre la scadenza
+        time.sleep(min(10, timeout_secondi - tempo_trascorso))
 
 
 # =========================
@@ -403,7 +414,7 @@ def dashboard():
             # =========================
 
             # Prima di fare il routing aspettiamo che OTP sia disponibile
-            otp_ready = attendi_otp(OTP_URL, timeout_minuti=3)
+            otp_ready = attendi_otp(OTP_URL, timeout_minuti=OTP_TIMEOUT_RICHIESTA_MINUTI)
             if not otp_ready:
                 conn.close()
                 flash("OTP non è raggiungibile al momento.", "error")
@@ -486,7 +497,7 @@ def debug_route():
     Utile in sviluppo per testare OTP e la generazione della mappa.
     """
 
-    otp_ready = attendi_otp(OTP_URL, timeout_minuti=3)
+    otp_ready = attendi_otp(OTP_URL, timeout_minuti=OTP_TIMEOUT_RICHIESTA_MINUTI)
     if not otp_ready:
         flash("OTP non è raggiungibile al momento.", "error")
         return redirect(url_for("login"))
